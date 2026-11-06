@@ -14,6 +14,21 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-012 · Tailwind CSS and shadcn/ui packages · 2026-11-06
+Decided: Added with exact versions after the package check (npm page, weekly downloads, last publish, licence, maintainer), all checked 6 Nov 2026:
+- `tailwindcss` 4.3.4, `@tailwindcss/postcss` 4.3.4, `postcss` 8.5.32 (MIT; 60M–410M/week; updated Oct–Nov 2026).
+- From `shadcn init` (Radix base, Nova preset): `radix-ui` 1.8.1 (MIT, 26M/week), `lucide-react` 1.69.0 (ISC, 127M/week), `tw-animate-css` 1.4.0 (MIT, 46M/week), `cn` 0.5.2 (shadcn's own class merger from the `shadcn-ui/cn` repo, 19M/week, updated 2 Nov 2026), and `shadcn` 4.23.0 as a dev dependency (CLI; its CSS file is imported at build time).
+- Exception: `class-variance-authority` 0.7.1 last published Nov 2024 (outside the 12-month rule) but has 79M downloads/week and is what shadcn/ui components use. Accepted; replace if it ever breaks.
+Why: Tailwind and shadcn/ui are in the agreed stack (docs/01). Tailwind is loaded only by the public site's layout, not the Payload admin.
+Not chosen: shadcn's "Base UI" base (Radix is the longer-established option); keeping the `shadcn` CLI in runtime dependencies.
+Who: AI, under the phase 0 plan approved by the user
+
+## D-011 · Versions at project start · 2026-11-06
+Decided: Payload 3.93.0 (blank template, Postgres adapter), Next.js 16.3.3, React 19.2.6, TypeScript 5.7.3, pnpm 11.28.11 (pinned in `packageManager`), Node.js 24.22.1 or newer (Payload's minimum). This folder is the repo; `assets/reference/` is kept out of git because it holds a child's photo and name without a consent record.
+Why: Latest stable Payload starter on 6 Nov 2026. pnpm 12 is outside the starter's supported range (`^9 || ^10 || ^11`).
+Not chosen: upgrading the starter's pinned versions on day one (Next 16.4 was out, but Payload's starter pins 16.3.3; upgrade together with Payload later).
+Who: AI, under the phase 0 plan approved by the user
+
 ## D-010 · Optional customer accounts with guest checkout · 2026-11-06 · replaces D-007
 Decided: Parents can create an optional account (Payload's built-in auth on a separate `Customers` collection, never the staff `Users` login) for order history, PDF re-downloads, fees due, child profiles, saved addresses and a cart that follows them across devices. Guest checkout stays, with the emailed order link and `/orders/find`. Guest orders link to an account once the same email is verified. Built in phase 6b, after courses.
 Why: Monthly fees, siblings, PDF re-downloads and NRI parents all benefit from an account, and the LMS and app need logins anyway. Payload's auth handles hashing, verification, reset and lockout, so no login code is hand-written. The real risk, one parent seeing another family's data, is covered by access-rule tests on pages, REST and GraphQL.
