@@ -1,0 +1,5 @@
+# Packages allowed to run install scripts (same list the Payload starter approves).
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
