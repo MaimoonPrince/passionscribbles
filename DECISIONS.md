@@ -1,0 +1,75 @@
+# DECISIONS.md
+
+Every decision that shapes the site, with the reason and what we didn't choose. Add new entries at the top. Never delete an entry; if a decision changes, add a new one that says "replaces D-00X".
+
+Format:
+
+```
+## D-00X · Title · YYYY-MM-DD
+Decided: …
+Why: …
+Not chosen: …
+Who: (user / founder / AI proposal approved by user)
+```
+
+---
+
+## D-010 · Optional customer accounts with guest checkout · 2026-11-06 · replaces D-007
+Decided: Parents can create an optional account (Payload's built-in auth on a separate `Customers` collection, never the staff `Users` login) for order history, PDF re-downloads, fees due, child profiles, saved addresses and a cart that follows them across devices. Guest checkout stays, with the emailed order link and `/orders/find`. Guest orders link to an account once the same email is verified. Built in phase 6b, after courses.
+Why: Monthly fees, siblings, PDF re-downloads and NRI parents all benefit from an account, and the LMS and app need logins anyway. Payload's auth handles hashing, verification, reset and lockout, so no login code is hand-written. The real risk, one parent seeing another family's data, is covered by access-rule tests on pages, REST and GraphQL.
+Not chosen: no accounts (D-007); accounts required before buying (loses phone shoppers from Instagram); Google or phone-OTP sign-in (later).
+Who: user
+
+## D-009 · MP Tutoring Academy signature interaction · 2026-11-06
+Decided: A "stack of books" course finder. The visitor answers two questions (grade or age; what they need), matching courses drop onto a stack as book spines, and tapping a spine opens the course summary. The Lite version is the same two questions with a plain list of course cards.
+Why: It only makes sense for a tutoring academy, fits the dark green and gold library feel, and does a real job (finding the right course).
+Not chosen: reusing the before/after slider or the workbook flip, which belong to Passion Scribbles.
+Who: AI proposal approved by the user
+
+## D-008 · Spelling and brand names · 2026-11-06
+Decided: "Passion Scribbles" (parent), "MP Tutoring Academy", "Modern Kannamma" (double m). Founder: Maimoon Prince.
+Why: The user confirmed the spelling. An old poster says "Modern Kannama"; that is a typo to fix on the next print.
+Not chosen: –
+Who: user
+
+## D-007 · Customers have no passwords on day one · 2026-11-06 · **replaced by D-010**
+Decided: Buyers reach orders through a private emailed link (`/order/[token]`, token stored hashed) and can ask for links again at `/orders/find`. Student accounts arrive with the LMS.
+Why: Hand-written login code is where most small-site breaches start; this avoids it entirely while still letting buyers re-download PDFs.
+Not chosen: customer accounts with passwords; magic-link login (deferred to the LMS phase).
+Who: AI proposal approved by the user (6 Nov 2026)
+
+## D-006 · Region pricing · 2026-11-06
+Decided: Two price regions to start: India (INR) and International (USD), each amount set by hand in admin. Region is guessed from location, switchable by the visitor, and forced by the shipping country for hard copies.
+Why: The user said prices differ by region. Hand-set prices avoid surprise conversions; the shipping rule stops low India prices on goods posted abroad.
+Not chosen: automatic currency conversion; one price for everyone. Open question for the founder: whether PDFs and online classes should also be locked by card country.
+Who: user (regions); AI proposal for the detection rule, approved by the user (6 Nov 2026)
+
+## D-005 · Monthly course fees paid by link, not auto-debit · 2026-11-06
+Decided: Month 1 + mandatory workbook paid at enrolment; later months paid through emailed links.
+Why: Simplest safe option; Razorpay Subscriptions adds mandate set-up and edge cases not needed on day one.
+Not chosen: Razorpay Subscriptions (revisit if late payments become a problem).
+Who: AI proposal approved by the user (6 Nov 2026)
+
+## D-004 · Payments · 2026-11-06
+Decided: Razorpay Standard Checkout (Orders API + webhooks) for India; Razorpay International (if active on her account) and PayPal for abroad. No bank or UPI details on the site.
+Why: Her Razorpay account is active with a refund policy; NRI parents trust PayPal; hosted checkouts keep card data off our servers.
+Not chosen: manual UPI/bank transfer with WhatsApp screenshots (today's method).
+Who: user
+
+## D-003 · Stack · 2026-11-06
+Decided: Next.js + Payload CMS 3 + Postgres on Supabase (Mumbai) + Supabase Storage (public images, private PDFs) + Vercel Pro (Mumbai). Details in `docs/01-tech-stack-and-security.md`.
+Why: Safest option that still allows the 3D layer, batches, PDF watermarking and three languages, and grows into the LMS.
+Not chosen: Shopify (runner-up; less freedom, paid apps), WordPress/WooCommerce, staying on OpenCart.
+Who: user, after the comparison in docs/01
+
+## D-002 · One site, three brand sections · 2026-11-06
+Decided: Everything on passionscribbles.com; MP Tutoring Academy and Modern Kannamma are sections with their own look. Every content item has a `brand` field so they can split into separate sites later.
+Why: One codebase, one admin, one checkout for a solo founder.
+Not chosen: three separate sites now.
+Who: user
+
+## D-001 · Build method · 2026-11-06
+Decided: AI-assisted build from `docs/02` (master prompt) and `docs/03` (phase prompts), following `AGENTS.md`: think first, simplicity, surgical changes, goal-driven checks, small reviewed diffs, commit after each green step, low autonomy for payments and auth.
+Why: The user wants a Karpathy-style workflow that keeps a human in control.
+Not chosen: one-shot "build the whole site" prompting.
+Who: user

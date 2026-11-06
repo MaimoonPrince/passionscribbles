@@ -1,0 +1,7 @@
+# Reference images include a child's photo and a child's name; no consent record yet. Keep out of git.
+assets/reference/
+
+# Secrets
+.env
+.env.local
+.env.*.local
