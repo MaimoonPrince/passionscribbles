@@ -83,7 +83,8 @@ Prefer what's already in the stack: Next.js, Payload CMS 3 and its official plug
 ```
 pnpm dev            # run locally
 pnpm check          # typecheck + lint + unit tests (must pass before every commit)
-pnpm test           # unit tests
+pnpm test           # unit tests (tests/unit, no database)
+pnpm test:int       # integration tests (tests/int, need a test database)
 pnpm test:e2e       # Playwright flows
 pnpm build          # production build
 pnpm payload migrate:create   # new migration after a schema change
