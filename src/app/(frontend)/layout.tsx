@@ -1,10 +1,9 @@
 import React from 'react'
 import './globals.css'
-import './styles.css'
 
 export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+  title: 'Passion Scribbles',
+  description: 'Handwriting workbooks and classes in English, Tamil and Hindi, by Maimoon Prince, Chennai.',
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
@@ -13,7 +12,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <main>{children}</main>
+        <main className="mx-auto max-w-3xl px-4 py-10">{children}</main>
       </body>
     </html>
   )
