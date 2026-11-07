@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-013 · zod and Sentry packages · 2026-11-07
+Decided: Added with exact versions after the package check (6–7 Nov 2026): `zod` 4.6.7 (MIT, ~455M downloads/week, updated 12 Oct 2026, github.com/colinhacks/zod) for server-side input validation, and `@sentry/nextjs` 11.11.0 (MIT, ~17M/week, updated 5 Nov 2026, Sentry's official SDK, github.com/getsentry/sentry-javascript) for error reports with personal data scrubbed.
+Why: Both are in the agreed stack (docs/01) and needed for phase 1 steps 5 and 8.
+Not chosen: hand-written validation; other error trackers.
+Who: user
+
 ## D-012 · Tailwind CSS and shadcn/ui packages · 2026-11-06
 Decided: Added with exact versions after the package check (npm page, weekly downloads, last publish, licence, maintainer), all checked 6 Nov 2026:
 - `tailwindcss` 4.3.4, `@tailwindcss/postcss` 4.3.4, `postcss` 8.5.32 (MIT; 60M–410M/week; updated Oct–Nov 2026).
