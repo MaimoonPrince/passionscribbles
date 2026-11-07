@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passion Scribbles · Home mockup v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Source+Sans+3:wght@400;600;700&family=Parisienne&family=Kalam:wght@400;700&family=Reenie+Beanie&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf6ee; --paper-2:#f2eadb; --paper-3:#eadfca;
+  --ink:#1b1f3b; --ink-2:#454a6b; --ink-3:#7a7f99; --nib:#22306e;
+  --rule:#cdd9ec; --margin:#eaa6a1;
+  --ps:#c4453a; --ps-soft:#f7ddd6;
+  --gold:#c9a227; --gold-2:#e7cf7a; --mp:#0e3b2c; --mp-2:#16523e;
+  --mk:#8f2347; --mk-deep:#2a0d1a; --turmeric:#eeaa1c;
+  --card:#fffdf8; --line:#e7dcc8;
+  --r:18px; --shadow:0 24px 50px -28px rgba(27,31,59,.45);
+  --serif:"Fraunces","Noto Sans Tamil","Noto Sans Devanagari",Georgia,serif;
+  --sans:"Source Sans 3","Noto Sans Tamil","Noto Sans Devanagari",system-ui,sans-serif;
+  --script:"Parisienne",cursive;
+  --hand:"Kalam","Noto Sans Devanagari","Noto Sans Tamil",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.65 var(--sans);background:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+body.ta{line-height:1.8}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.tag{display:inline-block;font:600 11px/1.2 var(--sans);letter-spacing:.02em;padding:3px 8px;border-radius:999px;background:#fff1bf;color:#6b5200;border:1px solid #efd47a;vertical-align:middle}
+.eyebrow{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ps)}
+h2{font:500 clamp(30px,4.2vw,50px)/1.08 var(--serif);letter-spacing:-.01em;margin:8px 0 10px}
+h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--ps);font-size:1.15em;letter-spacing:0}
+.lead{color:var(--ink-2);max-width:56ch;margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:13px 22px;border-radius:999px;font:600 16px var(--sans);border:1.5px solid var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(27,31,59,.6)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ps{background:var(--ps);border-color:var(--ps);color:#fff}
+section{padding:96px 0;position:relative}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.mockbar{background:var(--ink);color:#e9e6f5;font-size:12.5px;text-align:center;padding:6px 12px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(250,246,238,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+.logo{font:38px/1 var(--script);text-decoration:none;white-space:nowrap;position:relative}
+.logo span{color:var(--ps)}
+.logo svg{position:absolute;right:-16px;top:-4px;width:16px;height:16px}
+.brands{display:flex;gap:4px;font-size:14.5px}
+.brands a{text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.brands a:hover{background:var(--paper-2)}
+.brands a.on{background:var(--ink);color:#fff}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center;padding-right:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:2px}
+.seg button{border:0;background:none;padding:5px 10px;border-radius:999px;font:600 13px var(--sans);color:var(--ink-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.cartbtn{position:relative;border:1px solid var(--line);background:var(--card);border-radius:999px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
+.cartbtn b{position:absolute;top:-5px;right:-5px;background:var(--ps);color:#fff;font:700 11px/18px var(--sans);min-width:18px;height:18px;border-radius:9px;text-align:center;transition:transform .3s}
+.cartbtn b.bump{transform:scale(1.5)}
+
+/* ---------- hero ---------- */
+.hero{padding:34px 0 70px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:54px;align-items:center}
+.hero h1{font:400 clamp(42px,6.2vw,82px)/1.02 var(--serif);letter-spacing:-.02em;margin:16px 0 20px}
+.hero h1 .s{display:block;font:400 1.22em/1.05 var(--script);color:var(--nib);letter-spacing:0;position:relative;width:max-content;max-width:100%}
+body.ta .hero h1 .s,body.hi .hero h1 .s{font:700 .78em/1.3 var(--hand)}
+.hero h1 .s svg{position:absolute;left:0;bottom:-6px;width:100%;height:18px;overflow:visible}
+.hero h1 .s path{fill:none;stroke:var(--ps);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s .6s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .lead{font-size:19px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 26px}
+.trust{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px;color:var(--ink-2)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust i{width:8px;height:8px;border-radius:50%;background:var(--ps);display:inline-block}
+
+.desk{position:relative;padding:30px 10px 10px}
+.notebook{position:relative;transform:rotate(-2.2deg);border-radius:6px 16px 16px 6px;background:
+  linear-gradient(90deg,transparent 64px,var(--margin) 64px,var(--margin) 66px,transparent 66px),
+  repeating-linear-gradient(180deg,transparent 0 41px,var(--rule) 41px 42px) 0 26px/100% 100% no-repeat,
+  #fffdf7;aspect-ratio:5/4.3;box-shadow:0 2px 0 #eee6d6,0 4px 0 #e6dcc8,0 6px 0 #ddd1bb,0 40px 60px -30px rgba(27,31,59,.55)}
+.notebook::before{content:"";position:absolute;left:18px;right:18px;top:-14px;height:30px;
+  background:radial-gradient(circle at 10px 15px,transparent 5px,#5d6070 5.5px,#8c8fa0 7px,transparent 7.5px) 0 0/24px 30px repeat-x}
+.notebook .guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.guide text{font:700 600px/1 var(--hand);fill:rgba(34,48,110,.07);stroke:rgba(34,48,110,.5);stroke-width:3.5;stroke-dasharray:2 13;stroke-linecap:round}
+.notebook canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;border-radius:inherit}
+.nb-hint{position:absolute;left:84px;top:34px;font:22px var(--hand);color:var(--ink-2);pointer-events:none}
+.nb-actions{position:absolute;right:16px;bottom:14px;display:flex;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(255,253,248,.92);border-radius:999px;padding:7px 14px;font:600 13.5px var(--sans);color:var(--ink);cursor:pointer;text-decoration:none}
+.stamp{position:absolute;right:26px;top:30px;transform:rotate(12deg) scale(2.2);opacity:0;border:3px solid var(--ps);color:var(--ps);border-radius:10px;padding:2px 12px;font:700 22px var(--hand);transition:all .5s cubic-bezier(.2,1.6,.4,1);pointer-events:none;background:rgba(255,253,247,.7)}
+.done .stamp{opacity:.95;transform:rotate(12deg) scale(1)}
+.prop{position:absolute;pointer-events:none;animation:float 7s ease-in-out infinite}
+.prop.pencil{right:-18px;bottom:-26px;width:210px;animation-delay:-2s}
+.prop.nib{left:-34px;top:38%;width:70px;z-index:2}
+.prop.blot{left:12%;bottom:-18px;width:60px;opacity:.9;animation:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-10px) rotate(var(--rot,0deg))}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:var(--ink);color:#f3efe4;overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-flex;gap:46px;padding:16px 0;animation:mq 38s linear infinite;font:400 26px var(--serif)}
+.marquee span:nth-child(odd){font-family:var(--script);font-size:32px;color:var(--gold-2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- doors ---------- */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.door{position:relative;border-radius:var(--r);overflow:hidden;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;text-decoration:none;box-shadow:var(--shadow);transition:transform .25s ease;transform-style:preserve-3d;will-change:transform}
+.door h3{font:500 30px/1.1 var(--serif);margin:0 0 8px}
+.door p{margin:0 0 18px;font-size:15.5px;opacity:.9}
+.door .go{font:600 15px var(--sans);display:inline-flex;gap:8px;align-items:center}
+.door .art{position:absolute;inset:0 0 auto 0;height:62%;display:grid;place-items:center}
+.door.ps{background:#fffdf8;color:var(--ink);border:1px solid var(--line)}
+.door.ps .art{background:linear-gradient(90deg,transparent 40px,var(--margin) 40px,var(--margin) 42px,transparent 42px),repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px)}
+.door.mp{background:radial-gradient(120% 80% at 80% 0%,var(--mp-2),var(--mp));color:#f4ecd6}
+.door.mp h3{background:linear-gradient(100deg,#b8901c,#f3dc8c 45%,#b8901c 70%,#e9cf72);-webkit-background-clip:text;background-clip:text;color:transparent}
+.door.mk{background:radial-gradient(120% 90% at 20% 0%,#b0315b,var(--mk) 50%,var(--mk-deep));color:#fff}
+.door.mk h3{color:#ffd27a}
+.door .art svg{width:78%;max-height:88%;overflow:visible}
+
+/* ---------- shelf ---------- */
+.shelf{background:linear-gradient(180deg,var(--paper-2),var(--paper))}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px}
+.item{display:flex;flex-direction:column}
+.stage{perspective:1100px;padding:18px 18px 0}
+.book{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.item:hover .book{transform:rotateY(-30deg) rotateX(6deg) translateX(10px)}
+.cover,.pages{position:absolute;inset:0;border-radius:4px 10px 10px 4px}
+.pages{background:repeating-linear-gradient(90deg,#fff 0 2px,#ece5d6 2px 3px);transform:translateZ(-14px) translateX(6px);box-shadow:0 30px 40px -24px rgba(0,0,0,.55)}
+.cover{transform:translateZ(0);overflow:hidden;padding:26px 18px 18px 34px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset -10px 0 20px -14px rgba(0,0,0,.35)}
+.cover::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:16px;background:radial-gradient(circle at 8px 8px,#2c2f40 3.5px,#a9acbb 4px,#a9acbb 5px,transparent 5.5px) 0 0/16px 15px repeat-y}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 35%,transparent 70%,rgba(255,255,255,.12));pointer-events:none}
+.cover small{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.cover b{font:500 23px/1.12 var(--serif);text-shadow:0 2px 10px rgba(0,0,0,.18)}
+.cover .doodle{position:absolute;right:-10px;top:18%;width:62%;opacity:.95}
+.cover small,.cover b{position:relative;z-index:1}
+.c1{background:linear-gradient(155deg,#7d9ae6,#9c6cd0 70%)}
+.c2{background:linear-gradient(155deg,#f09a5b,#c4453a 75%)}
+.c3{background:linear-gradient(155deg,#3fb3a0,#1f6c7a 80%)}
+.c4{background:linear-gradient(155deg,#f2c14e,#d7811e 80%)}
+.meta{padding:26px 4px 0}
+.meta h4{font:500 19px/1.25 var(--serif);margin:0 0 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.price{font:600 24px var(--serif)}
+.price small{font:400 13px var(--sans);color:var(--ink-3)}
+.add{border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 14px var(--sans);padding:10px 16px;cursor:pointer;transition:background .2s}
+.add.ok{background:#1f8f4e}
+
+/* ---------- how ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:50px;position:relative}
+.steps svg.path{position:absolute;left:8%;right:8%;top:34px;width:84%;height:40px;overflow:visible}
+.steps svg.path path{fill:none;stroke:var(--ps);stroke-width:2;stroke-dasharray:6 8;opacity:.6}
+.step{position:relative;text-align:center;padding:0 10px}
+.step .n{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font:44px/1 var(--script);color:var(--ps);box-shadow:var(--shadow)}
+.step h3{font:500 24px var(--serif);margin:0 0 6px}
+.step p{color:var(--ink-2);margin:0}
+
+/* ---------- results ---------- */
+.res-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;margin-top:40px;align-items:stretch}
+.ba{position:relative;border-radius:var(--r);overflow:hidden;min-height:360px;box-shadow:var(--shadow);user-select:none;background:#fffdf7}
+.ba .pane{position:absolute;inset:0;padding:74px 26px 26px 84px;background:linear-gradient(90deg,transparent 60px,var(--margin) 60px,var(--margin) 62px,transparent 62px),repeating-linear-gradient(180deg,transparent 0 39px,var(--rule) 39px 40px),#fffdf7}
+.ba .before p{font:31px/40px "Reenie Beanie",cursive;margin:0;color:#3b3f55;transform:rotate(-1.2deg);word-spacing:-2px}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .after p{font:25px/40px var(--hand);margin:0;color:var(--nib)}
+.ba .lbl{position:absolute;top:16px;font:40px/1 var(--script);color:var(--ps)}
+.ba .before .lbl{left:84px}.ba .after .lbl{right:22px}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--ink);pointer-events:none}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.quotes{display:grid;gap:18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
+.q::before{content:"“";position:absolute;top:-18px;left:18px;font:90px/1 var(--serif);color:var(--ps-soft)}
+.q p{font:400 19px/1.45 var(--serif);margin:0 0 10px;position:relative}
+.q small{color:var(--ink-3)}
+
+/* ---------- batches ---------- */
+.batches{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.bt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
+.bt:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.bt .brandline{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.bt h4{font:500 22px/1.2 var(--serif);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--paper-2);border-radius:999px;padding:3px 10px;font-size:13.5px}
+.seats{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.seats i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink-3)}
+.seats i.t{background:var(--ink);border-color:var(--ink)}
+.bt .left{font-size:14px;color:var(--ink-2)}
+.bt .left.low{color:var(--ps);font-weight:600}
+.local{font-size:13px;color:var(--ink-3)}
+
+/* ---------- founder ---------- */
+.founder{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:220px 220px var(--r) var(--r);overflow:hidden;background:
+  radial-gradient(80% 60% at 50% 30%,#f1e3c8,transparent 70%),linear-gradient(170deg,#e4d2b0,#b99668);box-shadow:var(--shadow)}
+.portrait span{position:absolute;inset:auto 0 24px 0;text-align:center;font-size:14px;color:#5e4a2c}
+.portrait svg{position:absolute;left:50%;top:18%;transform:translateX(-50%);width:62%;opacity:.55}
+.ring{position:absolute;inset:-14px;border:1.5px solid var(--ps);border-radius:234px 234px 26px 26px;opacity:.4;pointer-events:none}
+.founder blockquote{font:300 clamp(26px,3.2vw,40px)/1.25 var(--serif);margin:16px 0 22px;letter-spacing:-.01em}
+.founder blockquote em{font-family:var(--script);font-style:normal;color:var(--ps);font-size:1.15em}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.creds span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;background:var(--card)}
+.sig{font:64px/1 var(--script);color:var(--nib)}
+
+/* ---------- kannamma ---------- */
+.mkband{background:radial-gradient(90% 120% at 85% 20%,#4a1428,var(--mk-deep) 60%);color:#f7e6ec;border-radius:30px;padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+.mkband h2{color:#fff}.mkband h2 em{color:var(--turmeric)}
+.mkband .lead{color:#ecd0da}
+.kolam{width:100%;max-width:440px;margin:auto;display:block;overflow:visible}
+.kolam circle{fill:var(--turmeric);filter:drop-shadow(0 0 6px rgba(238,170,28,.8))}
+.kolam path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 5s cubic-bezier(.4,0,.2,1)}
+.kolam.drawn path{stroke-dashoffset:0}
+.stats{display:flex;gap:34px;margin:30px 0}
+.stats b{display:block;font:500 46px/1 var(--serif);color:var(--turmeric)}
+.stats small{font-size:14px;color:#e6c3cf}
+.btn.mkb{border-color:var(--turmeric);color:var(--turmeric)}
+
+/* ---------- schools + championship ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{border-radius:var(--r);padding:40px;position:relative;overflow:hidden;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end}
+.panel h3{font:500 32px/1.1 var(--serif);margin:0 0 10px}
+.panel p{margin:0 0 22px;max-width:44ch}
+.panel.school{background:var(--card);border:1px solid var(--line)}
+.panel.school .ruled{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 35px,rgba(205,217,236,.55) 35px 36px);pointer-events:none}
+.panel.champ{background:linear-gradient(150deg,#1b1f3b,#2c3263);color:#f1edff}
+.medal{position:absolute;right:28px;top:22px;width:130px;animation:float 6s ease-in-out infinite}
+.panel.champ .btn{border-color:var(--gold-2);color:var(--gold-2)}
+.panel > *{position:relative}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:#cfd0e0;margin-top:40px;padding:70px 0 40px}
+footer .big{font:clamp(54px,9vw,120px)/1 var(--script);color:#fff;margin:0 0 30px}
+footer .big span{color:var(--ps)}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;font-size:15px}
+.fcols h5{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);margin:0 0 10px}
+.fcols a{display:block;text-decoration:none;opacity:.85;margin:3px 0}
+.fine{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;background:#1f8f4e;color:#fff;text-decoration:none;padding:12px 18px 12px 14px;border-radius:999px;font-weight:600;box-shadow:0 14px 26px -12px rgba(0,0,0,.6)}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-grid,.founder,.mkband,.res-grid,.duo{grid-template-columns:1fr}
+  .doors,.batches{grid-template-columns:1fr 1fr}
+  .books{grid-template-columns:1fr 1fr}
+  .mkband{padding:40px 24px}
+  .founder{gap:36px}
+}
+@media (max-width:640px){
+  section{padding:64px 0}
+  .bar{gap:10px}
+  .logo{font-size:30px}
+  .brands{order:3;width:100%;overflow-x:auto;font-size:13.5px;scrollbar-width:none}
+  .tools{gap:6px}
+  .seg button{padding:4px 8px;font-size:12.5px}
+  .doors,.batches,.steps{grid-template-columns:1fr}
+  .steps svg.path{display:none}
+  .door{min-height:360px}
+  .books{gap:18px}
+  .cover b{font-size:18px}
+  .cover .doodle{width:46%;top:12%;opacity:.45}
+  .meta h4{font-size:16px}
+  .row{flex-direction:column;align-items:flex-start}
+  .guide text{font-size:560px}
+  .nb-hint{left:76px;top:28px;font-size:18px}
+  .prop.pencil{width:140px;right:-6px}
+  .prop.nib{width:60px;left:-6px}
+  .fcols{grid-template-columns:1fr 1fr}
+  .panel{padding:28px}
+  .medal{width:90px}
+  .wa span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 .s path,.kolam path{stroke-dashoffset:0}
+}
+body.lite .notebook canvas,body.lite .nb-actions,body.lite .prop{display:none}
+body.lite .rv{opacity:1;transform:none;transition:none}
+body.lite .marquee div{animation:none}
+</style>
+</head>
+<body>
+<div class="mockbar">Design mockup v1 · sample content · prices and names still to be confirmed by Maimoon · not the live site</div>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a class="logo" href="#">Passion <span>Scribbles</span><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z" fill="#c4453a"/></svg></a>
+    <nav class="brands" aria-label="Brands">
+      <a class="on" href="#">Passion Scribbles</a>
+      <a href="#doors">MP Tutoring Academy</a>
+      <a href="#kannamma">Modern Kannamma</a>
+    </nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Language">
+        <button data-lang="en" aria-pressed="true">EN</button>
+        <button data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+        <button data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+      </div>
+      <div class="seg" role="group" aria-label="Shopping from">
+        <button data-region="in" aria-pressed="true">₹ India</button>
+        <button data-region="intl" aria-pressed="false">$ Abroad</button>
+      </div>
+      <button class="cartbtn" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b id="cartN">0</b></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow" data-i18n="eyebrow">Handwriting · Calligraphy · Learning · Chennai</div>
+      <h1><span data-i18n="h1a">Beautiful handwriting begins with</span>
+        <span class="s"><span data-i18n="h1b">one letter.</span><svg viewBox="0 0 300 18" preserveAspectRatio="none"><path pathLength="1" d="M2 12 C 60 2, 120 18, 180 8 S 270 4, 298 10"/></svg></span></h1>
+      <p class="lead" data-i18n="lead">Workbooks and classes in English, Tamil and Hindi, made with love by Maimoon Prince. Posted across India and abroad, or downloaded today.</p>
+      <div class="cta">
+        <a class="btn primary" href="#shop" data-i18n="cta1">Shop workbooks</a>
+        <a class="btn" href="#batches" data-i18n="cta2">Find a class</a>
+      </div>
+      <div class="trust"><span><i></i>English · தமிழ் · हिन्दी</span><span><i></i>Online &amp; in Mogappair</span><span><i></i>Kits posted worldwide</span></div>
+    </div>
+
+    <div class="desk">
+      <svg class="prop nib" style="--rot:-28deg" viewBox="0 0 80 160" aria-hidden="true"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#b8901c"/><stop offset=".5" stop-color="#f3dc8c"/><stop offset="1" stop-color="#a77f15"/></linearGradient></defs><path d="M40 4 L70 70 Q72 88 40 156 Q8 88 10 70 Z" fill="url(#g1)"/><path d="M40 70 L40 150" stroke="#5a4510" stroke-width="2"/><circle cx="40" cy="70" r="6" fill="#5a4510"/></svg>
+      <div class="notebook" id="nb">
+        <svg class="guide" viewBox="0 0 1000 860" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><text id="gl" x="520" y="700" text-anchor="middle">a</text></svg>
+        <canvas id="ink" aria-label="Tracing area. Draw over the dotted letter, or use Write it for me."></canvas>
+        <div class="nb-hint" data-i18n="hint">Trace me to begin ✎</div>
+        <div class="stamp" data-i18n="stamp">Lovely!</div>
+        <div class="nb-actions">
+          <button class="chip" id="wfm" data-i18n="wfm">Write it for me</button>
+          <button class="chip" id="clr" data-i18n="clr">Clear</button>
+        </div>
+      </div>
+      <svg class="prop pencil" style="--rot:-14deg" viewBox="0 0 260 40" aria-hidden="true"><rect x="40" y="8" width="180" height="24" rx="3" fill="#f2c14e"/><rect x="40" y="8" width="180" height="8" fill="#f7d77e"/><rect x="214" y="6" width="34" height="28" rx="4" fill="#e7a3a0"/><rect x="206" y="6" width="12" height="28" fill="#b9b9c4"/><path d="M40 8 L6 20 L40 32 Z" fill="#f0d9b5"/><path d="M14 17 L6 20 L14 23 Z" fill="#1b1f3b"/></svg>
+      <svg class="prop blot" viewBox="0 0 60 40" aria-hidden="true"><path d="M8 22c-6-8 6-18 16-12 6-8 22-6 22 6 10 2 10 16-2 16-4 6-18 6-20-2-10 4-20-2-16-8z" fill="#22306e" opacity=".85"/><circle cx="52" cy="8" r="3" fill="#22306e"/><circle cx="4" cy="36" r="2" fill="#22306e"/></svg>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Handwriting</span><span>Calligraphy</span><span>Hand-lettering</span><span>Phonics</span><span>Drawing</span><span>Tamil · English · Hindi</span><span>Clarity sessions</span><span>Confidence</span>
+  <span>Handwriting</span><span>Calligraphy</span><span>Hand-lettering</span><span>Phonics</span><span>Drawing</span><span>Tamil · English · Hindi</span><span>Clarity sessions</span><span>Confidence</span>
+</div></div>
+
+<!-- ================= DOORS ================= -->
+<section id="doors">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">One home, three paths</div>
+    <h2>Learn to write. Learn to <em>grow</em>. Learn to lead.</h2>
+    <p class="lead">Passion Scribbles is the home. Inside it live a tutoring academy and a movement for women.</p></div>
+    <div class="doors">
+      <a class="door ps rv" href="#shop">
+        <div class="art"><svg viewBox="0 0 300 160"><path pathLength="1" class="loopdraw" d="M20 120 C 60 20, 90 20, 100 80 S 140 150, 160 80 S 210 10, 230 70 S 270 130, 285 60" fill="none" stroke="#22306e" stroke-width="5" stroke-linecap="round"/><g transform="translate(272 22) rotate(35)"><path d="M0 0 L14 40 Q15 50 0 90 Q-15 50 -14 40 Z" fill="#c9a227"/><circle cx="0" cy="40" r="3.5" fill="#5a4510"/></g></svg></div>
+        <h3>Passion Scribbles</h3>
+        <p>Handwriting workbooks, calligraphy, hand-lettering and drawing, for every age.</p>
+        <span class="go">Explore workbooks →</span>
+      </a>
+      <a class="door mp rv" href="#batches">
+        <div class="art"><svg viewBox="0 0 300 170"><g stroke="#0a2a1f" stroke-width="1.5">
+          <rect x="40" y="40" width="34" height="120" rx="3" fill="#c9a227"/><rect x="78" y="25" width="30" height="135" rx="3" fill="#f3e7c4"/><rect x="112" y="55" width="38" height="105" rx="3" fill="#1d6b51"/><rect x="154" y="35" width="28" height="125" rx="3" fill="#e7cf7a"/>
+          <rect x="186" y="60" width="36" height="100" rx="3" fill="#f3e7c4" transform="rotate(12 204 160)"/></g>
+          <g fill="#0e3b2c"><rect x="46" y="60" width="22" height="3"/><rect x="46" y="68" width="22" height="3"/><rect x="118" y="80" width="26" height="3" fill="#e7cf7a"/><rect x="83" y="50" width="20" height="3"/></g>
+          <path d="M20 160 H280" stroke="#e7cf7a" stroke-width="3"/><path d="M232 40 l8 -16 l8 16 l17 2 l-13 11 l4 17 l-16 -9 l-16 9 l4 -17 l-13 -11 z" fill="#e7cf7a"/></svg></div>
+        <h3>MP Tutoring Academy</h3>
+        <p>Tutoring to Grade 12, phonics, language basics, Hindi Prachar Sabha and TNPSC/UPSC guidance.</p>
+        <span class="go">Find your course →</span>
+      </a>
+      <a class="door mk rv" href="#kannamma">
+        <div class="art"><svg viewBox="0 0 200 160" id="miniKolam"></svg></div>
+        <h3>Modern Kannamma</h3>
+        <p>Clarity sessions, entrepreneurship and a community of women who build together.</p>
+        <span class="go">Join the circle →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHELF ================= -->
+<section class="shelf" id="shop">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">The workbook shelf</div>
+    <h2>Workbooks children <em>actually</em> love.</h2>
+    <p class="lead">Spiral-bound, printed in colour, posted with a personalised name bookmark, pencil and a thank-you card. Or download a watermarked PDF today. <span class="tag">Sample prices to confirm</span></p></div>
+    <div class="books" id="books"></div>
+  </div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section>
+  <div class="wrap">
+    <div class="rv" style="text-align:center"><div class="eyebrow">How it works</div>
+    <h2>From <em>scribble</em> to proud, in three steps.</h2></div>
+    <div class="steps">
+      <svg class="path" viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M0 20 C 160 -10, 340 50, 500 20 S 840 -10, 1000 20"/></svg>
+      <div class="step rv"><div class="n">1</div><h3>Pick a workbook or class</h3><p>English, Tamil or Hindi; straight or slanting; online or in Mogappair.</p></div>
+      <div class="step rv"><div class="n">2</div><h3>Practise a little, often</h3><p>Ten guided minutes a day, with three live classes a week if you join a batch.</p></div>
+      <div class="step rv"><div class="n">3</div><h3>See the change</h3><p>Before and after pages your child will want to show everyone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">Results</div>
+    <h2>Drag to see the <em>difference</em>.</h2>
+    <p class="lead">Real before/after photos appear here only with a parent's written consent. <span class="tag">Illustration</span></p></div>
+    <div class="res-grid">
+      <div class="ba rv">
+        <div class="pane before"><span class="lbl">Before</span><p>the quick brown fox jumps over the lazy dog. my letters are messy and i write very slowly</p></div>
+        <div class="pane after" id="after"><span class="lbl">After</span><p>The quick brown fox jumps over the lazy dog. My letters are neat, clear and confident.</p></div>
+        <div class="handle" id="handle"></div>
+        <input type="range" id="baR" min="0" max="100" value="50" aria-label="Compare before and after">
+      </div>
+      <div class="quotes">
+        <div class="q rv"><p>My son now writes his notes without being asked. His teacher noticed in two weeks.</p><small>Parent of a Grade 4 student · <span class="tag">Sample quote</span></small></div>
+        <div class="q rv"><p>The Tamil workbook finally made உ and ஊ click for my daughter in Dubai.</p><small>NRI parent · <span class="tag">Sample quote</span></small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BATCHES ================= -->
+<section id="batches" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">Upcoming batches</div>
+    <h2>Pick a batch. <em>Save</em> a seat.</h2>
+    <p class="lead">The mandatory workbook is added for you at checkout. <span class="tag">Sample batches</span></p></div>
+    <div class="batches" id="batchGrid"></div>
+  </div>
+</section>
+
+<!-- ================= FOUNDER ================= -->
+<section>
+  <div class="wrap founder">
+    <div class="rv" style="position:relative">
+      <div class="ring"></div>
+      <div class="portrait"><svg viewBox="0 0 100 120"><circle cx="50" cy="38" r="22" fill="#fff" opacity=".6"/><path d="M10 120 C 14 80, 86 80, 90 120 Z" fill="#fff" opacity=".6"/></svg><span>Maimoon's portrait goes here</span></div>
+    </div>
+    <div class="rv">
+      <div class="eyebrow">From a whisper to a symphony</div>
+      <blockquote>“Every child deserves handwriting they're <em>proud</em> of, and every woman deserves a voice that's heard.”</blockquote>
+      <div class="creds"><span>Mother of two</span><span>BA Tamil Literature</span><span>MPA</span><span>DCA</span><span>Calligrapher</span><span>Illustrator</span><span>Handwriting coach</span></div>
+      <div class="sig">Maimoon Prince</div>
+      <p class="lead" style="margin-top:14px">Founder, Passion Scribbles · MP Tutoring Academy · Modern Kannamma <span class="tag">Quote is a placeholder</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KANNAMMA ================= -->
+<section id="kannamma" style="padding-top:20px">
+  <div class="wrap">
+    <div class="mkband rv">
+      <div>
+        <div class="eyebrow" style="color:var(--turmeric)">Modern Kannamma</div>
+        <h2>Every dot is a woman. Every loop, a <em>dream</em> built together.</h2>
+        <p class="lead">Clarity sessions, entrepreneurship training and community events for women ready to learn, earn and lead. <span class="tag">Kolam motif to confirm</span></p>
+        <div class="stats"><div><b data-count="120">0</b><small>women joined</small></div><div><b data-count="18">0</b><small>events held</small></div><div><b data-count="9">0</b><small>businesses started</small></div></div>
+        <a class="btn mkb" href="#">Join the next event →</a>
+      </div>
+      <svg class="kolam" id="kolam" viewBox="0 0 320 320" role="img" aria-label="A kolam drawing itself around a grid of dots"><g id="kl"></g><g id="kd"></g></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCHOOLS + CHAMPIONSHIP ================= -->
+<section style="padding-top:20px">
+  <div class="wrap duo">
+    <div class="panel school rv"><div class="ruled"></div>
+      <div class="eyebrow">For schools</div>
+      <h3>Bring the method to your classrooms.</h3>
+      <p>Class sets of workbooks, a weekly handwriting period with a certified coach, or training for your own teachers.</p>
+      <div><a class="btn primary" href="#">Talk to us</a></div>
+    </div>
+    <div class="panel champ rv">
+      <svg class="medal" viewBox="0 0 120 160" aria-hidden="true"><path d="M30 0 L60 60 L90 0 Z" fill="#c4453a"/><path d="M45 0 L60 30 L75 0Z" fill="#f7ddd6"/><circle cx="60" cy="100" r="48" fill="url(#gm)"/><circle cx="60" cy="100" r="38" fill="none" stroke="#fff6d0" stroke-width="2" opacity=".7"/><text x="60" y="114" text-anchor="middle" font-family="Parisienne" font-size="40" fill="#5a4510">1</text><defs><radialGradient id="gm" cx=".35" cy=".3"><stop offset="0" stop-color="#fff2b8"/><stop offset=".55" stop-color="#d9b13c"/><stop offset="1" stop-color="#9b7614"/></radialGradient></defs></svg>
+      <div class="eyebrow" style="color:var(--gold-2)">Season 1 · Chennai · 2027</div>
+      <h3>The handwriting + memory championship.</h3>
+      <p>Neat writing meets sharp memory. School rounds, zone rounds and a city finale on Children's Day weekend. <span class="tag">Name to be chosen</span></p>
+      <div><a class="btn" href="#">Register interest</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Passion <span>Scribbles</span></p>
+    <div class="fcols">
+      <div><h5>Shop</h5><a href="#">Workbooks</a><a href="#">Kits</a><a href="#">PDF downloads</a></div>
+      <div><h5>Learn</h5><a href="#">Courses &amp; batches</a><a href="#">MP Tutoring Academy</a><a href="#">For schools</a></div>
+      <div><h5>Community</h5><a href="#">Modern Kannamma</a><a href="#">Events</a><a href="#">Blog</a></div>
+      <div><h5>Help</h5><a href="#">Find my order</a><a href="#">Shipping</a><a href="#">Refunds</a><a href="#">Privacy</a></div>
+    </div>
+    <div class="fine"><span>Mogappair West, Chennai · @passion_scribbles · @mp_tutoringacademy · @maimoonprince</span>
+      <label><input type="checkbox" id="lite"> Lite mode for slower phones</label></div>
+  </div>
+</footer>
+<a class="wa" href="#" aria-label="Chat on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.2 1.2z"/></svg><span>WhatsApp us</span></a>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let region = 'in', cart = 0;
+const money = n => n == null ? '—' : region === 'in' ? '₹' + n.toLocaleString('en-IN') : 'Coming soon';
+
+/* header goes solid on scroll */
+const hdr = document.getElementById('hdr');
+addEventListener('scroll', () => hdr.classList.toggle('solid', scrollY > 10), { passive: true });
+
+/* ---------- workbooks ---------- */
+const doodles = {
+  kite: '<svg class="doodle" viewBox="0 0 120 120"><path d="M60 8 L100 52 L60 104 L20 52 Z" fill="#fff" opacity=".9"/><path d="M60 8 V104 M20 52 H100" stroke="#9c6cd0" stroke-width="2"/><path d="M60 104 q10 8 0 14 q-10 6 0 14" stroke="#fff" fill="none" stroke-width="2"/></svg>',
+  sun: '<svg class="doodle" viewBox="0 0 120 120"><circle cx="60" cy="60" r="24" fill="#ffe08a"/><g stroke="#ffe08a" stroke-width="5" stroke-linecap="round"><path d="M60 14v14M60 92v14M14 60h14M92 60h14M28 28l10 10M82 82l10 10M28 92l10-10M82 38l10-10"/></g><text x="60" y="70" text-anchor="middle" font-size="26" font-family="Noto Sans Tamil" fill="#c4453a">அ</text></svg>',
+  star: '<svg class="doodle" viewBox="0 0 120 120"><path d="M60 10 l14 30 l32 4 l-24 22 l7 32 l-29 -16 l-29 16 l7 -32 l-24 -22 l32 -4 z" fill="#fff" opacity=".92"/><text x="60" y="76" text-anchor="middle" font-size="30" font-family="Fraunces" fill="#1f6c7a">ab</text></svg>',
+  pen: '<svg class="doodle" viewBox="0 0 120 120"><path d="M20 90 C 40 40, 60 100, 80 50 S 100 30, 108 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="20" cy="90" r="5" fill="#fff"/></svg>',
+};
+const books = [
+  { c: 'c1', d: 'kite', k: 'English', t: 'English Handwriting Workbook', hard: 1800, pdf: null },
+  { c: 'c2', d: 'sun', k: 'தமிழ்', t: 'Tamil Handwriting Workbook', hard: 1800, pdf: null },
+  { c: 'c3', d: 'star', k: 'Phonics', t: 'Phonics Launchpad · 92 pages', hard: 1599, pdf: null },
+  { c: 'c4', d: 'pen', k: 'Kids workshop', t: 'Handwriting & Hand-Lettering', hard: 1800, pdf: 1299 },
+];
+const fmt = {};
+function renderBooks() {
+  document.getElementById('books').innerHTML = books.map((b, i) => `
+    <div class="item rv in">
+      <div class="stage"><div class="book"><div class="pages"></div><div class="cover ${b.c}">${doodles[b.d]}<small>${b.k}</small><b>${b.t}</b></div></div></div>
+      <div class="meta">
+        <h4>${b.t}</h4>
+        <div class="seg" role="group" aria-label="Format"><button data-i="${i}" data-f="hard" aria-pressed="${(fmt[i] || 'hard') === 'hard'}">Hard copy</button><button data-i="${i}" data-f="pdf" aria-pressed="${fmt[i] === 'pdf'}" ${b.pdf ? '' : 'disabled title="No PDF yet"'}>PDF</button></div>
+        <div class="row"><div class="price">${money(fmt[i] === 'pdf' ? b.pdf : b.hard)}</div><button class="add" data-add>Add to cart</button></div>
+      </div>
+    </div>`).join('');
+}
+document.getElementById('books').addEventListener('click', e => {
+  const f = e.target.closest('button[data-f]');
+  if (f && !f.disabled) { fmt[f.dataset.i] = f.dataset.f; renderBooks(); return; }
+  const a = e.target.closest('[data-add]');
+  if (a) { a.classList.add('ok'); a.textContent = 'Added ✓'; bumpCart(); setTimeout(() => { a.classList.remove('ok'); a.textContent = 'Add to cart'; }, 1600); }
+});
+function bumpCart() { const n = document.getElementById('cartN'); n.textContent = ++cart; n.classList.add('bump'); setTimeout(() => n.classList.remove('bump'), 300); }
+
+/* ---------- batches ---------- */
+const batches = [
+  { brand: 'Passion Scribbles', col: 'var(--ps)', t: 'Handwriting Classes · English', days: 'Tue · Thu · Fri', time: '6:30–8:00 pm IST', start: 'Starts 6 Jan', mode: 'Online + offline', left: 3, total: 12, fee: 2499 },
+  { brand: 'MP Tutoring Academy', col: 'var(--mp)', t: 'Phonics Launchpad', days: 'Mon · Wed · Fri', time: '6:30–8:00 pm IST', start: 'Starts 4 Jan', mode: 'Online', left: 7, total: 10, fee: 2299 },
+  { brand: 'Passion Scribbles', col: 'var(--ps)', t: 'Drawing Classes', days: 'Sat · Sun', time: '10:00–11:30 am IST', start: 'Starts 9 Jan', mode: 'Mogappair', left: 0, total: 8, fee: 1499 },
+];
+function renderBatches() {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone, india = /Calcutta|Kolkata/.test(tz);
+  document.getElementById('batchGrid').innerHTML = batches.map(b => `
+    <div class="bt rv in">
+      <div class="brandline" style="color:${b.col}">${b.brand}</div>
+      <h4>${b.t}</h4>
+      <div class="chips"><span>${b.days}</span><span>${b.time}</span><span>${b.mode}</span><span>${b.start}</span></div>
+      ${india ? '' : `<div class="local">Shown in your time (${tz}) on the real site</div>`}
+      <div class="seats" aria-hidden="true">${Array.from({ length: b.total }, (_, i) => `<i class="${i < b.total - b.left ? 't' : ''}"></i>`).join('')}</div>
+      <div class="left ${b.left && b.left <= 3 ? 'low' : ''}">${b.left ? `${b.left} of ${b.total} seats left` : 'Batch full · waitlist open'}</div>
+      <div class="row"><div class="price">${region === 'in' ? money(b.fee) + ' <small>/ month</small>' : 'Coming soon'}</div>
+      <button class="add" ${b.left ? 'data-add' : ''} style="${b.left ? '' : 'background:var(--ink-3)'}">${b.left ? 'Pick this batch' : 'Join waitlist'}</button></div>
+    </div>`).join('');
+}
+document.getElementById('batchGrid').addEventListener('click', e => { if (e.target.closest('[data-add]')) bumpCart(); });
+renderBooks(); renderBatches();
+
+document.querySelectorAll('[data-region]').forEach(b => b.onclick = () => {
+  region = b.dataset.region;
+  document.querySelectorAll('[data-region]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderBooks(); renderBatches();
+});
+
+/* ---------- language (hero only in this mockup; translations are drafts for Maimoon to check) ---------- */
+const T = {
+  en: { L: 'a', eyebrow: 'Handwriting · Calligraphy · Learning · Chennai', h1a: 'Beautiful handwriting begins with', h1b: 'one letter.', lead: 'Workbooks and classes in English, Tamil and Hindi, made with love by Maimoon Prince. Posted across India and abroad, or downloaded today.', cta1: 'Shop workbooks', cta2: 'Find a class', hint: 'Trace me to begin ✎', stamp: 'Lovely!', wfm: 'Write it for me', clr: 'Clear' },
+  ta: { L: 'அ', eyebrow: 'கையெழுத்து · அழகெழுத்து · கற்றல் · சென்னை', h1a: 'அழகான கையெழுத்து', h1b: 'ஒரு எழுத்தில் தொடங்குகிறது.', lead: 'ஆங்கிலம், தமிழ், இந்தி பயிற்சி நூல்களும் வகுப்புகளும், மைமூன் பிரின்ஸ் அன்புடன் உருவாக்கியவை.', cta1: 'பயிற்சி நூல்கள்', cta2: 'வகுப்பைத் தேடுங்கள்', hint: 'தொடங்க என் மேல் எழுதுங்கள் ✎', stamp: 'அருமை!', wfm: 'எனக்காக எழுதுங்கள்', clr: 'அழி' },
+  hi: { L: 'अ', eyebrow: 'लिखावट · सुलेख · सीखना · चेन्नई', h1a: 'सुंदर लिखावट', h1b: 'एक अक्षर से शुरू होती है।', lead: 'अंग्रेज़ी, तमिल और हिंदी की वर्कबुक और कक्षाएँ, मैमून प्रिंस द्वारा प्यार से बनाई गईं।', cta1: 'वर्कबुक देखें', cta2: 'कक्षा चुनें', hint: 'शुरू करने के लिए मुझ पर लिखें ✎', stamp: 'बहुत बढ़िया!', wfm: 'मेरे लिए लिखिए', clr: 'मिटाएँ' },
+};
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
+  const k = b.dataset.lang, L = T[k];
+  document.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.documentElement.lang = k; document.body.classList.toggle('ta', k === 'ta'); document.body.classList.toggle('hi', k === 'hi');
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = L[el.dataset.i18n]);
+  document.getElementById('gl').textContent = L.L; clearInk();
+});
+
+/* ---------- trace to begin: a nib that swells on downstrokes and thins when fast ---------- */
+const nb = document.getElementById('nb'), cv = document.getElementById('ink'), cx = cv.getContext('2d');
+let pts = [], down = false, travelled = 0, w = 4;
+function fit() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+function clearInk() { fit(); travelled = 0; nb.classList.remove('done'); }
+const at = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }; };
+function seg(a, b, c) {
+  const dx = c.x - a.x, dy = c.y - a.y, len = Math.hypot(dx, dy) || 1, dt = Math.max(c.t - a.t, 1);
+  const speed = len / dt, downness = Math.max(0, dy / len);
+  const target = Math.max(2, 3 + downness * 10 - Math.min(speed, 2.5) * 1.6);
+  w += (target - w) * .35;
+  cx.lineCap = cx.lineJoin = 'round'; cx.strokeStyle = '#22306e'; cx.lineWidth = w;
+  cx.shadowColor = 'rgba(34,48,110,.35)'; cx.shadowBlur = 1.2;
+  const m1 = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, m2 = { x: (b.x + c.x) / 2, y: (b.y + c.y) / 2 };
+  cx.beginPath(); cx.moveTo(m1.x, m1.y); cx.quadraticCurveTo(b.x, b.y, m2.x, m2.y); cx.stroke();
+  travelled += Math.hypot(c.x - b.x, c.y - b.y);
+}
+cv.addEventListener('pointerdown', e => { down = true; const p = at(e); pts = [p, p, p]; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (!down) return; const p = at(e); pts.push(p); if (pts.length > 3) pts.shift(); seg(pts[0], pts[1], pts[2]); });
+const lift = () => { down = false; if (travelled > 520) done(); };
+cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
+function done() { nb.classList.add('done'); splash(); }
+function splash() { for (let i = 0; i < 6; i++) { const r = cv.getBoundingClientRect(); cx.beginPath(); cx.fillStyle = 'rgba(34,48,110,.75)'; cx.arc(r.width * (.62 + Math.random() * .3), r.height * (.18 + Math.random() * .25), Math.random() * 3 + 1, 0, 7); cx.fill(); } }
+document.getElementById('clr').onclick = clearInk;
+document.getElementById('wfm').onclick = () => {
+  clearInk();
+  // roughly over the dotted guide letter (centre ~52% across, bowl ~63% down)
+  const r = cv.getBoundingClientRect(), s = r.width * .12, ox = r.width * .5, oy = r.height * .64;
+  const path = []; for (let a = -0.2; a <= Math.PI * 2 + .15; a += .1) path.push({ x: ox + Math.cos(a) * s * .95, y: oy + Math.sin(a) * s });
+  for (let y = -s * 1.05; y <= s * 1.1; y += s * .12) path.push({ x: ox + s * .98, y: oy + y });
+  let i = 2, t0 = performance.now(); pts = [path[0], path[1]];
+  const tick = () => { for (let k = 0; k < 2 && i < path.length; k++, i++) { const p = { ...path[i], t: t0 += 16 }; pts.push(p); if (pts.length > 3) pts.shift(); if (pts.length === 3) seg(pts[0], pts[1], pts[2]); }
+    if (i < path.length) requestAnimationFrame(tick); else done(); };
+  reduce ? (() => { while (i < path.length) { const p = { ...path[i++], t: t0 += 16 }; pts.push(p); if (pts.length > 3) pts.shift(); seg(pts[0], pts[1], pts[2]); } done(); })() : tick();
+};
+addEventListener('resize', fit); fit();
+
+/* ---------- before/after ---------- */
+const baR = document.getElementById('baR');
+baR.oninput = () => { document.getElementById('after').style.clipPath = `inset(0 0 0 ${baR.value}%)`; document.getElementById('handle').style.left = baR.value + '%'; };
+
+/* ---------- kolams ---------- */
+function kolam(svg, n, gap, off, k) {
+  let dots = '', d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const x = off + c * gap, y = off + r * gap; dots += `<circle cx="${x}" cy="${y}" r="${gap / 11}"/>`;
+    d += `M${x} ${y - k} Q${x + k} ${y - k} ${x + k} ${y} Q${x + k} ${y + k} ${x} ${y + k} Q${x - k} ${y + k} ${x - k} ${y} Q${x - k} ${y - k} ${x} ${y - k} `;
+    if (c < n - 1) d += `M${x + k} ${y} Q${x + gap / 2} ${y - gap / 3.4} ${x + gap - k} ${y} `;
+    if (r < n - 1) d += `M${x} ${y + k} Q${x + gap / 3.4} ${y + gap / 2} ${x} ${y + gap - k} `;
+  }
+  const a = off - gap * .6, b = off + (n - 1) * gap + gap * .6, m = (a + b) / 2;
+  d += `M${m} ${a} Q${b} ${a} ${b} ${m} Q${b} ${b} ${m} ${b} Q${a} ${b} ${a} ${m} Q${a} ${a} ${m} ${a} Z`;
+  return { dots, d };
+}
+const big = kolam(null, 5, 52, 56, 21);
+document.getElementById('kd').innerHTML = big.dots;
+document.getElementById('kl').innerHTML = `<path pathLength="1" d="${big.d}"/>`;
+const mini = kolam(null, 3, 40, 60, 16);
+document.getElementById('miniKolam').innerHTML = `<g fill="#eeaa1c">${mini.dots}</g><path d="${mini.d}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" transform="translate(-20 -20)"/>`;
+document.querySelector('#miniKolam g').setAttribute('transform', 'translate(-20 -20)');
+
+/* ---------- reveal on scroll, kolam draw, counters ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target; el.classList.add('in');
+  if (el.querySelector && el.querySelector('#kolam')) {
+    document.getElementById('kolam').classList.add('drawn');
+    el.querySelectorAll('[data-count]').forEach(n => { const to = +n.dataset.count, t0 = performance.now();
+      const step = t => { const p = Math.min((t - t0) / 1600, 1); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      reduce ? n.textContent = to : requestAnimationFrame(step); });
+  }
+  io.unobserve(el);
+}), { threshold: .18 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* tilt the brand doors toward the pointer */
+document.querySelectorAll('.door').forEach(d => {
+  d.addEventListener('pointermove', e => { if (reduce || document.body.classList.contains('lite')) return;
+    const r = d.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    d.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)`; });
+  d.addEventListener('pointerleave', () => d.style.transform = '');
+});
+
+/* lite mode */
+document.getElementById('lite').onchange = e => document.body.classList.toggle('lite', e.target.checked);
+</script>
+</body>
+</html>
