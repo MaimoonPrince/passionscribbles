@@ -27,7 +27,7 @@ export function SiteHeader({ lang, copy, languageNames }: Props) {
       >
         {copy.header.skip}
       </a>
-      <header className="sticky top-3 z-40 m-3 flex h-16 items-center gap-2 rounded-card border border-mist bg-paper-2 pl-4 pr-1.5 supports-[backdrop-filter]:bg-paper-2/92 supports-[backdrop-filter]:backdrop-blur-md has-[details[open]]:[backdrop-filter:none] min-[421px]:pl-5 min-[421px]:pr-2 lg:gap-6">
+      <header className="sticky top-3 z-40 m-3 flex min-h-16 items-center py-1 gap-2 rounded-card border border-mist bg-paper-2 pl-4 pr-1.5 supports-[backdrop-filter]:bg-paper-2/92 supports-[backdrop-filter]:backdrop-blur-md has-[details[open]]:[backdrop-filter:none] min-[421px]:pl-5 min-[421px]:pr-2 lg:gap-6">
         <Link
           href={`/${lang}`}
           aria-label={copy.header.home}
@@ -48,10 +48,12 @@ export function SiteHeader({ lang, copy, languageNames }: Props) {
           <div className="hidden lg:block">
             <LanguageSwitch current={lang} label={copy.header.language} names={languageNames} />
           </div>
-          <Link href={`/${lang}/bag`} className={`${quietButton} max-[420px]:gap-1.5 max-[420px]:px-3`}>
-            <ShoppingBag aria-hidden className="size-[18px]" />
-            {copy.header.bag}
-            <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-pill border border-mist bg-paper px-1.5 text-[0.8125rem] tabular-nums">
+          {/* On narrow phones the labels may wrap inside the button (Tamil runs long) and the count sits
+              on the button's corner, so the header never grows wider than the screen. */}
+          <Link href={`/${lang}/bag`} className={`${quietButton} relative max-[420px]:gap-1.5 max-[420px]:px-3`}>
+            <ShoppingBag aria-hidden className="size-[18px] shrink-0" />
+            <span className="max-[420px]:max-w-[3.75rem]">{copy.header.bag}</span>
+            <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-pill border border-mist bg-paper px-1.5 text-[0.8125rem] tabular-nums max-[420px]:absolute max-[420px]:-right-1 max-[420px]:-top-1">
               0<span className="sr-only"> {copy.header.bagCount}</span>
             </span>
           </Link>
@@ -60,10 +62,10 @@ export function SiteHeader({ lang, copy, languageNames }: Props) {
               backdrop blur, because a blur would make the header (not the screen) the frame for "fixed". */}
           <details className="group lg:hidden">
             <summary className={`${quietButton} cursor-pointer list-none max-[420px]:gap-1.5 max-[420px]:px-3 [&::-webkit-details-marker]:hidden`}>
-              <Menu aria-hidden className="size-[18px] group-open:hidden" />
-              <X aria-hidden className="hidden size-[18px] group-open:block" />
-              <span className="group-open:hidden">{copy.header.menu}</span>
-              <span className="hidden group-open:inline">{copy.header.close}</span>
+              <Menu aria-hidden className="size-[18px] shrink-0 group-open:hidden" />
+              <X aria-hidden className="hidden size-[18px] shrink-0 group-open:block" />
+              <span className="group-open:hidden max-[420px]:max-w-[3.75rem]">{copy.header.menu}</span>
+              <span className="hidden group-open:inline max-[420px]:max-w-[3.75rem]">{copy.header.close}</span>
             </summary>
             <div className="fixed inset-x-3 bottom-3 top-[88px] overflow-y-auto rounded-card border border-mist bg-paper-2 p-6">
               <nav aria-label={copy.nav.label} className="flex flex-col gap-4 text-2xl font-semibold">
