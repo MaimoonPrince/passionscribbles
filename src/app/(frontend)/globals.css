@@ -52,6 +52,9 @@
   --color-input: var(--color-mist);
   --color-ring: var(--color-crystal);
 
+  /* Type (section 3): Anek in three scripts, set up in src/lib/fonts.ts */
+  --font-sans: var(--font-anek-latin), var(--font-anek-tamil), var(--font-anek-devanagari), sans-serif;
+
   --radius-sm: var(--radius-chip);
   --radius-md: var(--radius-chip);
   --radius-lg: var(--radius-chip);
@@ -72,6 +75,24 @@
   body {
     background: var(--color-paper);
     color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.6;
+  }
+  /* Tamil and Hindi marks need more room; they are never uppercased or letter-spaced (section 3). */
+  :lang(ta),
+  :lang(hi) {
+    line-height: 1.75;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   /* Paper grain (section 2.2): one static 4 KB tile at 5% with multiply. Made by scripts/make-grain.mjs. */
   body::after {
