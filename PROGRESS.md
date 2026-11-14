@@ -4,45 +4,59 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Current phase
 
-**Phase 0: Setup** done locally (7 Nov 2026), except the GitHub push, CI run on GitHub and Vercel preview, which need the GitHub repo. **Next: phase 1, walking skeleton.**
+**Redesign phase R1: tokens, type, shell** (`docs/05-redesign-prompt.md`, section 13). Started 14 Nov 2026 after the human said "Go, as planned".
 
-## Phase checklist
+`docs/05` replaces the customer-facing design in phases 3, 8 and 9 of `docs/03` and changes the order flow in phase 4. Decisions D-014 to D-021 record what changed.
 
-- [~] 0. Setup (local done; GitHub, CI run and Vercel preview pending)
-- [ ] 1. Walking skeleton
+## Redesign checklist (docs/05)
+
+- [x] R0. Still mockups: `docs/mockups/home-v2.html` and `docs/mockups/invoice-v1.html`. Approved by the human on 14 Nov 2026 ("Approve both", given in the planning session and relayed here). These two files are the visual reference for R1 onwards; the hero button wording ("See the workbooks", "Find a class") and the line "Calligrapher · handwriting coach · tutor" were accepted with them.
+- [ ] R1. Tokens, type, shell
+- [ ] R2. The handwriting hero
+- [ ] R3. The listing and product pages
+- [ ] R4. Home sections and scroll motion
+- [ ] R5. Bag, checkout and the two payment paths 🔴
+- [ ] R6. Invoice and labels 🔴
+- [ ] R7. Content pages
+- [ ] R8. Quality gate
+
+## Build checklist (docs/03; phases 3, 8 and 9 are replaced by the redesign)
+
+- [x] 0. Setup (GitHub repo private, CI green on GitHub; Vercel preview still to do with phase 1)
+- [~] 1. Walking skeleton: steps 1–7 and 9 done; step 8 (Sentry) built but not committed; step 10 (Vercel preview) waits on the human
 - [ ] 2. Content model and admin
-- [ ] 3. 2D design system and pages
-- [ ] 4. Shop and Razorpay 🔴
+- [ ] 4. Shop and Razorpay 🔴 (order flow changed by D-016; built as R5)
 - [ ] 5. PDF workbooks 🔴
 - [ ] 6. Courses, batches and the workbook bundle 🔴
 - [ ] 6b. Customer accounts 🔴
 - [ ] 7. International (USD, Razorpay International, PayPal) 🔴
-- [ ] 8. Content sections
-- [ ] 9. 3D and interactive layer
 - [ ] 10. Hardening, SEO and launch 🔴
 - [ ] 11. Championship 🔴
 - [ ] 12. MP Academy LMS and app (decide first)
+- Later: 9. 3D layer (postponed by D-020)
 
 ## Done recently
 
-- Phase 0: this folder is the git repo; Payload 3.93 + Next.js 16.3 blank starter (Postgres); Tailwind 4 + shadcn/ui; Vitest + Playwright; `pnpm check`; GitHub Actions workflow; Vercel region `bom1`; `.env.example`.
-- Local dev connects to Supabase (Mumbai, session pooler). `/admin` shows "Create first user"; Payload created its starter tables (dev "push" mode).
-- Node updated to 26.13 by the human. Corepack is gone in Node 25+, so pnpm 11.28.11 is now installed from npm (`npm i -g pnpm@11.28.11`).
-- Home page mockup v0 in `docs/mockups/home-v0.html` (not committed yet; waiting for the human).
+- R0 mockups approved (14 Nov 2026).
+- Phase 1 (7 Nov 2026): staff roles (owner, editor, fulfilment) with access tests; minimal Products; home list and `/shop/[slug]`; `/api/health`; server-side checkout pricing stub; baseline security headers; Playwright shop test with a throwaway Postgres in CI; `zod` and `@sentry/nextjs` added (D-013).
+- Phase 0 (7 Nov 2026): repo, Payload 3.93 + Next.js 16.3 starter, Tailwind 4 + shadcn/ui, CI, Supabase (Mumbai) connected.
 
 ## Next step
 
-- Human: create the first Owner account at http://localhost:3000/admin (your own email + a long passphrase; the AI never types passwords).
-- Human: approve creating the private GitHub repo `Techmyst/passionscribbles` and pushing; then import it into Vercel and add `DATABASE_URL` (Transaction pooler, port 6543) and `PAYLOAD_SECRET` (a new one) there.
-- Human: create the Sentry project (needed in phase 1).
-- AI: phase 1 plan, after the human confirms.
+- AI: R1 steps, one commit each; stop for review at the Settings global (who can see business details).
+
+## Waiting on the human
+
+- Review and commit (or drop) the Sentry step from phase 1: `src/instrumentation.ts`, `src/lib/sentry-scrub.ts`, `tests/unit/lib/sentry-scrub.test.ts`.
+- `git push` (the AI does not push).
+- Create the first Owner account at http://localhost:3000/admin.
+- Sentry project DSN in `.env.local` (`SENTRY_DSN=...`), if Sentry stays.
+- Hosting choice before launch (D-019, to confirm).
 
 ## Waiting on the founder
 
-- Answers to the "Confirm with the founder" list in `docs/02-master-prompt.md` section 21 (prices, schedules, shipping, USD prices, GST, refund policy text, kolam motif, WhatsApp number).
-- Logo files (and news on any brand refresh).
-- Her story text, portrait photo, real workbook photos and sample pages.
-- Which testimonials have consent, with the consent details.
+- The details form: `docs/07-founder-form.md` (business details, numbers, workbooks, courses, shipping, her words, testimonials with consent, decisions).
+- The handwriting recording (`docs/06`, step 2) and her logo files.
 
 ## Blockers
 
@@ -50,12 +64,15 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Follow-ups noticed (not done)
 
-- Payload dev "push" mode changes the Supabase schema automatically while developing. From phase 2, switch to migrations (`pnpm payload migrate:create`) and use a separate database for tests and production.
-- The starter's sample e2e tests have 3 unused-variable lint warnings; replace them in phase 1.
-- `PAYLOAD_SECRET` generated by the starter is 24 characters; use a longer one (48+) in Vercel.
+- Payload dev "push" mode changes the Supabase schema automatically while developing. Before launch, switch to migrations (`pnpm payload migrate:create`) and use a separate database for tests and production.
+- `PAYLOAD_SECRET` generated by the starter is 24 characters; use a longer one (48+) in any hosted environment.
+- GitHub secret scanning is not available on this private personal repo; propose a free secret check in CI.
+- Playwright's browser can't start inside the AI's sandbox on this machine; browser tests are verified on GitHub CI.
 
 ## Session log
 
 | Date | Phase / step | What happened | Checks run | Commit |
 |---|---|---|---|---|
+| 2026-11-14 | R0 | Still mockups for home and A4 invoice; approved | Colour/radius audit, 360 px + 1280 px, headless Edge print to A4 PDF | (this commit) |
+| 2026-11-07 | Phase 1 | Roles, products, pages, health, checkout stub, headers, e2e | `pnpm check` (44 tests), build, live route checks | 5c83e9d…244cfb0 |
 | 2026-11-07 | Phase 0 | Repo, starter, Tailwind/shadcn, CI file, Vercel region; Supabase connected | `pnpm check`, `pnpm build`, `/admin` opens on Supabase | fde3f71…caebab0 |

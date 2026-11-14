@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passion Scribbles · Invoice mockup v1 (R0, A4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* R0 mockup of the A4 invoice in docs/05 section 8.4. Sample data only; every unknown is a labelled field.
+   Zones (from the page's top edge): invoice 12–197 mm, cut line at 197 mm, labels 209–285 mm (88 × 76 mm each). */
+:root {
+  --paper: #F8F4EC; --paper-2: #F1ECE6; --mist: #C1CBD7; --steel: #77899B; --slate: #686E87; --storm: #596270; --ink: #231F20;
+  --shadow: 0 1px 2px rgba(89, 98, 112, .10), 0 12px 32px rgba(89, 98, 112, .14);
+}
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper-2); color: var(--ink); font: 400 10pt/1.4 "Anek Latin", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 210mm; height: 297mm; margin: 12mm auto; padding: 12mm; background: var(--paper); box-shadow: var(--shadow); overflow: hidden; }
+@media print {
+  body { background: none; }
+  .page { margin: 0; box-shadow: none; background: none; }
+}
+.todo { color: var(--storm); font-weight: 600; }
+
+/* ---------- invoice zone: 12–197 mm ---------- */
+.invoice { position: absolute; left: 12mm; right: 12mm; top: 12mm; height: 185mm; padding-bottom: 6mm; display: flex; flex-direction: column; }
+.head { display: flex; justify-content: space-between; gap: 10mm; padding-bottom: 5mm; border-bottom: 1pt solid var(--mist); }
+.wordmark { font-weight: 800; font-size: 20pt; letter-spacing: -.01em; line-height: 1.1; color: var(--slate); }
+.seller { margin-top: 2mm; font-size: 9.5pt; color: var(--storm); }
+.title { text-align: right; }
+.title h1 { margin: 0; font-size: 22pt; font-weight: 800; letter-spacing: .08em; color: var(--slate); }
+.title dl { margin: 2mm 0 0; display: grid; grid-template-columns: auto auto; gap: .6mm 4mm; justify-content: end; font-size: 9.5pt; }
+.title dt { color: var(--storm); }
+.title dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.billto { margin: 5mm 0 4mm; font-size: 10pt; }
+.billto b { display: block; font-size: 8pt; letter-spacing: .08em; color: var(--storm); margin-bottom: 1mm; }
+table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+th { text-align: left; font-size: 8pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--storm); border-bottom: 1pt solid var(--mist); padding: 0 0 2mm; }
+td { padding: 2.4mm 0; border-bottom: .5pt solid var(--mist); vertical-align: top; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+th.num { text-align: right; }
+.totals { margin-left: auto; width: 78mm; margin-top: 3mm; font-size: 10pt; }
+.totals div { display: flex; justify-content: space-between; padding: 1mm 0; font-variant-numeric: tabular-nums; }
+.totals .grand { border-top: 1pt solid var(--ink); margin-top: 1mm; padding-top: 2mm; font-size: 13pt; font-weight: 800; }
+.words { margin-top: 2mm; font-size: 9pt; color: var(--storm); text-align: right; }
+.pay { margin-top: 5mm; display: grid; grid-template-columns: auto 1fr; gap: 1mm 4mm; font-size: 9.5pt; }
+.pay dt { color: var(--storm); }
+.pay dd { margin: 0; }
+.thanks { margin-top: auto; padding-top: 4mm; border-top: .5pt solid var(--mist); display: flex; justify-content: space-between; font-size: 9pt; color: var(--storm); }
+.thanks strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- cut line: 197 mm, edge to edge ---------- */
+.cut { position: absolute; left: 0; right: 0; top: 197mm; border-top: 1pt dashed var(--storm); }
+.cut span { position: absolute; left: 12mm; top: 1.2mm; display: inline-flex; align-items: center; gap: 1.5mm; font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--storm); }
+.cut svg { width: 4.4mm; height: 4.4mm; fill: none; stroke: var(--storm); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- labels: 209–285 mm, two boxes of 88 × 76 mm ---------- */
+.labels { position: absolute; left: 12mm; right: 12mm; top: 209mm; height: 76mm; display: flex; justify-content: space-between; }
+.box { width: 88mm; height: 76mm; border: 1pt solid var(--ink); padding: 6mm; display: flex; flex-direction: column; overflow: hidden; }
+.box .cap { font-size: 9pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--storm); margin-bottom: 2mm; }
+.from p { margin: 0; font-size: 11pt; line-height: 1.35; }
+.to .name { font-size: 16pt; font-weight: 800; line-height: 1.2; }
+.to .addr { font-size: 14pt; line-height: 1.22; }
+.to .pin { font-size: 18pt; font-weight: 800; letter-spacing: .04em; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.to .phone { font-size: 12pt; }
+.to .foot { margin-top: auto; padding-top: 2mm; border-top: .5pt solid var(--mist); display: flex; justify-content: space-between; align-items: center; font-size: 10pt; font-weight: 600; }
+.tag { border: 1pt solid var(--ink); border-radius: 999px; padding: .6mm 3mm; font-size: 9pt; font-weight: 800; letter-spacing: .08em; }
+.cod { display: none; } /* "Cash to collect: ₹…" exists in the template; cash on delivery is off */
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="invoice">
+    <div class="head">
+      <div>
+        <div class="wordmark">Passion Scribbles</div>
+        <div class="seller">
+          Seller name <span class="todo">[form Q1]</span><br>
+          Address line 1 <span class="todo">[form Q2]</span><br>
+          Address line 2, Mogappair West <span class="todo">[form Q2]</span><br>
+          Chennai, Tamil Nadu, PIN code <span class="todo">[form Q2]</span><br>
+          Email <span class="todo">[form Q5]</span>
+        </div>
+      </div>
+      <div class="title">
+        <h1>INVOICE</h1>
+        <dl>
+          <dt>Invoice no.</dt><dd>PS/26-27/0001</dd>
+          <dt>Date</dt><dd>14 Nov 2026</dd>
+          <dt>Order</dt><dd>PS-1042</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="billto">
+      <b>BILL TO</b>
+      Customer name · Address line 1, Address line 2, City, State, PIN code · Phone
+    </div>
+
+    <table>
+      <thead><tr><th>Item</th><th>Format</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+      <tbody>
+        <tr><td>English Handwriting Workbook</td><td>Hard copy</td><td class="num">1</td><td class="num">₹1,800.00</td><td class="num">₹1,800.00</td></tr>
+        <tr><td>Tamil Handwriting Workbook</td><td>Hard copy</td><td class="num">1</td><td class="num">₹1,800.00</td><td class="num">₹1,800.00</td></tr>
+      </tbody>
+    </table>
+
+    <div class="totals">
+      <div><span>Subtotal</span><span>₹3,600.00</span></div>
+      <div><span>Shipping</span><span>₹180.00</span></div>
+      <div class="grand"><span>Total</span><span>₹3,780.00</span></div>
+    </div>
+    <div class="words">Rupees three thousand seven hundred and eighty only</div>
+
+    <dl class="pay">
+      <dt>Payment</dt><dd>Paid online (Razorpay)</dd>
+      <dt>Reference</dt><dd>Razorpay payment ID</dd>
+      <dt>Note</dt><dd>Sample invoice. Prices are the flyer figures, still to be confirmed.</dd>
+    </dl>
+
+    <div class="thanks"><strong>Thank you for learning with Passion Scribbles.</strong><span>GST not applicable.</span></div>
+  </div>
+
+  <div class="cut" aria-hidden="true"><span><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>Cut here</span></div>
+
+  <div class="labels">
+    <div class="box from">
+      <div class="cap">From</div>
+      <p>Seller name<br>Address line 1<br>Address line 2, Mogappair West<br>Chennai, Tamil Nadu<br>PIN code<br>Phone</p>
+    </div>
+    <div class="box to">
+      <div class="cap">To</div>
+      <div class="name">Customer name</div>
+      <div class="addr">Address line 1<br>Address line 2<br>Address line 3<br>City, State</div>
+      <div class="pin">PIN code</div>
+      <div class="phone">Phone</div>
+      <div class="cod">Cash to collect: ₹…</div>
+      <div class="foot"><span>Order PS-1042</span><span class="tag">PREPAID</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

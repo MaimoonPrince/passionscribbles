@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passion Scribbles · Home mockup v2 (R0 still)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;800&family=Anek+Tamil:wght@400;600;800&family=Anek+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* R0 still mockup for docs/05-redesign-prompt.md. Only the ten tokens, radii 12/24/999, one shadow family. No script. */
+:root {
+  --paper: #F8F4EC; --paper-2: #F1ECE6; --blush: #F1DFDD; --mist: #C1CBD7; --haze: #A3AAB0;
+  --crystal: #A3C2E1; --steel: #77899B; --slate: #686E87; --storm: #596270; --ink: #231F20;
+  --rule: rgba(193, 203, 215, .4);          /* mist at 40% for ruled lines */
+  --r-s: 12px; --r-m: 24px; --r-pill: 999px;
+  --shadow: 0 1px 2px rgba(89, 98, 112, .10), 0 12px 32px rgba(89, 98, 112, .14);
+  --font: "Anek Latin", "Anek Tamil", "Anek Devanagari", sans-serif;
+  --line: 2.25rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); }
+a { color: inherit; }
+p { text-wrap: pretty; max-width: 62ch; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+section { padding: 88px 0; }
+.label { font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--storm); margin: 0 0 12px; }
+.h2 { font-size: clamp(2rem, 5.2vw, 4rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; color: var(--slate); }
+.lead { font-size: clamp(1.125rem, 1.8vw, 1.375rem); font-weight: 500; }
+.todo { font-size: .8125rem; font-weight: 600; color: var(--storm); white-space: nowrap; }
+
+/* buttons: two shapes only */
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: var(--r-pill); font: 600 1rem var(--font); text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+.btn.primary { background: var(--slate); color: var(--paper); }
+.btn.quiet { background: var(--paper-2); color: var(--ink); border-color: var(--mist); }
+@media (hover: hover) {
+  .btn.primary:hover { background: var(--storm); }
+  .btn.quiet:hover { border-color: var(--slate); }
+}
+
+/* the one placeholder component (section 9) */
+.ph { position: relative; border: 1px dashed var(--mist); border-radius: var(--r-m); background: var(--paper-2) repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line)); display: flex; align-items: flex-end; padding: 14px; overflow: hidden; }
+.ph span { display: inline-flex; align-items: center; gap: 8px; font-size: .8125rem; font-weight: 600; color: var(--storm); background: var(--paper-2); padding: 2px 6px; border-radius: var(--r-s); }
+.ph span svg { width: 16px; height: 16px; color: var(--haze); }
+
+/* header */
+.top { position: sticky; top: 12px; z-index: 10; margin: 12px; height: 64px; display: flex; align-items: center; gap: 24px; padding: 0 8px 0 20px; background: var(--paper-2); border: 1px solid var(--mist); border-radius: var(--r-m); }
+@supports (backdrop-filter: blur(12px)) { .top { background: rgba(241, 236, 230, .92); backdrop-filter: blur(12px); } }
+.wordmark { font-weight: 800; font-size: 1.25rem; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.nav { display: flex; gap: 20px; font-weight: 500; font-size: .9375rem; }
+.nav a { text-decoration: none; }
+.tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.langs { display: inline-flex; padding: 3px; border: 1px solid var(--mist); border-radius: var(--r-pill); background: var(--paper); }
+.langs a { min-width: 36px; height: 34px; display: grid; place-items: center; padding: 0 8px; border-radius: var(--r-pill); text-decoration: none; font-weight: 600; font-size: .875rem; }
+.langs a[aria-current] { background: var(--slate); color: var(--paper); }
+.count { min-width: 22px; height: 22px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: var(--r-pill); background: var(--paper); border: 1px solid var(--mist); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.menu { display: none; }
+@media (max-width: 1023px) {
+  .nav, .top .langs { display: none; }
+  .menu { display: inline-flex; }
+  .top { gap: 8px; }
+}
+
+/* hero, at its final state */
+.hero { position: relative; min-height: calc(100svh - 88px); padding: 72px 0 64px; background: linear-gradient(to right, transparent 0 55px, var(--mist) 55px 56px, transparent 56px), repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line)); }
+.hero .wrap { padding-left: 80px; }
+.hero .ph { height: clamp(150px, 24vw, 280px); max-width: 940px; margin-bottom: 28px; }
+.hero .lead { margin: 0 0 28px; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* proof reel (still: rows at a resting offset) */
+.reel { overflow: hidden; padding: 32px 0 88px; }
+.reel .row { display: flex; gap: 16px; width: max-content; }
+.reel .row + .row { margin-top: 16px; }
+.reel .one { transform: translateX(-180px); }
+.reel .two { transform: translateX(-40px); }
+.reel .ph { width: 320px; height: 220px; flex: none; }
+
+/* promise */
+.promise .h2 { margin-bottom: 24px; max-width: 16ch; }
+.promise .lead { margin: 0 0 48px; }
+.reasons { display: grid; gap: 16px; max-width: 880px; }
+.reason { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: 24px 28px; background: var(--paper-2); border: 1px solid var(--mist); border-radius: var(--r-m); }
+.reason b { font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; line-height: 1; color: var(--steel); font-variant-numeric: tabular-nums; }
+.reason p { margin: 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 600; letter-spacing: -.01em; }
+
+/* listing */
+.listing { background: var(--paper); }
+.listing .h2 { margin-bottom: 28px; }
+.tabs { display: inline-flex; padding: 4px; gap: 4px; background: var(--paper-2); border: 1px solid var(--mist); border-radius: var(--r-pill); margin-bottom: 36px; }
+.tab { height: 48px; padding: 0 10px 0 22px; display: inline-flex; align-items: center; gap: 10px; border-radius: var(--r-pill); font-weight: 600; text-decoration: none; }
+.tab[aria-selected="true"] { background: var(--slate); color: var(--paper); }
+.tab[aria-selected="true"] .count { color: var(--ink); border-color: var(--paper); }
+.grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.card { display: flex; flex-direction: column; padding: 16px; background: var(--paper-2); border: 1px solid var(--mist); border-radius: var(--r-m); text-decoration: none; }
+@media (hover: hover) { .card:hover { box-shadow: var(--shadow); } }
+.cover { position: relative; margin-bottom: 26px; }
+.cover .ph { aspect-ratio: 4 / 3; }
+.badge { position: absolute; right: 16px; bottom: -14px; height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: var(--r-pill); font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.badge.pdf { background: var(--paper); border: 1px solid var(--mist); color: var(--ink); }
+.card h3 { font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 600; letter-spacing: -.01em; line-height: 1.25; margin-bottom: 6px; }
+.desc { margin: 0 0 16px; color: var(--storm); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin: 0 0 16px; padding: 0; list-style: none; font-size: .875rem; }
+.meta li { display: flex; gap: 8px; align-items: flex-start; }
+.meta svg { color: var(--steel); margin-top: 1px; }
+.buy { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--mist); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.price { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.price .todo { display: block; font-weight: 600; }
+
+/* the dark slab: pulled 32px over the listing */
+.slab { position: relative; margin-top: -32px; background: var(--slate); color: var(--paper); border-radius: var(--r-m) var(--r-m) 0 0; }
+.slab .h2 { color: var(--paper); margin-bottom: 32px; }
+.stories { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--mist) var(--slate); }
+.story { flex: none; width: min(340px, 82vw); scroll-snap-align: start; background: var(--paper-2); color: var(--ink); border-radius: var(--r-m); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.story blockquote { margin: 0; font-size: 1.125rem; font-weight: 500; }
+.story footer { font-size: .9375rem; color: var(--storm); }
+.slab .note { color: var(--paper); margin: 24px 0 0; font-size: .9375rem; }
+
+/* teacher */
+.teacher .wrap { display: grid; grid-template-columns: minmax(220px, 400px) 1fr; gap: 48px; align-items: center; }
+.teacher .ph { aspect-ratio: 4 / 5; }
+.teacher .roles { color: var(--storm); margin: 8px 0 20px; font-weight: 500; }
+.teacher h2.name { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.02em; color: var(--slate); }
+
+/* FAQ */
+.faq .h2 { margin-bottom: 28px; }
+.faq details { border-bottom: 1px solid var(--mist); max-width: 860px; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-size: 1.125rem; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { width: 22px; height: 22px; color: var(--steel); }
+.faq details[open] summary svg { transform: rotate(180deg); }
+.faq details p { margin: 0 0 20px; color: var(--storm); }
+.curious { display: inline-flex; gap: 8px; align-items: center; margin-top: 28px; font-weight: 600; }
+
+/* footer */
+.foot { background: var(--storm); color: var(--paper); padding: 64px 0 32px; }
+.foot .groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.foot h4 { margin: 0 0 12px; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.foot a { text-decoration: none; }
+.foot .also { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+.foot .also strong { font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+.foot .also a { display: inline-block; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; margin-right: 20px; }
+.foot .langs { background: var(--storm); border-color: var(--rule); }
+.foot .langs a[aria-current] { background: var(--paper); color: var(--ink); }
+.foot small { display: block; margin-top: 24px; font-size: .8125rem; }
+
+@media (max-width: 420px) {
+  .top { padding: 0 6px 0 16px; }
+  .wordmark { font-size: 1.0625rem; line-height: 1.05; white-space: normal; max-width: 6.5em; }
+  .top .btn { padding: 0 12px; gap: 6px; }
+}
+@media (max-width: 720px) {
+  section { padding: 64px 0; }
+  .hero { background: linear-gradient(to right, transparent 0 27px, var(--mist) 27px 28px, transparent 28px), repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line)); padding-top: 48px; }
+  .hero .wrap { padding-left: 44px; }
+  .reason { grid-template-columns: 1fr; gap: 8px; padding: 20px; }
+  .teacher .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .foot .groups { grid-template-columns: 1fr 1fr; }
+  .tab { padding: 0 8px 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- lucide-react icon shapes, inlined for the still mockup -->
+<svg width="0" height="0" class="vh" aria-hidden="true">
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="lang" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="wordmark" href="#">Passion Scribbles</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#listing">Workbooks</a><a href="#listing">Courses</a><a href="#stories">Student Results</a><a href="#teacher">About</a><a href="#">Blog</a><a href="#">Contact</a>
+  </nav>
+  <div class="tools">
+    <div class="langs" aria-label="Language"><a href="#" aria-current="true" lang="en">EN</a><a href="#" lang="ta">த</a><a href="#" lang="hi">हि</a></div>
+    <a class="btn quiet" href="#"><svg class="i"><use href="#bag"/></svg>Bag <span class="count">0</span></a>
+    <a class="btn quiet menu" href="#"><svg class="i"><use href="#menu"/></svg>Menu</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · Hero, finished still -->
+  <section class="hero">
+    <h1 class="vh">Passion Scribbles: handwriting workbooks and classes</h1>
+    <div class="wrap">
+      <div class="ph" aria-hidden="true"><span><svg class="i"><use href="#pencil"/></svg>Handwriting · “Passion Scribbles” written by hand, replayed from recorded strokes · placeholder until the recording exists</span></div>
+      <p class="lead">Handwriting workbooks and classes by Maimoon Prince</p>
+      <div class="ctas">
+        <a class="btn primary" href="#listing">See the workbooks <svg class="i"><use href="#arrow"/></svg></a>
+        <a class="btn quiet" href="#listing">Find a class</a>
+      </div>
+      <!-- Rating row: not rendered while the rating field is null (no real number yet). -->
+    </div>
+  </section>
+
+  <!-- 2 · Proof reel -->
+  <div class="reel" aria-label="Student handwriting, before and after">
+    <div class="row one">
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Before · student's page · 320×220</span></div>
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>After · student's page · 320×220</span></div>
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Before · student's page · 320×220</span></div>
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>After · student's page · 320×220</span></div>
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Before · student's page · 320×220</span></div>
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>After · student's page · 320×220</span></div>
+    </div>
+    <div class="row two">
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>After · student's page · 320×220</span></div>
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Before · student's page · 320×220</span></div>
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>After · student's page · 320×220</span></div>
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Before · student's page · 320×220</span></div>
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>After · student's page · 320×220</span></div>
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Before · student's page · 320×220</span></div>
+    </div>
+  </div>
+
+  <!-- 3 · The promise -->
+  <section class="promise">
+    <div class="wrap">
+      <p class="label">Here to help</p>
+      <h2 class="h2">Neat handwriting, built one page at a time</h2>
+      <p class="lead">Maimoon's own words go here: why handwriting matters and how she teaches it differently, in about 45 words, from her answer to question 48 on the founder form. <span class="todo">[to confirm]</span></p>
+      <div class="reasons">
+        <div class="reason"><b>01</b><p>A workbook made for the child, not a photocopy</p></div>
+        <div class="reason"><b>02</b><p>Three short classes a week, online or in Mogappair</p></div>
+        <div class="reason"><b>03</b><p>A before-and-after page you can hold</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · The listing -->
+  <section class="listing" id="listing">
+    <div class="wrap">
+      <h2 class="h2">Workbooks and courses</h2>
+      <!-- Counts = items shown in this mockup; on the site they are the number of published items. -->
+      <div class="tabs" role="tablist" aria-label="Listing">
+        <a class="tab" role="tab" aria-selected="true" href="#">Workbooks <span class="count">6</span></a>
+        <a class="tab" role="tab" aria-selected="false" href="#">Courses <span class="count">5</span></a>
+      </div>
+
+      <div class="grid" role="tabpanel" aria-label="Workbooks">
+        <a class="card" href="#">
+          <div class="cover"><div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Workbook cover · 4:3</span></div></div>
+          <h3>English Handwriting Workbook</h3>
+          <p class="desc">One sentence on what it does for the child, from the founder form. <span class="todo">[to confirm]</span></p>
+          <ul class="meta">
+            <li><svg class="i"><use href="#file"/></svg>Pages <span class="todo">[to confirm]</span></li>
+            <li><svg class="i"><use href="#lang"/></svg>English</li>
+            <li><svg class="i"><use href="#pen"/></svg>Style <span class="todo">[to confirm]</span></li>
+            <li><svg class="i"><use href="#users"/></svg>Ages <span class="todo">[to confirm]</span></li>
+          </ul>
+          <div class="buy"><span class="price">₹1,800<span class="todo">[to confirm]</span></span><span class="btn quiet">View workbook <svg class="i"><use href="#arrow"/></svg></span></div>
+        </a>
+
+        <a class="card" href="#">
+          <div class="cover"><div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Workbook cover · 4:3</span></div></div>
+          <h3>Tamil Handwriting Workbook</h3>
+          <p class="desc">One sentence on what it does for the child, from the founder form. <span class="todo">[to confirm]</span></p>
+          <ul class="meta">
+            <li><svg class="i"><use href="#file"/></svg>Pages <span class="todo">[to confirm]</span></li>
+            <li><svg class="i"><use href="#lang"/></svg>Tamil</li>
+            <li><svg class="i"><use href="#pen"/></svg>Style <span class="todo">[to confirm]</span></li>
+            <li><svg class="i"><use href="#users"/></svg>Ages <span class="todo">[to confirm]</span></li>
+          </ul>
+          <div class="buy"><span class="price">₹1,800<span class="todo">[to confirm]</span></span><span class="btn quiet">View workbook <svg class="i"><use href="#arrow"/></svg></span></div>
+        </a>
+
+        <a class="card" href="#">
+          <div class="cover"><div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Workbook cover · 4:3</span></div></div>
+          <h3>Phonics Launchpad Workbook</h3>
+          <p class="desc">The printed workbook for the Phonics Launchpad course, from letter sounds to story writing. <span class="todo">[to confirm]</span></p>
+          <ul class="meta">
+            <li><svg class="i"><use href="#file"/></svg>92 pages</li>
+            <li><svg class="i"><use href="#lang"/></svg>English</li>
+            <li><svg class="i"><use href="#pen"/></svg>Style <span class="todo">[to confirm]</span></li>
+            <li><svg class="i"><use href="#users"/></svg>Ages <span class="todo">[to confirm]</span></li>
+          </ul>
+          <div class="buy"><span class="price">₹1,599<span class="todo">[to confirm]</span></span><span class="btn quiet">View workbook <svg class="i"><use href="#arrow"/></svg></span></div>
+        </a>
+
+        <a class="card" href="#">
+          <div class="cover"><div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Workbook cover · 4:3</span></div><span class="badge pdf">PDF</span></div>
+          <h3>Kids Handwriting and Hand-Lettering Workbook</h3>
+          <p class="desc">The workshop workbook, as a printed copy or a PDF. <span class="todo">[to confirm]</span></p>
+          <ul class="meta">
+            <li><svg class="i"><use href="#file"/></svg>About 70 pages <span class="todo">[to confirm]</span></li>
+            <li><svg class="i"><use href="#lang"/></svg>English</li>
+            <li><svg class="i"><use href="#pen"/></svg>Straight and slanting</li>
+            <li><svg class="i"><use href="#users"/></svg>Ages <span class="todo">[to confirm]</span></li>
+          </ul>
+          <div class="buy"><span class="price">From ₹1,299<span class="todo">[to confirm]</span></span><span class="btn quiet">View workbook <svg class="i"><use href="#arrow"/></svg></span></div>
+        </a>
+
+        <a class="card" href="#">
+          <div class="cover"><div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Workbook cover · 4:3</span></div></div>
+          <h3>Drawing Workbook</h3>
+          <p class="desc">One sentence on what it does for the child, from the founder form. <span class="todo">[to confirm]</span></p>
+          <ul class="meta">
+            <li><svg class="i"><use href="#file"/></svg>Pages <span class="todo">[to confirm]</span></li>
+            <li><svg class="i"><use href="#lang"/></svg>Language <span class="todo">[to confirm]</span></li>
+            <li><svg class="i"><use href="#pen"/></svg>Style <span class="todo">[to confirm]</span></li>
+            <li><svg class="i"><use href="#users"/></svg>Ages <span class="todo">[to confirm]</span></li>
+          </ul>
+          <div class="buy"><span class="price">₹1,600<span class="todo">[to confirm]</span></span><span class="btn quiet">View workbook <svg class="i"><use href="#arrow"/></svg></span></div>
+        </a>
+
+        <a class="card" href="#">
+          <div class="cover"><div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Workbook cover · 4:3</span></div></div>
+          <h3>Language Basics Workbook</h3>
+          <p class="desc">English, Tamil, Maths or Hindi basics, one book per subject. <span class="todo">[to confirm]</span></p>
+          <ul class="meta">
+            <li><svg class="i"><use href="#file"/></svg>Pages <span class="todo">[to confirm]</span></li>
+            <li><svg class="i"><use href="#lang"/></svg>English, Tamil, Maths, Hindi</li>
+            <li><svg class="i"><use href="#pen"/></svg>Style <span class="todo">[to confirm]</span></li>
+            <li><svg class="i"><use href="#users"/></svg>Ages <span class="todo">[to confirm]</span></li>
+          </ul>
+          <div class="buy"><span class="price">₹1,600<span class="todo">[to confirm]</span></span><span class="btn quiet">View workbook <svg class="i"><use href="#arrow"/></svg></span></div>
+        </a>
+      </div>
+      <!-- Proof row (rating %, student count) is absent on every card: both fields are null until real numbers arrive. -->
+    </div>
+  </section>
+
+  <!-- 6 · Student stories: the dark slab (featured offer, item 5, is not rendered: its global is empty) -->
+  <section class="slab" id="stories">
+    <div class="wrap">
+      <h2 class="h2">Meet a few of our students</h2>
+      <div class="stories">
+        <figure class="story"><blockquote>A parent's own words go here, shown only when a consent record exists. <span class="todo">[to confirm]</span></blockquote><footer>First name, area · grade · course <span class="todo">[to confirm]</span></footer></figure>
+        <figure class="story"><blockquote>A parent's own words go here, shown only when a consent record exists. <span class="todo">[to confirm]</span></blockquote><footer>First name, area · grade · course <span class="todo">[to confirm]</span></footer></figure>
+        <figure class="story"><blockquote>A parent's own words go here, shown only when a consent record exists. <span class="todo">[to confirm]</span></blockquote><footer>First name, area · grade · course <span class="todo">[to confirm]</span></footer></figure>
+        <figure class="story"><blockquote>A parent's own words go here, shown only when a consent record exists. <span class="todo">[to confirm]</span></blockquote><footer>First name, area · grade · course <span class="todo">[to confirm]</span></footer></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · You'll learn from (7, before/after wall, and 9–10 are outside this R0 still) -->
+  <section class="teacher" id="teacher">
+    <div class="wrap">
+      <div class="ph"><span><svg class="i"><use href="#pencil"/></svg>Portrait of Maimoon · 4:5</span></div>
+      <div>
+        <p class="label">You'll learn from</p>
+        <h2 class="name">Maimoon Prince</h2>
+        <p class="roles">Calligrapher · handwriting coach · tutor</p>
+        <p>Her story in about 60 words, in her own voice, from question 50 on the founder form. Known so far: a mother of two with a BA in Tamil Literature, an MPA and a DCA, teaching from Mogappair, Chennai. <span class="todo">[to confirm]</span></p>
+        <a class="btn quiet" href="#">Read her story <svg class="i"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · Questions, answered -->
+  <section class="faq">
+    <div class="wrap">
+      <h2 class="h2">Questions, answered</h2>
+      <details open><summary>Is the workbook compulsory with a course?<svg class="i"><use href="#chev"/></svg></summary><p>Yes. Each course comes with its own workbook, added to your bag when you pick a batch.</p></details>
+      <details><summary>Are classes online or in Mogappair?<svg class="i"><use href="#chev"/></svg></summary><p>Her answer from the founder form. <span class="todo">[to confirm]</span></p></details>
+      <details><summary>Which workbook suits my child's age?<svg class="i"><use href="#chev"/></svg></summary><p>Her answer from the founder form. <span class="todo">[to confirm]</span></p></details>
+      <details><summary>Can I buy a PDF instead of a printed copy?<svg class="i"><use href="#chev"/></svg></summary><p>Her answer from the founder form. <span class="todo">[to confirm]</span></p></details>
+      <details><summary>How long does delivery take?<svg class="i"><use href="#chev"/></svg></summary><p>Her answer from the founder form. <span class="todo">[to confirm]</span></p></details>
+      <details><summary>What happens if a batch is full?<svg class="i"><use href="#chev"/></svg></summary><p>Her answer from the founder form. <span class="todo">[to confirm]</span></p></details>
+      <a class="curious" href="#"><svg class="i"><use href="#chat"/></svg>Still curious? Message us on WhatsApp <svg class="i"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="groups">
+      <div><h4>Shop</h4><ul><li><a href="#">Workbooks</a></li><li><a href="#">Courses</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#">Student Results</a></li><li><a href="#">Blog</a></li><li><a href="#">About</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Contact</a></li><li><a href="#">Shipping</a></li><li><a href="#">Refunds</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li><li><a href="#">WhatsApp</a></li></ul></div>
+    </div>
+    <div class="also">
+      <div><strong>Also from Maimoon Prince</strong><a href="#">MP Tutoring Academy</a><a href="#">Modern Kannamma</a></div>
+      <div class="langs" aria-label="Language"><a href="#" aria-current="true" lang="en">EN</a><a href="#" lang="ta">த</a><a href="#" lang="hi">हि</a></div>
+    </div>
+    <small>© 2026 Passion Scribbles</small>
+  </div>
+</footer>
+</body>
+</html>

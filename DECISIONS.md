@@ -14,6 +14,54 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-021 · Type and motion packages · 2026-11-14
+Decided: Anek Latin, Anek Tamil and Anek Devanagari (one family, three scripts, weights 400/500/600/800) through `next/font/google`, self-hosted at build time, plus the recorded handwriting. Motion later (R4) with two packages only, `motion` and `lenis`, each after the package check.
+Why: One family drawn for all three scripts, so Tamil and Hindi sit beside English without looking pasted in. Free.
+Not chosen: Inter, Poppins, Montserrat, Space Grotesk; any script or handwriting font; GSAP.
+Who: AI proposal (docs/05), to confirm
+
+## D-020 · 3D postponed · 2026-11-14
+Decided: No three.js, React Three Fiber or GSAP for now. Phase 9 of docs/03 becomes "later".
+Why: Zero budget and a 2D, scroll-driven design (D-014) that already carries the signature.
+Not chosen: building the 3D layer now (replaces the timing in D-009).
+Who: user
+
+## D-019 · Zero budget to start · 2026-11-14
+Decided: No paid plan, package, font or asset is needed for the build to work (docs/05, section 10). Hosting for the live shop is still to confirm: Vercel Hobby can serve previews only (non-commercial); before launch the human picks the Hostinger plan already paid for (if it runs Node.js), a free tier that allows commercial sites, or Vercel Pro once sales cover it.
+Why: The founder starts with no monthly budget for the site.
+Not chosen: the monthly cost table in docs/01 (replaced).
+Who: user (budget); hosting is an AI proposal, to confirm
+
+## D-018 · Plain invoice, no GST · 2026-11-14
+Decided: A4 invoice titled "INVOICE" with "GST not applicable", numbered PS/YY-YY/0001 with no gaps, and FROM/TO address labels to cut off at the bottom (cut line at 197 mm, labels 88 × 76 mm). A `gstEnabled` switch (off) and hidden GST fields so it can become a tax invoice later without a rebuild.
+Why: The business is not GST-registered for now; labels save her writing addresses by hand.
+Not chosen: a tax invoice now; separate label printing.
+Who: user
+
+## D-017 · WhatsApp is click-to-chat only · 2026-11-14
+Decided: Free `wa.me` links opened by a tap on a real button. No WhatsApp Business API, provider or per-message fees for now. The business number lives in Settings, never in code. Messages carry the order code, items, total and payment choice, never an address, phone or email.
+Why: Zero cost, and her customers already talk to her on WhatsApp.
+Not chosen: the WhatsApp Business API and paid providers.
+Who: user
+
+## D-016 · Order flow: save first, then pay online or on WhatsApp · 2026-11-14
+Decided: Every order is saved on the site first (code like PS-1042, "pending"). The customer then chooses Pay online (Razorpay) or Pay on WhatsApp (she shares UPI in the chat and marks it paid in admin). Both end in a WhatsApp message and an invoice. No cash on delivery. UPI and bank details are never on the website.
+Why: Matches how she sells today while keeping orders, invoices and stock on the site.
+Not chosen: Razorpay only (replaces part of D-004); cash on delivery.
+Who: user (flow); "pay before WhatsApp opens" is an AI proposal, to confirm
+
+## D-015 · Navigation and the two sister brands · 2026-11-14
+Decided: Main navigation is Workbooks, Courses, Student Results, About, Blog, Contact. MP Tutoring Academy and Modern Kannamma are footer links only ("Also from Maimoon Prince"), each to a one-screen coming-soon page; they become separate websites later.
+Why: The shop needs one clear story; the other brands get their own sites.
+Not chosen: three brand sections in one site (replaces D-002 and D-009).
+Who: user
+
+## D-014 · Redesign direction · 2026-11-14
+Decided: Cream paper and slate ink (ten colour tokens sampled from 2019.makemepulse.com), Fun With Drawing's page structure, scroll-driven 2D motion, and one signature: the name "Passion Scribbles" written by hand on a canvas from recorded strokes. Full brief in `docs/05-redesign-prompt.md`; visual reference in `docs/mockups/home-v2.html` and `docs/mockups/invoice-v1.html` (approved 14 Nov 2026).
+Why: The user asked for a redesign of the customer-facing site.
+Not chosen: the brand-per-section design and mockups v0/v1 in docs/02 (replaced).
+Who: user
+
 ## D-013 · zod and Sentry packages · 2026-11-07
 Decided: Added with exact versions after the package check (6–7 Nov 2026): `zod` 4.6.7 (MIT, ~455M downloads/week, updated 12 Oct 2026, github.com/colinhacks/zod) for server-side input validation, and `@sentry/nextjs` 11.11.0 (MIT, ~17M/week, updated 5 Nov 2026, Sentry's official SDK, github.com/getsentry/sentry-javascript) for error reports with personal data scrubbed.
 Why: Both are in the agreed stack (docs/01) and needed for phase 1 steps 5 and 8.
