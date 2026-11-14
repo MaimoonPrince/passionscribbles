@@ -73,6 +73,17 @@
     background: var(--color-paper);
     color: var(--color-ink);
   }
+  /* Paper grain (section 2.2): one static 4 KB tile at 5% with multiply. Made by scripts/make-grain.mjs. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    background: url('/grain.webp');
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+  }
   ::selection {
     background: var(--color-crystal);
     color: var(--color-ink);
