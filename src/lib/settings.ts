@@ -1,0 +1,38 @@
+// What the public website may show from the Settings global. Everything else in Settings
+// (seller name, FROM address, label phone, GST switch) stays in admin, invoices and labels.
+
+export type PublicSettings = {
+  whatsappNumber: string | null
+  email: string | null
+  instagramUrl: string | null
+  youtubeUrl: string | null
+}
+
+type SettingsLike = Partial<Record<'whatsappNumber' | 'email' | 'instagramUrl' | 'youtubeUrl', string | null>>
+
+const orNull = (v: string | null | undefined) => (v && v.trim() ? v.trim() : null)
+
+export function toPublicSettings(doc: SettingsLike): PublicSettings {
+  return {
+    whatsappNumber: orNull(doc.whatsappNumber),
+    email: orNull(doc.email),
+    instagramUrl: orNull(doc.instagramUrl),
+    youtubeUrl: orNull(doc.youtubeUrl),
+  }
+}
+
+// Field checks used by the Settings global (and unit-tested).
+export const validateWhatsappNumber = (v: string | null | undefined): true | string =>
+  !v || /^\d{11,15}$/.test(v) ? true : 'Digits only, with the country code, e.g. 919876543210'
+
+export const validatePinCode = (v: string | null | undefined): true | string =>
+  !v || /^\d{6}$/.test(v) ? true : 'Six digits, e.g. 600037'
+
+export const validateHttpsUrl = (v: string | null | undefined): true | string => {
+  if (!v) return true
+  try {
+    return new URL(v).protocol === 'https:' && /^https:\/\//.test(v) ? true : 'A full https:// link'
+  } catch {
+    return 'A full https:// link'
+  }
+}

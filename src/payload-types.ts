@@ -89,8 +89,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    settings: Setting;
+  };
+  globalsSelect: {
+    settings: SettingsSelect<false> | SettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -375,6 +379,59 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Business details. Only the owner can change these.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings".
+ */
+export interface Setting {
+  id: number;
+  /**
+   * Digits only, with the country code (e.g. 919876543210). Leave empty to hide every WhatsApp button.
+   */
+  whatsappNumber?: string | null;
+  email?: string | null;
+  instagramUrl?: string | null;
+  youtubeUrl?: string | null;
+  /**
+   * SVG, or PNG with a clear background, at least 600 px wide. Until then the header shows the name in type.
+   */
+  logo?: (number | null) | Media;
+  sellerName?: string | null;
+  addressLine1?: string | null;
+  addressLine2?: string | null;
+  city?: string | null;
+  pinCode?: string | null;
+  labelPhone?: string | null;
+  /**
+   * Leave off. Turn on only after GST registration, with your accountant (D-018).
+   */
+  gstEnabled?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings_select".
+ */
+export interface SettingsSelect<T extends boolean = true> {
+  whatsappNumber?: T;
+  email?: T;
+  instagramUrl?: T;
+  youtubeUrl?: T;
+  logo?: T;
+  sellerName?: T;
+  addressLine1?: T;
+  addressLine2?: T;
+  city?: T;
+  pinCode?: T;
+  labelPhone?: T;
+  gstEnabled?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

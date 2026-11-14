@@ -1,0 +1,56 @@
+import type { GlobalConfig } from 'payload'
+
+import { settingsRead, settingsUpdate } from '@/access/settings'
+import { validateHttpsUrl, validatePinCode, validateWhatsappNumber } from '@/lib/settings'
+
+// Business details for the website, invoices and parcel labels (docs/05 sections 8 and 9; docs/06 step 1).
+// Field help mirrors docs/07-founder-form.md, section A.
+export const Settings: GlobalConfig = {
+  slug: 'settings',
+  label: 'Settings',
+  access: { read: settingsRead, update: settingsUpdate },
+  admin: { description: 'Business details. Only the owner can change these.' },
+  fields: [
+    {
+      type: 'collapsible',
+      label: 'Website',
+      fields: [
+        {
+          name: 'whatsappNumber',
+          label: 'WhatsApp number for orders',
+          type: 'text',
+          validate: validateWhatsappNumber,
+          admin: { description: 'Digits only, with the country code (e.g. 919876543210). Leave empty to hide every WhatsApp button.' },
+        },
+        { name: 'email', label: 'Email customers can write to', type: 'email' },
+        { name: 'instagramUrl', label: 'Instagram link', type: 'text', validate: validateHttpsUrl },
+        { name: 'youtubeUrl', label: 'YouTube link', type: 'text', validate: validateHttpsUrl },
+        {
+          name: 'logo',
+          type: 'upload',
+          relationTo: 'media',
+          admin: { description: 'SVG, or PNG with a clear background, at least 600 px wide. Until then the header shows the name in type.' },
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Invoices and parcel labels (never shown on the website)',
+      fields: [
+        { name: 'sellerName', label: 'Seller name on invoices', type: 'text' },
+        { name: 'addressLine1', label: 'FROM address: line 1', type: 'text' },
+        { name: 'addressLine2', label: 'FROM address: line 2', type: 'text' },
+        { name: 'city', label: 'City', type: 'text' },
+        { name: 'pinCode', label: 'PIN code', type: 'text', validate: validatePinCode },
+        { name: 'labelPhone', label: 'Phone printed on parcel labels', type: 'text' },
+        {
+          name: 'gstEnabled',
+          label: 'GST invoices',
+          type: 'checkbox',
+          defaultValue: false,
+          admin: { description: 'Leave off. Turn on only after GST registration, with your accountant (D-018).' },
+        },
+      ],
+    },
+  ],
+}
