@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-022 · Language routing and interface copy · 2026-11-14
+Decided: Every page lives under /en, /ta or /hi. `src/proxy.ts` sends "/" to the saved choice, then the browser's language, then English, and saves the language a visitor views in an httpOnly `lang` cookie for a year (language only, no personal data). Interface words live in `src/content/copy/{en,ta,hi}.ts`; the Tamil and Hindi are AI drafts until a native reader checks them. Brand names stay in English in all three.
+Why: docs/05 section 6. A cookie-free first visit still lands in the right language.
+Not chosen: a language picker on first visit; machine translation at runtime.
+Who: AI proposal, approved with the R1 plan
+
 ## D-021 · Type and motion packages · 2026-11-14
 Decided: Anek Latin, Anek Tamil and Anek Devanagari (one family, three scripts, weights 400/500/600/800) through `next/font/google`, self-hosted at build time, plus the recorded handwriting. Motion later (R4) with two packages only, `motion` and `lenis`, each after the package check.
 Why: One family drawn for all three scripts, so Tamil and Hindi sit beside English without looking pasted in. Free.
