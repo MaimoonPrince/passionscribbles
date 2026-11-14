@@ -1,0 +1,85 @@
+import { Menu, ShoppingBag, X } from 'lucide-react'
+import Link from 'next/link'
+
+import { LanguageSwitch } from '@/components/shell/language-switch'
+import { quietButton } from '@/components/ui/button-styles'
+import type { Copy } from '@/content/copy'
+import type { Locale } from '@/lib/i18n'
+
+type Props = { lang: Locale; copy: Copy; languageNames: Record<Locale, string> }
+
+// Floating bar from docs/05 section 6.1 and docs/mockups/home-v2.html.
+export function SiteHeader({ lang, copy, languageNames }: Props) {
+  const links = [
+    ['workbooks', copy.nav.workbooks],
+    ['courses', copy.nav.courses],
+    ['student-results', copy.nav.results],
+    ['about', copy.nav.about],
+    ['blog', copy.nav.blog],
+    ['contact', copy.nav.contact],
+  ] as const
+
+  return (
+    <>
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-chip focus:bg-paper-2 focus:px-4 focus:py-2"
+      >
+        {copy.header.skip}
+      </a>
+      <header className="sticky top-3 z-40 m-3 flex h-16 items-center gap-2 rounded-card border border-mist bg-paper-2 pl-4 pr-1.5 supports-[backdrop-filter]:bg-paper-2/92 supports-[backdrop-filter]:backdrop-blur-md has-[details[open]]:[backdrop-filter:none] min-[421px]:pl-5 min-[421px]:pr-2 lg:gap-6">
+        <Link
+          href={`/${lang}`}
+          aria-label={copy.header.home}
+          className="max-w-[6.5em] text-[1.0625rem] font-extrabold leading-[1.05] tracking-[-0.01em] min-[421px]:max-w-none min-[421px]:whitespace-nowrap min-[421px]:text-xl"
+        >
+          Passion Scribbles
+        </Link>
+
+        <nav aria-label={copy.nav.label} className="hidden gap-5 text-[0.9375rem] font-medium lg:flex">
+          {links.map(([slug, label]) => (
+            <Link key={slug} href={`/${lang}/${slug}`} className="hover:underline">
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-2">
+          <div className="hidden lg:block">
+            <LanguageSwitch current={lang} label={copy.header.language} names={languageNames} />
+          </div>
+          <Link href={`/${lang}/bag`} className={`${quietButton} max-[420px]:gap-1.5 max-[420px]:px-3`}>
+            <ShoppingBag aria-hidden className="size-[18px]" />
+            {copy.header.bag}
+            <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-pill border border-mist bg-paper px-1.5 text-[0.8125rem] tabular-nums">
+              0<span className="sr-only"> {copy.header.bagCount}</span>
+            </span>
+          </Link>
+
+          {/* Phone menu: a <details> sheet, so it works with no JavaScript. While it is open the header drops its
+              backdrop blur, because a blur would make the header (not the screen) the frame for "fixed". */}
+          <details className="group lg:hidden">
+            <summary className={`${quietButton} cursor-pointer list-none max-[420px]:gap-1.5 max-[420px]:px-3 [&::-webkit-details-marker]:hidden`}>
+              <Menu aria-hidden className="size-[18px] group-open:hidden" />
+              <X aria-hidden className="hidden size-[18px] group-open:block" />
+              <span className="group-open:hidden">{copy.header.menu}</span>
+              <span className="hidden group-open:inline">{copy.header.close}</span>
+            </summary>
+            <div className="fixed inset-x-3 bottom-3 top-[88px] overflow-y-auto rounded-card border border-mist bg-paper-2 p-6">
+              <nav aria-label={copy.nav.label} className="flex flex-col gap-4 text-2xl font-semibold">
+                {links.map(([slug, label]) => (
+                  <Link key={slug} href={`/${lang}/${slug}`}>
+                    {label}
+                  </Link>
+                ))}
+              </nav>
+              <div className="mt-8">
+                <LanguageSwitch current={lang} label={copy.header.language} names={languageNames} />
+              </div>
+            </div>
+          </details>
+        </div>
+      </header>
+    </>
+  )
+}

@@ -62,6 +62,22 @@
   --radius-2xl: var(--radius-card);
 }
 
+@layer components {
+  /* Labels, badges, meta: 13px, uppercase and spaced in Latin only (section 3). */
+  .label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  :lang(ta) .label,
+  :lang(hi) .label {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+}
+
 @layer base {
   *,
   ::before,

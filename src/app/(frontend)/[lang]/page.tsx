@@ -26,7 +26,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   })
 
   return (
-    <>
+    <div className="mx-auto max-w-[1200px] px-4 py-10">
       <h1 className="mb-6 text-3xl font-extrabold text-slate">{copy.meta.title}</h1>
       <h2 className="mb-3 text-xl font-semibold">{copy.shop.workbooks}</h2>
       {products.length === 0 ? (
@@ -45,6 +45,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           ))}
         </ul>
       )}
-    </>
+    </div>
   )
 }

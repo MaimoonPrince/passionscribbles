@@ -23,7 +23,7 @@ export const hi: Copy = {
     bag: 'बैग',
     bagCount: 'चीज़ें आपके बैग में',
     menu: 'मेनू',
-    close: 'मेनू बंद करें',
+    close: 'बंद करें',
     language: 'भाषा',
   },
   footer: {

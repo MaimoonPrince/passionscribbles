@@ -22,7 +22,7 @@ export const en = {
     bag: 'Bag',
     bagCount: 'items in your bag',
     menu: 'Menu',
-    close: 'Close menu',
+    close: 'Close',
     language: 'Language',
   },
   footer: {

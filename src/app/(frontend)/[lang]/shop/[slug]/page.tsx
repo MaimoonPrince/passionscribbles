@@ -27,7 +27,7 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
   if (!product) notFound()
 
   return (
-    <>
+    <div className="mx-auto max-w-[1200px] px-4 py-10">
       <p className="mb-4">
         <Link className="underline" href={`/${lang}`}>
           {copy.shop.allWorkbooks}
@@ -42,6 +42,6 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
           </li>
         ))}
       </ul>
-    </>
+    </div>
   )
 }

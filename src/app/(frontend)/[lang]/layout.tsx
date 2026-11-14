@@ -4,9 +4,12 @@ import React from 'react'
 
 import '../globals.css'
 
+import { SiteFooter } from '@/components/shell/site-footer'
+import { SiteHeader } from '@/components/shell/site-header'
 import { getCopy } from '@/content/copy'
 import { fontVariables } from '@/lib/fonts'
-import { isLocale, LOCALES } from '@/lib/i18n'
+import { getPublicSettings } from '@/lib/get-public-settings'
+import { isLocale, LOCALES, type Locale } from '@/lib/i18n'
 
 type Props = { children: React.ReactNode; params: Promise<{ lang: string }> }
 
@@ -21,16 +24,23 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
   }
 }
 
+// Each language's name in its own script, for the switch.
+const languageNames = Object.fromEntries(LOCALES.map((l) => [l, getCopy(l).languageName])) as Record<Locale, string>
+
 export default async function LangLayout({ children, params }: Props) {
   const { lang } = await params
   if (!isLocale(lang)) notFound()
+  const copy = getCopy(lang)
+  const settings = await getPublicSettings()
 
   return (
     <html lang={lang} className={fontVariables}>
-      <body>
-        <main id="content" className="mx-auto max-w-3xl px-4 py-10">
+      <body className="flex min-h-svh flex-col">
+        <SiteHeader lang={lang} copy={copy} languageNames={languageNames} />
+        <main id="content" className="flex-1">
           {children}
         </main>
+        <SiteFooter lang={lang} copy={copy} languageNames={languageNames} settings={settings} />
       </body>
     </html>
   )

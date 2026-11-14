@@ -23,7 +23,7 @@ export const ta: Copy = {
     bag: 'பை',
     bagCount: 'பொருட்கள் உங்கள் பையில்',
     menu: 'மெனு',
-    close: 'மெனுவை மூடு',
+    close: 'மூடு',
     language: 'மொழி',
   },
   footer: {
