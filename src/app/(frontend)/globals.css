@@ -76,6 +76,15 @@
     text-transform: none;
     letter-spacing: 0;
   }
+
+  /* Ruled lines (section 2.2): mist at 40%, 1px, every 2.25rem. Drawn in CSS, not an image. */
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(2.25rem - 1px),
+      color-mix(in srgb, var(--color-mist) 40%, transparent) calc(2.25rem - 1px) 2.25rem
+    );
+  }
 }
 
 @layer base {

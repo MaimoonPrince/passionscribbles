@@ -8,6 +8,6 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
     // Unit tests (no database) run in `pnpm check`; integration tests need a database (`pnpm test:int`).
-    include: ['tests/unit/**/*.test.ts', 'tests/int/**/*.int.spec.ts'],
+    include: ['tests/unit/**/*.test.{ts,tsx}', 'tests/int/**/*.int.spec.ts'],
   },
 })
