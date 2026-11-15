@@ -14,6 +14,18 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-024 · Inline head script decides blank paper or finished name · 2026-11-15
+Decided: A tiny inline script in the page head runs before first paint and marks the page as motion or Lite (reduced motion, Save-Data, 2 GB or less memory, 4 or fewer cores on a touch device, or ?lite=1). With motion the hero starts as blank paper; otherwise, and with no JavaScript at all, it shows the finished name. When the Content-Security-Policy is enforced in phase 10 the script gets a nonce.
+Why: Deciding after the page has painted would flash the finished name and then blank it.
+Not chosen: deciding in a React effect (visible flash); CSS-only detection (can't see Save-Data or device memory).
+Who: user (approved 15 Nov 2026)
+
+## D-023 · Handwriting recording stored in a database field · 2026-11-15
+Decided: The recorded strokes live in a JSON field on the `Handwriting` global in admin (under 40 KB after simplification), not in an uploaded file as docs/05 section 4.1 says. The placeholder recording is committed at `src/content/handwriting.placeholder.json`.
+Why: Uploads have no permanent storage yet (they would vanish on most hosting until the storage adapter is set up). A database field works anywhere, needs no extra service, and holds the same data.
+Not chosen: an upload field (docs/05 as written); revisit when the S3 storage adapter is in place if the founder wants to download her recording as a file.
+Who: user (approved 15 Nov 2026)
+
 ## D-022 · Language routing and interface copy · 2026-11-14
 Decided: Every page lives under /en, /ta or /hi. `src/proxy.ts` sends "/" to the saved choice, then the browser's language, then English, and saves the language a visitor views in an httpOnly `lang` cookie for a year (language only, no personal data). Interface words live in `src/content/copy/{en,ta,hi}.ts`; the Tamil and Hindi are AI drafts until a native reader checks them. Brand names stay in English in all three.
 Why: docs/05 section 6. A cookie-free first visit still lands in the right language.
