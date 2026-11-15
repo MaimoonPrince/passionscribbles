@@ -91,9 +91,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     settings: Setting;
+    handwriting: Handwriting;
   };
   globalsSelect: {
     settings: SettingsSelect<false> | SettingsSelect<true>;
+    handwriting: HandwritingSelect<false> | HandwritingSelect<true>;
   };
   locale: null;
   widgets: {
@@ -413,6 +415,29 @@ export interface Setting {
   createdAt?: string | null;
 }
 /**
+ * Record the name at /tools/handwriting (log in first). Saving there fills this in; you never need to edit it here.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "handwriting".
+ */
+export interface Handwriting {
+  id: number;
+  /**
+   * Written by the recorder page. Under 40 KB.
+   */
+  recording?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings_select".
  */
@@ -429,6 +454,16 @@ export interface SettingsSelect<T extends boolean = true> {
   pinCode?: T;
   labelPhone?: T;
   gstEnabled?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "handwriting_select".
+ */
+export interface HandwritingSelect<T extends boolean = true> {
+  recording?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
