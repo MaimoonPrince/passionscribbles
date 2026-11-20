@@ -88,7 +88,7 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'ta' | 'hi') | ('en' | 'ta' | 'hi')[];
   globals: {
     settings: Setting;
     handwriting: Handwriting;
@@ -97,7 +97,7 @@ export interface Config {
     settings: SettingsSelect<false> | SettingsSelect<true>;
     handwriting: HandwritingSelect<false> | HandwritingSelect<true>;
   };
-  locale: null;
+  locale: 'en' | 'ta' | 'hi';
   widgets: {
     collections: CollectionsWidget;
   };

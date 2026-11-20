@@ -23,6 +23,17 @@ export default buildConfig({
   },
   collections: [Users, Products, Media],
   globals: [Settings, Handwriting],
+  // Content in English, Tamil and Hindi (docs/05 section 6; docs/06 step 10). Empty Tamil or Hindi
+  // falls back to English. Only fields marked `localized: true` have a version per language.
+  localization: {
+    locales: [
+      { code: 'en', label: 'English' },
+      { code: 'ta', label: 'தமிழ்' },
+      { code: 'hi', label: 'हिन्दी' },
+    ],
+    defaultLocale: 'en',
+    fallback: true,
+  },
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
