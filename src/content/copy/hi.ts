@@ -117,11 +117,4 @@ export const hi: Copy = {
     ist: 'IST',
     starts: '{date} से शुरू',
   },
-  shop: {
-    workbooks: 'वर्कबुक',
-    none: 'अभी कोई वर्कबुक नहीं है।',
-    from: 'शुरुआत',
-    allWorkbooks: '← सभी वर्कबुक',
-    priceToConfirm: '(कीमत की पुष्टि बाकी है)',
-  },
 }

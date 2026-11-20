@@ -116,13 +116,6 @@ export const en = {
     ist: 'IST',
     starts: 'Starts {date}',
   },
-  shop: {
-    workbooks: 'Workbooks',
-    none: 'No workbooks yet.',
-    from: 'from',
-    allWorkbooks: '← All workbooks',
-    priceToConfirm: '(price to be confirmed)',
-  },
 }
 
 export type Copy = typeof en

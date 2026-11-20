@@ -117,11 +117,4 @@ export const ta: Copy = {
     ist: 'IST',
     starts: '{date} தொடக்கம்',
   },
-  shop: {
-    workbooks: 'பயிற்சி நூல்கள்',
-    none: 'இன்னும் பயிற்சி நூல்கள் இல்லை.',
-    from: 'தொடக்க விலை',
-    allWorkbooks: '← அனைத்து பயிற்சி நூல்களும்',
-    priceToConfirm: '(விலை உறுதிசெய்யப்பட வேண்டும்)',
-  },
 }

@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
+  // The temporary /shop pages became /workbooks in R3 (docs/05 section 6.3). permanent → 308.
+  async redirects() {
+    return [
+      { source: '/:lang(en|ta|hi)/shop/:slug', destination: '/:lang/workbooks/:slug', permanent: true },
+      { source: '/shop/:slug', destination: '/en/workbooks/:slug', permanent: true },
+    ]
+  },
   poweredByHeader: false,
   images: {
     localPatterns: [
