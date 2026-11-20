@@ -29,9 +29,10 @@ export function Facts({ items }: { items: MetaItem[] }) {
 }
 
 type Img = { url: string; alt: string } | null
-export function Gallery({ label, images, coverLabel, pageLabel }: { label: string; images: Img[]; coverLabel: string; pageLabel: string }) {
-  // Cover first, then sample pages. Until photos exist: the cover placeholder and two page placeholders.
-  const slots = images.some(Boolean) ? images : [null, null, null]
+type GalleryProps = { label: string; images: Img[]; coverLabel: string; pageLabel: string; emptySlots?: number }
+export function Gallery({ label, images, coverLabel, pageLabel, emptySlots = 3 }: GalleryProps) {
+  // Cover first, then sample pages. Until photos exist: placeholders (workbooks: cover + two pages).
+  const slots = images.some(Boolean) ? images.filter(Boolean) : Array<Img>(emptySlots).fill(null)
   return (
     <section aria-label={label} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-color:var(--color-mist)_transparent] [scrollbar-width:thin]">
       {slots.map((img, i) => (
