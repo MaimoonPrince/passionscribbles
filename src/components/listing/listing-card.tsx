@@ -60,7 +60,10 @@ export function ListingCard({ card, toConfirm }: { card: CardData; toConfirm: st
       {card.proof.length > 0 && <p className="mb-4 text-sm font-semibold text-storm">{card.proof.join(' · ')}</p>}
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-mist pt-3.5">
-        <span className="text-xl font-extrabold tabular-nums">{card.price}</span>
+        <span className="text-xl font-extrabold tabular-nums">
+          {card.price}
+          {card.priceToConfirm && <span className="block text-[0.8125rem] font-semibold text-storm">{toConfirm}</span>}
+        </span>
         <span className={quietButton}>
           {card.cta}
           <ArrowRight aria-hidden className="size-[18px] shrink-0 transition-transform duration-[240ms] group-hover:translate-x-[3px]" />

@@ -19,6 +19,7 @@ export type CardData = {
   meta: MetaItem[]
   proof: string[]
   price: string
+  priceToConfirm: boolean // true while the founder hasn't confirmed the price (shown as "[to confirm]")
   cta: string
 }
 
@@ -61,6 +62,7 @@ export const getListing = cache(async (lang: Locale) => {
     meta: workbookMeta({ pages: p.pages, language: p.language, style: p.style, ageRange: p.ageRange }, copy),
     proof: proofItems(p, copy),
     price: priceLabel(p.variants.map((v) => v.pricePaise), Boolean(p.outOfStock), copy),
+    priceToConfirm: p.variants.some((v) => !v.confirmed),
     cta: copy.card.viewWorkbook,
   }))
 
@@ -75,6 +77,7 @@ export const getListing = cache(async (lang: Locale) => {
     meta: courseMeta(c, nextBatch.get(String(c.id)) ?? null, lang, copy),
     proof: proofItems(c, copy),
     price: c.feePaise != null ? priceLabel([c.feePaise], false, copy) : copy.card.toConfirm,
+    priceToConfirm: c.feePaise != null && !c.feeConfirmed,
     cta: copy.card.viewCourse,
   }))
 
