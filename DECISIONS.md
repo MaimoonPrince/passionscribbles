@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-026 · How the home motion is built · 2026-11-20
+Decided: The scroll motion (docs/05 section 5) is one small client component per page that, once per animation frame, reads the scroll position and element boxes and writes only two CSS values, `--x` (proof reel rows) and `--p` (word opacity, card scale, slider position). The stylesheet turns those into movement, and every motion class sits behind `[data-motion=full]`, so Lite mode and no-JS pages are complete and still with no extra code. Section entrances set a `data-in` attribute with motion's `inView`. Lenis is loaded with a dynamic import after hydration, so it is not in first-load JS. The before/after slider works in Lite mode too, because it moves only when the visitor moves it. The listing's incoming cards fade only after a tab switch, not on first load.
+Why: Keeps the never-list rule (no inline styles except --p and --x), keeps the numbers in tested pure functions (src/lib/motion.ts), and keeps the home page's first-load JS at about 145 KB.
+Not chosen: motion's React components (`motion.div`) for every element (more JS, and inline transforms everywhere); scroll-driven CSS animations alone (not yet in Safari); a timer-driven reel (section 5 says no timers).
+Who: AI, within the R4 plan approved by the user
+
 ## D-025 · motion and lenis packages · 2026-11-20
 Decided: Added with exact versions after the package check (20 Nov 2026): `motion` 14.9.1 (MIT, ~38M downloads/week, github.com/motiondivision/motion, 35k stars) for scroll-linked and in-view animation, and `lenis` 1.3.27 (MIT, ~2.7M/week, no dependencies, github.com/darkroomengineering/lenis) for scroll smoothing only. Both off in Lite mode and with reduced motion.
 Why: The two packages named in docs/05 section 5 (D-021). motion 14.9.1 rather than the newest 14.14.0, which was only 7 days old: releases at least two weeks old have had time for problems to be noticed.

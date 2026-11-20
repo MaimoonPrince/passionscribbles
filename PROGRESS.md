@@ -4,7 +4,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Current phase
 
-**Redesign phase R3 done (20 Nov 2026). Next: R4, home sections and scroll motion** (or R2 first, once the handwriting recording arrives). R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
+**Redesign phase R4 built and checked (20 Nov 2026); waiting on the human's phone scroll test. Next: R5, bag, checkout and the two payment paths 🔴** (or R2 first, once the handwriting recording arrives). R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
 
 `docs/05` replaces the customer-facing design in phases 3, 8 and 9 of `docs/03` and changes the order flow in phase 4. Decisions D-014 to D-021 record what changed.
 
@@ -14,7 +14,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - [x] R1. Tokens, type, shell (14 Nov 2026): tokens and radii, grain, Anek fonts, Settings global, /en /ta /hi routing and copy files, header, footer, language switch, placeholder, coming-soon pages. Lighthouse accessibility 100 on /en, /ta, /en/modern-kannamma; Tamil labels doubled at 360px break nothing.
 - [~] R2. The handwriting hero: paused 20 Nov 2026 at the human's request until the recording exists. Done: handwriting maths (176a293), Handwriting global + GET /api/handwriting (daa478f). Built but NOT committed (awaiting review): the staff recorder at /tools/handwriting and POST /api/handwriting/save. A shareable recorder for the founder is a private Claude artifact (https://claude.ai/artifact/ThvCi57594Ge64chZf3KY8); she copies her strokes into WhatsApp. To do when the recording arrives: load it, then the still, the scroll replay, Lite mode and the R2 checks.
 - [x] R3. The listing and product pages (20 Nov 2026): content in en/ta/hi; workbook fields, Courses and Batches with published-only access (reviewed); sample catalogue (`pnpm seed`); card, tabs, /workbooks, /courses; workbook and course pages with sticky buy box, pickers, batch picker, phone bottom bar; 308 from /shop. Keyboard tabs, Tamil at 360px (strings doubled), Lighthouse accessibility 100 on five pages.
-- [ ] R4. Home sections and scroll motion
+- [~] R4. Home sections and scroll motion (20 Nov 2026): Home global in admin (staff-only); the eleven home sections, still, in the 6.2 order with placeholders and `[to confirm]` where content is missing; Lite mode before first paint; scroll motion (reel by scroll, promise word by word, stacking reasons, section entrances, Lenis, sliding tab pill); before/after slider. Section 14 items 4, 5, 6 checked; item 11 by `?lite=1` and the lite unit tests (the browser can't emulate reduced motion). First-load JS ~145 KB on /en (budget 170). Lighthouse mobile: /en perf 96 a11y 100, /ta perf 90–98 a11y 100, /en/workbooks perf 100 a11y 100. Left: the human scrolls it on a real Android phone.
 - [ ] R5. Bag, checkout and the two payment paths 🔴
 - [ ] R6. Invoice and labels 🔴
 - [ ] R7. Content pages
@@ -37,6 +37,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Done recently
 
+- R4 (20 Nov 2026), commits 3bd7dda…7cc7eb2 (phone check by the human still to do).
 - R3 (20 Nov 2026), commits 81bd975…35f29a2.
 - R1 (14 Nov 2026), commits 696eefb…eab5561. See the session log.
 - R0 mockups approved (14 Nov 2026).
@@ -45,10 +46,13 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Next step
 
-- AI: R4 plan (home sections and scroll motion), after the human confirms.
+- Human: scroll the home page on an Android phone (same Wi-Fi, `pnpm dev`, then http://192.168.1.4:3000/en). Check the reel stops when you stop, the words resolve, the cards stack, and nothing jumps. Also try it with the phone's "Remove animations" setting on: the page should be complete and still.
+- AI: R5 plan (bag, checkout, the two payment paths 🔴), after the human confirms.
 
 ## Waiting on the human
 
+- The R4 phone scroll test (see Next step).
+- Fill admin → Home page (promise paragraph, three reasons, featured offer, Maimoon's portrait and story, FAQ); until then the home page shows placeholders and `[to confirm]`.
 - The handwriting recording (send the copied text from the shared recorder); then R2 resumes.
 - Review of the parked recorder code (src/app/(tools), src/app/api/handwriting/save, src/components/handwriting, src/lib/handwriting/save.ts, its test, src/content/copy/tools.ts).
 - A native Tamil reader and a native Hindi reader for `src/content/copy/ta.ts` and `hi.ts` (AI drafts).
@@ -71,6 +75,9 @@ Where the build stands. The AI updates this at the end of every session; the hum
 ## Follow-ups noticed (not done)
 
 - The parked recorder's second root layout (src/app/(tools)/layout.tsx) breaks `pnpm build` locally (Turbopack can't resolve the next/font module there). It is uncommitted, so CI is unaffected; fix it (share fonts differently or move the tool under the main layout) before committing the recorder.
+- The language switch's "EN" link is named "English" for screen readers; Lighthouse flags this (zero weight) as label-content-name-mismatch. Make the name start with the visible text.
+- The before/after wall shows placeholder pairs; real pairs need consent records (R7).
+- Lenis's chunk costs ~80 ms of script time on a mobile Lighthouse run; watch it in R8.
 - "Add to bag" is shown disabled with "Online ordering opens soon" until R5.
 - Course batch rows (seats left / Full) are unit-tested but not seen on screen: no real batches exist yet and inventing dates is not allowed.
 - Translated content falls back to English until Tamil and Hindi versions are entered in admin (e.g. course length "2 months").
@@ -86,6 +93,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 | Date | Phase / step | What happened | Checks run | Commit |
 |---|---|---|---|---|
+| 2026-11-20 | R4 | Home global, home sections, Lite mode, motion maths, scroll motion, Lenis, tab pill, before/after slider | `pnpm check` (208 tests), clean-worktree build, first-load JS measured, Lighthouse mobile ×3 (+2 reruns), 360px Tamil, keyboard tabs and slider, `?lite=1` | 3bd7dda…7cc7eb2 |
 | 2026-11-20 | R3 | Localization, catalogue fields, courses/batches, seed, listing, product pages, 308 | `pnpm check` (166 tests), clean-worktree build, live access probes, keyboard, 360/1280px, doubled Tamil, Lighthouse a11y 100 ×5 | 81bd975…35f29a2 |
 | 2026-11-14 | R1 | Tokens, grain, fonts, Settings, i18n routing, shell, placeholder, coming-soon pages | `pnpm check` (85 tests), build, live route/403 checks, 360/1280px, doubled-Tamil test, Lighthouse a11y 100 ×3 | 696eefb…eab5561 |
 | 2026-11-14 | R0 | Still mockups for home and A4 invoice; approved | Colour/radius audit, 360 px + 1280 px, headless Edge print to A4 PDF | (this commit) |
