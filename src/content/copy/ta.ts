@@ -74,6 +74,7 @@ export const ta: Copy = {
     storyMetaPlaceholder: 'பெயர், பகுதி · வகுப்பு · பாடநெறி',
     wallHeading: 'எங்கள் மாணவர்கள் எழுதியதைப் பாருங்கள்',
     wallTile: 'முன்னும் பின்னும்',
+    compareLabel: 'முன்னும் பின்னும் ஒப்பிட நகர்த்துங்கள்',
     perfectHeading: 'எங்கள் வகுப்புகள் இவர்களுக்கு ஏற்றவை…',
     perfect: [{ heading: '5 முதல் 12 வயது குழந்தைகள்', linkLabel: 'வகுப்புகளைப் பார்க்க', href: '/courses' }, { heading: 'பதின்வயதினரும் பெரியவர்களும்', linkLabel: 'வகுப்புகளைப் பார்க்க', href: '/courses' }, { heading: 'பள்ளிகள்', linkLabel: 'எங்களுடன் பேசுங்கள்', href: '/contact' }],
     faqHeading: 'கேள்விகளும் பதில்களும்',

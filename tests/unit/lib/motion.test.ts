@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { reelOffsets, revealProgress, stackScale, wordOpacity } from '@/lib/motion'
+import { reelOffsets, revealProgress, sliderFromPointer, sliderKey, stackScale, wordOpacity } from '@/lib/motion'
 
 describe('reelOffsets (docs/05 section 5: offset = (scrollY - reelTop + viewportHeight) × 0.28)', () => {
   it('starts row one at -180px and row two at the negative when the reel first appears', () => {
@@ -64,5 +64,32 @@ describe('stackScale: 1 − (2 − index) × 0.03, driven by the stack progress'
 
   it('unwinds going back up', () => {
     expect(stackScale(0, 0.5)).toBeCloseTo(0.97)
+  })
+})
+
+describe('before/after slider: pointer 1:1, arrow keys 5%', () => {
+  const box = { left: 100, width: 400 }
+  it('puts the handle exactly under the pointer', () => {
+    expect(sliderFromPointer(100, box)).toBe(0)
+    expect(sliderFromPointer(300, box)).toBe(50)
+    expect(sliderFromPointer(400, box)).toBe(75)
+  })
+
+  it('stays inside the frame when the pointer leaves it', () => {
+    expect(sliderFromPointer(20, box)).toBe(0)
+    expect(sliderFromPointer(900, box)).toBe(100)
+  })
+
+  it('moves 5% per arrow key and stops at the ends', () => {
+    expect(sliderKey('ArrowRight', 50)).toBe(55)
+    expect(sliderKey('ArrowLeft', 50)).toBe(45)
+    expect(sliderKey('ArrowUp', 98)).toBe(100)
+    expect(sliderKey('ArrowDown', 3)).toBe(0)
+  })
+
+  it('jumps with Home and End, and ignores other keys', () => {
+    expect(sliderKey('Home', 40)).toBe(0)
+    expect(sliderKey('End', 40)).toBe(100)
+    expect(sliderKey('Tab', 40)).toBeNull()
   })
 })

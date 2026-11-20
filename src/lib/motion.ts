@@ -25,3 +25,16 @@ export function wordOpacity(i: number, n: number, p: number) {
 
 // Stacking reasons: scale target 1 − (2 − index) × 0.03, eased in by the stack's scroll progress.
 export const stackScale = (index: number, progress: number) => 1 - (2 - index) * 0.03 * clamp01(progress)
+
+// Before/after slider (section 5): the handle follows the pointer 1:1, as a percentage of the frame's
+// width, and the arrow keys move it 5%. Home and End go to the ends. Other keys return null.
+export const sliderFromPointer = (clientX: number, box: { left: number; width: number }) =>
+  Math.round(clamp01((clientX - box.left) / Math.max(1, box.width)) * 1000) / 10
+
+export function sliderKey(key: string, value: number): number | null {
+  const step = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[key]
+  if (step !== undefined) return Math.min(100, Math.max(0, value + step))
+  if (key === 'Home') return 0
+  if (key === 'End') return 100
+  return null
+}

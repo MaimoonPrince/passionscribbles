@@ -73,6 +73,7 @@ export const en = {
     storyMetaPlaceholder: 'First name, area · grade · course',
     wallHeading: 'Look what our students have written',
     wallTile: 'Before and after',
+    compareLabel: 'Slide to compare before and after',
     perfectHeading: 'Our classes are perfect for…',
     perfect: [{ heading: 'Children 5 to 12', linkLabel: 'See the courses', href: '/courses' }, { heading: 'Teens and adults', linkLabel: 'See the courses', href: '/courses' }, { heading: 'Schools', linkLabel: 'Talk to us', href: '/contact' }],
     faqHeading: 'Questions, answered',

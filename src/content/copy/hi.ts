@@ -74,6 +74,7 @@ export const hi: Copy = {
     storyMetaPlaceholder: 'नाम, इलाका · कक्षा · कोर्स',
     wallHeading: 'देखिए हमारे छात्रों ने क्या लिखा',
     wallTile: 'पहले और बाद में',
+    compareLabel: 'पहले और बाद की तुलना के लिए खिसकाएँ',
     perfectHeading: 'हमारी कक्षाएँ इनके लिए हैं…',
     perfect: [{ heading: '5 से 12 साल के बच्चे', linkLabel: 'कोर्स देखें', href: '/courses' }, { heading: 'किशोर और बड़े', linkLabel: 'कोर्स देखें', href: '/courses' }, { heading: 'स्कूल', linkLabel: 'हमसे बात करें', href: '/contact' }],
     faqHeading: 'सवाल और जवाब',
