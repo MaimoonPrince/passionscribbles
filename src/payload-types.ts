@@ -69,6 +69,8 @@ export interface Config {
   collections: {
     users: User;
     products: Product;
+    courses: Course;
+    batches: Batch;
     media: Media;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -79,6 +81,8 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
+    courses: CoursesSelect<false> | CoursesSelect<true>;
+    batches: BatchesSelect<false> | BatchesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -267,6 +271,106 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses".
+ */
+export interface Course {
+  id: number;
+  title: string;
+  /**
+   * Web address. Filled from the title if left empty.
+   */
+  slug: string;
+  /**
+   * Visitors see this only when ticked. Staff always see it.
+   */
+  published?: boolean | null;
+  /**
+   * About 20 words: what it does for the child (founder form Q16 / Q29).
+   */
+  description?: string | null;
+  /**
+   * 4:3 (wide), 1600 × 1200 px. Photograph the real book flat, in daylight. Until then a placeholder shows.
+   */
+  cover?: (number | null) | Media;
+  classesPerWeek?: number | null;
+  sessionMinutes?: number | null;
+  /**
+   * e.g. "3 months"
+   */
+  length?: string | null;
+  mode?: ('online' | 'offline' | 'both') | null;
+  feePaise?: number | null;
+  billing?: ('per-month' | 'full-course') | null;
+  feeConfirmed?: boolean | null;
+  /**
+   * Added to the bag with the course (R5).
+   */
+  requiredWorkbook?: (number | null) | Product;
+  /**
+   * At most one badge on the card. "Best seller" only if it really is.
+   */
+  badge?: ('none' | 'best-seller' | 'new' | 'pdf') | null;
+  /**
+   * Leave empty unless you have a real rating. Never round up or guess.
+   */
+  ratingPercent?: number | null;
+  /**
+   * Leave empty unless you have a real count.
+   */
+  studentCount?: number | null;
+  learn?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  promises?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  whoFor?: string | null;
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "batches".
+ */
+export interface Batch {
+  id: number;
+  /**
+   * For you, e.g. "Jan 2027 · Tue/Thu/Fri evening"
+   */
+  name: string;
+  course: number | Course;
+  /**
+   * Visitors see this only when ticked. Staff always see it.
+   */
+  published?: boolean | null;
+  days: ('mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun')[];
+  startTime: string;
+  endTime: string;
+  mode: 'online' | 'offline';
+  startDate: string;
+  seatLimit: number;
+  /**
+   * Type it in for now; online enrolment counts it from R5.
+   */
+  seatsTaken?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -296,6 +400,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'products';
         value: number | Product;
+      } | null)
+    | ({
+        relationTo: 'courses';
+        value: number | Course;
+      } | null)
+    | ({
+        relationTo: 'batches';
+        value: number | Batch;
       } | null)
     | ({
         relationTo: 'media';
@@ -417,6 +529,68 @@ export interface ProductsSelect<T extends boolean = true> {
         confirmed?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses_select".
+ */
+export interface CoursesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  published?: T;
+  description?: T;
+  cover?: T;
+  classesPerWeek?: T;
+  sessionMinutes?: T;
+  length?: T;
+  mode?: T;
+  feePaise?: T;
+  billing?: T;
+  feeConfirmed?: T;
+  requiredWorkbook?: T;
+  badge?: T;
+  ratingPercent?: T;
+  studentCount?: T;
+  learn?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  promises?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  whoFor?: T;
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "batches_select".
+ */
+export interface BatchesSelect<T extends boolean = true> {
+  name?: T;
+  course?: T;
+  published?: T;
+  days?: T;
+  startTime?: T;
+  endTime?: T;
+  mode?: T;
+  startDate?: T;
+  seatLimit?: T;
+  seatsTaken?: T;
   updatedAt?: T;
   createdAt?: T;
 }

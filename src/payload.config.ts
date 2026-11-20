@@ -7,6 +7,8 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Batches } from './collections/Batches'
+import { Courses } from './collections/Courses'
 import { Products } from './collections/Products'
 import { Handwriting } from './globals/Handwriting'
 import { Settings } from './globals/Settings'
@@ -21,7 +23,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Products, Media],
+  collections: [Users, Products, Courses, Batches, Media],
   globals: [Settings, Handwriting],
   // Content in English, Tamil and Hindi (docs/05 section 6; docs/06 step 10). Empty Tamil or Hindi
   // falls back to English. Only fields marked `localized: true` have a version per language.
