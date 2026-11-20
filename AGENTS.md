@@ -89,6 +89,7 @@ pnpm test:e2e       # Playwright flows
 pnpm build          # production build
 pnpm payload migrate:create   # new migration after a schema change
 pnpm payload migrate          # apply migrations
+pnpm seed                     # sample workbooks and courses for development (re-runnable, never deletes)
 ```
 
 (Update this list in the same commit if a command changes.)
