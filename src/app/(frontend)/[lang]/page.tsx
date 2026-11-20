@@ -1,20 +1,48 @@
 import { notFound } from 'next/navigation'
 
+import { FreeSheet } from '@/components/home/free-sheet'
+import { HeroStill } from '@/components/home/hero-still'
+import { BeforeAfterWall, HomeFaq, PerfectFor, TeacherSection } from '@/components/home/lower-sections'
+import { FeaturedOffer, StoriesSlab } from '@/components/home/offer-and-stories'
+import { HomePromise } from '@/components/home/promise'
+import { ProofReel, type ReelTile } from '@/components/home/proof-reel'
 import { Listing } from '@/components/listing/listing'
 import { getCopy } from '@/content/copy'
+import { toImage } from '@/lib/catalogue/load-product'
+import { getHome } from '@/lib/get-home'
+import { getPublicSettings } from '@/lib/get-public-settings'
 import { isLocale } from '@/lib/i18n'
 
 export const dynamic = 'force-dynamic'
 
-// Home, so far: the listing (R3). The handwriting hero (R2) and the other home sections (R4) come later.
+// The home page in the order of docs/05 section 6.2. Words and pictures come from admin → Home page.
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   if (!isLocale(lang)) notFound()
   const copy = getCopy(lang)
+  const [home, settings] = await Promise.all([getHome(lang), getPublicSettings()])
+
+  const tiles: ReelTile[] = (home.proofReel ?? []).flatMap((t) => {
+    const img = toImage(t.image)
+    return img ? [{ ...img, kind: t.kind }] : []
+  })
+  const columns = (home.perfectFor?.length === 3 ? home.perfectFor : null)?.map((c) => ({ heading: c.heading, body: c.body, linkLabel: c.linkLabel ?? '', href: c.linkHref ?? '/courses' })) ??
+    copy.home.perfect.map((c) => ({ ...c, body: null }))
+
   return (
     <>
       <h1 className="sr-only">{copy.home.h1}</h1>
+      <HeroStill lang={lang} copy={copy} />
+      <ProofReel tiles={tiles} copy={copy} />
+      <HomePromise copy={copy} paragraph={home.promise ?? null} reasons={(home.reasons ?? []).map((r) => r.text)} />
       <Listing lang={lang} initial="workbooks" navigate={false} />
+      <FeaturedOffer lang={lang} offer={home.offer} />
+      <StoriesSlab copy={copy} />
+      <BeforeAfterWall copy={copy} />
+      <TeacherSection lang={lang} copy={copy} portrait={toImage(home.portrait)} story={home.story ?? null} />
+      <PerfectFor lang={lang} copy={copy} columns={columns} />
+      <FreeSheet copy={copy} hasSheet={Boolean(home.freeSheet)} />
+      <HomeFaq lang={lang} copy={copy} items={home.faq ?? []} whatsappNumber={settings.whatsappNumber} />
     </>
   )
 }
