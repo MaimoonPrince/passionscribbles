@@ -1,12 +1,11 @@
-import { ArrowRight, CalendarDays, Clock, FileText, Languages, MapPin, PenLine, UserRound, Users } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { META_ICONS as ICONS } from '@/components/listing/meta-icons'
 import { Placeholder } from '@/components/placeholder'
 import { quietButton } from '@/components/ui/button-styles'
 import type { CardData } from '@/lib/catalogue/load'
-
-const ICONS = { pages: FileText, language: Languages, style: PenLine, ages: Users, classes: CalendarDays, teacher: UserRound, mode: MapPin, batch: Clock }
 
 const BADGE = {
   'best-seller': 'bg-slate text-paper',
