@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-027 · The code lives on the MaimoonPrince GitHub account · 2026-11-20
+Decided: The main repository is now the private https://github.com/MaimoonPrince/passionscribbles (git remote `origin`), the account already connected to Vercel. All 50 local commits up to d5b2e74 were pushed there on 20 Nov 2026 into the empty repo the human had created. The earlier private Techmyst/passionscribbles is kept as the remote `techmyst` and is no longer pushed to.
+Why: Vercel deploys from the account it is connected to, and the business should own its code.
+Not chosen: transferring the Techmyst repo (needs both accounts to accept, and the empty repo already existed); keeping two repos in step.
+Who: user (the AI did this one push at the user's request; from now on the human pushes, as CLAUDE.md says)
+
 ## D-026 · How the home motion is built · 2026-11-20
 Decided: The scroll motion (docs/05 section 5) is one small client component per page that, once per animation frame, reads the scroll position and element boxes and writes only two CSS values, `--x` (proof reel rows) and `--p` (word opacity, card scale, slider position). The stylesheet turns those into movement, and every motion class sits behind `[data-motion=full]`, so Lite mode and no-JS pages are complete and still with no extra code. Section entrances set a `data-in` attribute with motion's `inView`. Lenis is loaded with a dynamic import after hydration, so it is not in first-load JS. The before/after slider works in Lite mode too, because it moves only when the visitor moves it. The listing's incoming cards fade only after a tab switch, not on first load.
 Why: Keeps the never-list rule (no inline styles except --p and --x), keeps the numbers in tested pure functions (src/lib/motion.ts), and keeps the home page's first-load JS at about 145 KB.

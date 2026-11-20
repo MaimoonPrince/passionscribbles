@@ -58,7 +58,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - A native Tamil reader and a native Hindi reader for `src/content/copy/ta.ts` and `hi.ts` (AI drafts).
 - Fill admin → Settings (WhatsApp number, email, social links, seller name and FROM address) when the founder form comes back.
 - Review and commit (or drop) the Sentry step from phase 1: `src/instrumentation.ts`, `src/lib/sentry-scrub.ts`, `tests/unit/lib/sentry-scrub.test.ts`.
-- `git push` (the AI does not push).
+- `git push` for new commits (the AI does not push). The repo is now https://github.com/MaimoonPrince/passionscribbles (D-027); main was pushed up to d5b2e74 on 20 Nov 2026. In this terminal, git may still offer the saved Techmyst login: if a push is refused, run `gh auth setup-git` once while MaimoonPrince is the active `gh` account.
 - Create the first Owner account at http://localhost:3000/admin.
 - Sentry project DSN in `.env.local` (`SENTRY_DSN=...`), if Sentry stays.
 - Hosting choice before launch (D-019, to confirm).
