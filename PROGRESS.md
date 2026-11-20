@@ -4,7 +4,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Current phase
 
-**Redesign phase R3: the listing and product pages** (started 20 Nov 2026). R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
+**Redesign phase R3 done (20 Nov 2026). Next: R4, home sections and scroll motion** (or R2 first, once the handwriting recording arrives). R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
 
 `docs/05` replaces the customer-facing design in phases 3, 8 and 9 of `docs/03` and changes the order flow in phase 4. Decisions D-014 to D-021 record what changed.
 
@@ -13,7 +13,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - [x] R0. Still mockups: `docs/mockups/home-v2.html` and `docs/mockups/invoice-v1.html`. Approved by the human on 14 Nov 2026 ("Approve both", given in the planning session and relayed here). These two files are the visual reference for R1 onwards; the hero button wording ("See the workbooks", "Find a class") and the line "Calligrapher · handwriting coach · tutor" were accepted with them.
 - [x] R1. Tokens, type, shell (14 Nov 2026): tokens and radii, grain, Anek fonts, Settings global, /en /ta /hi routing and copy files, header, footer, language switch, placeholder, coming-soon pages. Lighthouse accessibility 100 on /en, /ta, /en/modern-kannamma; Tamil labels doubled at 360px break nothing.
 - [~] R2. The handwriting hero: paused 20 Nov 2026 at the human's request until the recording exists. Done: handwriting maths (176a293), Handwriting global + GET /api/handwriting (daa478f). Built but NOT committed (awaiting review): the staff recorder at /tools/handwriting and POST /api/handwriting/save. A shareable recorder for the founder is a private Claude artifact (https://claude.ai/artifact/ThvCi57594Ge64chZf3KY8); she copies her strokes into WhatsApp. To do when the recording arrives: load it, then the still, the scroll replay, Lite mode and the R2 checks.
-- [ ] R3. The listing and product pages
+- [x] R3. The listing and product pages (20 Nov 2026): content in en/ta/hi; workbook fields, Courses and Batches with published-only access (reviewed); sample catalogue (`pnpm seed`); card, tabs, /workbooks, /courses; workbook and course pages with sticky buy box, pickers, batch picker, phone bottom bar; 308 from /shop. Keyboard tabs, Tamil at 360px (strings doubled), Lighthouse accessibility 100 on five pages.
 - [ ] R4. Home sections and scroll motion
 - [ ] R5. Bag, checkout and the two payment paths 🔴
 - [ ] R6. Invoice and labels 🔴
@@ -37,6 +37,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Done recently
 
+- R3 (20 Nov 2026), commits 81bd975…35f29a2.
 - R1 (14 Nov 2026), commits 696eefb…eab5561. See the session log.
 - R0 mockups approved (14 Nov 2026).
 - Phase 1 (7 Nov 2026): staff roles (owner, editor, fulfilment) with access tests; minimal Products; home list and `/shop/[slug]`; `/api/health`; server-side checkout pricing stub; baseline security headers; Playwright shop test with a throwaway Postgres in CI; `zod` and `@sentry/nextjs` added (D-013).
@@ -44,7 +45,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Next step
 
-- AI: R3 steps, one commit each; review stops at the Workbooks and Courses access rules.
+- AI: R4 plan (home sections and scroll motion), after the human confirms.
 
 ## Waiting on the human
 
@@ -69,6 +70,10 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Follow-ups noticed (not done)
 
+- The parked recorder's second root layout (src/app/(tools)/layout.tsx) breaks `pnpm build` locally (Turbopack can't resolve the next/font module there). It is uncommitted, so CI is unaffected; fix it (share fonts differently or move the tool under the main layout) before committing the recorder.
+- "Add to bag" is shown disabled with "Online ordering opens soon" until R5.
+- Course batch rows (seats left / Full) are unit-tested but not seen on screen: no real batches exist yet and inventing dates is not allowed.
+- Translated content falls back to English until Tamil and Hindi versions are entered in admin (e.g. course length "2 months").
 - Nav, footer and bag links point at pages built in R3, R5 and R7; until then they 404. The old /shop/[slug] address 404s until R3 adds its 308.
 - The `shadcn` and `tw-animate-css` packages are no longer imported by our CSS; remove them (and the unused shadcn button) once R3 confirms nothing needs them.
 - Supabase free projects pause after 7 days without traffic (it paused once, 14 Nov). Until the site is hosted with an uptime ping on /api/health, expect to press Restore after quiet weeks.
@@ -81,6 +86,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 | Date | Phase / step | What happened | Checks run | Commit |
 |---|---|---|---|---|
+| 2026-11-20 | R3 | Localization, catalogue fields, courses/batches, seed, listing, product pages, 308 | `pnpm check` (166 tests), clean-worktree build, live access probes, keyboard, 360/1280px, doubled Tamil, Lighthouse a11y 100 ×5 | 81bd975…35f29a2 |
 | 2026-11-14 | R1 | Tokens, grain, fonts, Settings, i18n routing, shell, placeholder, coming-soon pages | `pnpm check` (85 tests), build, live route/403 checks, 360/1280px, doubled-Tamil test, Lighthouse a11y 100 ×3 | 696eefb…eab5561 |
 | 2026-11-14 | R0 | Still mockups for home and A4 invoice; approved | Colour/radius audit, 360 px + 1280 px, headless Edge print to A4 PDF | (this commit) |
 | 2026-11-07 | Phase 1 | Roles, products, pages, health, checkout stub, headers, e2e | `pnpm check` (44 tests), build, live route checks | 5c83e9d…244cfb0 |
