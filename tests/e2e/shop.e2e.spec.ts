@@ -8,9 +8,11 @@ test('a visitor opens a workbook from the listing and sees its price from the da
 
   await page.getByRole('link', { name: new RegExp(e2eProduct.title) }).click()
 
-  await expect(page).toHaveURL(`/en/workbooks/${e2eProduct.slug}`)
+  // CI runs `pnpm dev`, so the first visit compiles the product page; give it longer than 5s.
+  await expect(page).toHaveURL(`/en/workbooks/${e2eProduct.slug}`, { timeout: 20_000 })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(e2eProduct.title)
-  await expect(page.locator('aside').getByText('₹1,234')).toBeVisible()
+  // The price is in the buy box and in the phone bottom bar (hidden at desktop width): check the visible one.
+  await expect(page.locator('aside').getByText('₹1,234').filter({ visible: true })).toBeVisible()
 })
 
 test('the listing tabs work with the keyboard (docs/05 section 7.1)', async ({ page }) => {
