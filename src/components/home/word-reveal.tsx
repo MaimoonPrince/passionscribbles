@@ -11,7 +11,7 @@ export function WordReveal({ text, className }: { text: string; className?: stri
         <Fragment key={i}>
           <span className="relative inline-block">
             <span className="invisible">{w}</span>
-            <span data-word className="absolute inset-0">
+            <span data-word className="absolute inset-0 opacity-[var(--p,1)]">
               {w}
             </span>
           </span>

@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 
 import { FreeSheet } from '@/components/home/free-sheet'
 import { HeroStill } from '@/components/home/hero-still'
+import { HomeMotion } from '@/components/home/home-motion'
 import { BeforeAfterWall, HomeFaq, PerfectFor, TeacherSection } from '@/components/home/lower-sections'
 import { FeaturedOffer, StoriesSlab } from '@/components/home/offer-and-stories'
 import { HomePromise } from '@/components/home/promise'
@@ -43,6 +44,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <PerfectFor lang={lang} copy={copy} columns={columns} />
       <FreeSheet copy={copy} hasSheet={Boolean(home.freeSheet)} />
       <HomeFaq lang={lang} copy={copy} items={home.faq ?? []} whatsappNumber={settings.whatsappNumber} />
+      <HomeMotion />
     </>
   )
 }

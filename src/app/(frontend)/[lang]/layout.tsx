@@ -6,6 +6,7 @@ import '../globals.css'
 
 import { SiteFooter } from '@/components/shell/site-footer'
 import { SiteHeader } from '@/components/shell/site-header'
+import { SmoothScroll } from '@/components/shell/smooth-scroll'
 import { getCopy } from '@/content/copy'
 import { fontVariables } from '@/lib/fonts'
 import { getPublicSettings } from '@/lib/get-public-settings'
@@ -47,6 +48,7 @@ export default async function LangLayout({ children, params }: Props) {
           {children}
         </main>
         <SiteFooter lang={lang} copy={copy} languageNames={languageNames} settings={settings} />
+        <SmoothScroll />
       </body>
     </html>
   )

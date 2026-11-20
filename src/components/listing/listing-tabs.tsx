@@ -18,13 +18,16 @@ type Props = {
 const ORDER: Tab[] = ['workbooks', 'courses']
 
 // "Workbooks ⑦ | Courses ④" (docs/05 section 7.1): a real tablist with arrow keys, Home and End.
+// Equal-width tabs; one slate pill slides under the active tab (320ms, full motion only).
 export function ListingTabs({ lang, initial, navigate, labels, counts, label, panels }: Props) {
   const [active, setActive] = useState<Tab>(initial)
+  const [switched, setSwitched] = useState(false) // the first panel shows still; later ones fade in
   const id = useId()
   const refs = useRef<(HTMLButtonElement | null)[]>([])
 
   const select = (tab: Tab, focus = false) => {
     setActive(tab)
+    setSwitched(true)
     if (focus) refs.current[ORDER.indexOf(tab)]?.focus()
     // Both routes show the same listing, so only the address changes (no server round trip).
     if (navigate) window.history.replaceState(null, '', `/${lang}/${tab}`)
@@ -32,7 +35,11 @@ export function ListingTabs({ lang, initial, navigate, labels, counts, label, pa
 
   return (
     <>
-      <div role="tablist" aria-label={label} className="mb-9 inline-flex max-w-full gap-1 rounded-pill border border-mist bg-paper-2 p-1">
+      <div role="tablist" aria-label={label} className="relative mb-9 inline-grid max-w-full grid-cols-2 gap-1 rounded-pill border border-mist bg-paper-2 p-1">
+        <span
+          aria-hidden
+          className={`absolute inset-y-1 left-1 w-[calc(50%-6px)] rounded-pill bg-slate in-data-[motion=full]:transition-transform in-data-[motion=full]:duration-[320ms] in-data-[motion=full]:ease-[cubic-bezier(.16,1,.3,1)] ${active === ORDER[1] ? 'translate-x-[calc(100%+4px)]' : ''}`}
+        />
         {ORDER.map((tab, i) => {
           const selected = tab === active
           return (
@@ -54,7 +61,7 @@ export function ListingTabs({ lang, initial, navigate, labels, counts, label, pa
                 e.preventDefault()
                 select(ORDER[next], true)
               }}
-              className={`inline-flex min-h-12 items-center gap-2.5 rounded-pill py-2 pl-5 pr-2.5 font-semibold transition-colors duration-300 ${selected ? 'bg-slate text-paper' : 'text-ink'}`}
+              className={`relative inline-flex min-h-12 items-center justify-center gap-2.5 rounded-pill py-2 pl-5 pr-2.5 font-semibold transition-colors duration-300 ${selected ? 'text-paper' : 'text-ink'}`}
             >
               {labels[tab]}
               <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-pill border border-mist bg-paper px-1.5 text-[0.8125rem] tabular-nums text-ink">
@@ -65,7 +72,7 @@ export function ListingTabs({ lang, initial, navigate, labels, counts, label, pa
         })}
       </div>
       {ORDER.map((tab) => (
-        <div key={tab} role="tabpanel" id={`${id}-${tab}-panel`} aria-labelledby={`${id}-${tab}`} hidden={tab !== active}>
+        <div key={tab} role="tabpanel" id={`${id}-${tab}-panel`} aria-labelledby={`${id}-${tab}`} hidden={tab !== active} className={switched ? 'in-data-[motion=full]:animate-[card-in_320ms_cubic-bezier(.16,1,.3,1)]' : undefined}>
           {panels[tab]}
         </div>
       ))}
