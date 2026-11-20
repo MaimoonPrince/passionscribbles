@@ -58,6 +58,9 @@ export const ta: Copy = {
     studentPage: 'மாணவரின் பக்கம்',
     handwriting: '“Passion Scribbles” கையால் எழுதப்பட்டு, பதிவு செய்த கோடுகளிலிருந்து மீண்டும் வரையப்படும்',
   },
+  home: {
+    h1: 'Passion Scribbles: கையெழுத்துப் பயிற்சி நூல்களும் வகுப்புகளும்',
+  },
   listing: {
     heading: 'பயிற்சி நூல்களும் வகுப்புகளும்',
     workbooks: 'பயிற்சி நூல்கள்',

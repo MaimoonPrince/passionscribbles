@@ -58,6 +58,9 @@ export const hi: Copy = {
     studentPage: 'छात्र का पन्ना',
     handwriting: '“Passion Scribbles” हाथ से लिखा, रिकॉर्ड की गई लकीरों से दोबारा बनता हुआ',
   },
+  home: {
+    h1: 'Passion Scribbles: हैंडराइटिंग वर्कबुक और कक्षाएँ',
+  },
   listing: {
     heading: 'वर्कबुक और कोर्स',
     workbooks: 'वर्कबुक',

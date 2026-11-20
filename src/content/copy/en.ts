@@ -57,6 +57,9 @@ export const en = {
     studentPage: "Student's page",
     handwriting: '“Passion Scribbles” written by hand, replayed from recorded strokes',
   },
+  home: {
+    h1: 'Passion Scribbles: handwriting workbooks and classes',
+  },
   listing: {
     heading: 'Workbooks and courses',
     workbooks: 'Workbooks',
