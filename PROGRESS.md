@@ -4,7 +4,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Current phase
 
-**Redesign phase R1 done (14 Nov 2026). Next: R2, the handwriting hero** (needs the human to write the placeholder recording on the recorder page R2 builds).
+**Redesign phase R3: the listing and product pages** (started 20 Nov 2026). R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
 
 `docs/05` replaces the customer-facing design in phases 3, 8 and 9 of `docs/03` and changes the order flow in phase 4. Decisions D-014 to D-021 record what changed.
 
@@ -12,7 +12,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 - [x] R0. Still mockups: `docs/mockups/home-v2.html` and `docs/mockups/invoice-v1.html`. Approved by the human on 14 Nov 2026 ("Approve both", given in the planning session and relayed here). These two files are the visual reference for R1 onwards; the hero button wording ("See the workbooks", "Find a class") and the line "Calligrapher · handwriting coach · tutor" were accepted with them.
 - [x] R1. Tokens, type, shell (14 Nov 2026): tokens and radii, grain, Anek fonts, Settings global, /en /ta /hi routing and copy files, header, footer, language switch, placeholder, coming-soon pages. Lighthouse accessibility 100 on /en, /ta, /en/modern-kannamma; Tamil labels doubled at 360px break nothing.
-- [ ] R2. The handwriting hero
+- [~] R2. The handwriting hero: paused 20 Nov 2026 at the human's request until the recording exists. Done: handwriting maths (176a293), Handwriting global + GET /api/handwriting (daa478f). Built but NOT committed (awaiting review): the staff recorder at /tools/handwriting and POST /api/handwriting/save. A shareable recorder for the founder is a private Claude artifact (https://claude.ai/artifact/ThvCi57594Ge64chZf3KY8); she copies her strokes into WhatsApp. To do when the recording arrives: load it, then the still, the scroll replay, Lite mode and the R2 checks.
 - [ ] R3. The listing and product pages
 - [ ] R4. Home sections and scroll motion
 - [ ] R5. Bag, checkout and the two payment paths 🔴
@@ -44,11 +44,12 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Next step
 
-- Human: write a placeholder handwriting recording once R2 builds the recorder page (docs/05 section 4.1).
-- AI: R2 plan, after the human confirms.
+- AI: R3 steps, one commit each; review stops at the Workbooks and Courses access rules.
 
 ## Waiting on the human
 
+- The handwriting recording (send the copied text from the shared recorder); then R2 resumes.
+- Review of the parked recorder code (src/app/(tools), src/app/api/handwriting/save, src/components/handwriting, src/lib/handwriting/save.ts, its test, src/content/copy/tools.ts).
 - A native Tamil reader and a native Hindi reader for `src/content/copy/ta.ts` and `hi.ts` (AI drafts).
 - Fill admin → Settings (WhatsApp number, email, social links, seller name and FROM address) when the founder form comes back.
 - Review and commit (or drop) the Sentry step from phase 1: `src/instrumentation.ts`, `src/lib/sentry-scrub.ts`, `tests/unit/lib/sentry-scrub.test.ts`.
