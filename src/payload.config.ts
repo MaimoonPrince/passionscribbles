@@ -11,6 +11,7 @@ import { Batches } from './collections/Batches'
 import { Courses } from './collections/Courses'
 import { Products } from './collections/Products'
 import { Handwriting } from './globals/Handwriting'
+import { Home } from './globals/Home'
 import { Settings } from './globals/Settings'
 
 const filename = fileURLToPath(import.meta.url)
@@ -24,7 +25,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Products, Courses, Batches, Media],
-  globals: [Settings, Handwriting],
+  globals: [Settings, Home, Handwriting],
   // Content in English, Tamil and Hindi (docs/05 section 6; docs/06 step 10). Empty Tamil or Hindi
   // falls back to English. Only fields marked `localized: true` have a version per language.
   localization: {

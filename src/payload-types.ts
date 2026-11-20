@@ -95,10 +95,12 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'ta' | 'hi') | ('en' | 'ta' | 'hi')[];
   globals: {
     settings: Setting;
+    home: Home;
     handwriting: Handwriting;
   };
   globalsSelect: {
     settings: SettingsSelect<false> | SettingsSelect<true>;
+    home: HomeSelect<false> | HomeSelect<true>;
     handwriting: HandwritingSelect<false> | HandwritingSelect<true>;
   };
   locale: 'en' | 'ta' | 'hi';
@@ -685,6 +687,91 @@ export interface Setting {
   createdAt?: string | null;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: number;
+  /**
+   * At least 12 close-ups, 3:2, 960 × 660 px, each marked before or after. Fewer than 12 keeps the placeholders. Only with consent.
+   */
+  proofReel?:
+    | {
+        image: number | Media;
+        kind: 'before' | 'after';
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * About 45 words: why handwriting matters and how you teach it (form Q48).
+   */
+  promise?: string | null;
+  /**
+   * One short line each (form Q49). Empty uses the three lines from the design brief.
+   */
+  reasons?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  offer?: {
+    title?: string | null;
+    line?: string | null;
+    facts?:
+      | {
+          /**
+           * A big number or short fact, e.g. "3"
+           */
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    buttonLabel?: string | null;
+    /**
+     * e.g. /courses/phonics-launchpad
+     */
+    buttonLink?: string | null;
+  };
+  /**
+   * 4:5 (tall), 1200 × 1500 px, natural light, plain background.
+   */
+  portrait?: (number | null) | Media;
+  /**
+   * About 60 words (form Q50).
+   */
+  story?: string | null;
+  /**
+   * Empty uses the three headings from the design brief with [to confirm] text.
+   */
+  perfectFor?:
+    | {
+        heading: string;
+        body: string;
+        linkLabel?: string | null;
+        linkHref?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 6 to 8 questions parents always ask (form Q51).
+   */
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * A4 PDF. The free-sheet section appears on the home page only once this is uploaded.
+   */
+  freeSheet?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Record the name at /tools/handwriting (log in first). Saving there fills this in; you never need to edit it here.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -724,6 +811,63 @@ export interface SettingsSelect<T extends boolean = true> {
   pinCode?: T;
   labelPhone?: T;
   gstEnabled?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  proofReel?:
+    | T
+    | {
+        image?: T;
+        kind?: T;
+        id?: T;
+      };
+  promise?: T;
+  reasons?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  offer?:
+    | T
+    | {
+        title?: T;
+        line?: T;
+        facts?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+        buttonLabel?: T;
+        buttonLink?: T;
+      };
+  portrait?: T;
+  story?: T;
+  perfectFor?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        linkLabel?: T;
+        linkHref?: T;
+        id?: T;
+      };
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  freeSheet?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
