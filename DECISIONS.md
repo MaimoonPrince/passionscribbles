@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-025 · motion and lenis packages · 2026-11-20
+Decided: Added with exact versions after the package check (20 Nov 2026): `motion` 14.9.1 (MIT, ~38M downloads/week, github.com/motiondivision/motion, 35k stars) for scroll-linked and in-view animation, and `lenis` 1.3.27 (MIT, ~2.7M/week, no dependencies, github.com/darkroomengineering/lenis) for scroll smoothing only. Both off in Lite mode and with reduced motion.
+Why: The two packages named in docs/05 section 5 (D-021). motion 14.9.1 rather than the newest 14.14.0, which was only 7 days old: releases at least two weeks old have had time for problems to be noticed.
+Not chosen: GSAP; any other animation or scroll package; the newest motion release.
+Who: user (approved with the R4 plan)
+
 ## D-024 · Inline head script decides blank paper or finished name · 2026-11-15
 Decided: A tiny inline script in the page head runs before first paint and marks the page as motion or Lite (reduced motion, Save-Data, 2 GB or less memory, 4 or fewer cores on a touch device, or ?lite=1). With motion the hero starts as blank paper; otherwise, and with no JavaScript at all, it shows the finished name. When the Content-Security-Policy is enforced in phase 10 the script gets a nonce.
 Why: Deciding after the page has painted would flash the finished name and then blank it.
