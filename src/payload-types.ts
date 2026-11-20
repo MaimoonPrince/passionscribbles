@@ -161,20 +161,83 @@ export interface User {
  */
 export interface Product {
   id: number;
+  /**
+   * Exactly as printed on the cover.
+   */
   title: string;
   /**
-   * Web address, e.g. english-handwriting-workbook. Filled from the title if left empty.
+   * Web address. Filled from the title if left empty.
    */
   slug: string;
+  /**
+   * Visitors see this only when ticked. Staff always see it.
+   */
+  published?: boolean | null;
+  /**
+   * About 20 words: what it does for the child (founder form Q16 / Q29).
+   */
+  description?: string | null;
+  /**
+   * 4:3 (wide), 1600 × 1200 px. Photograph the real book flat, in daylight. Until then a placeholder shows.
+   */
+  cover?: (number | null) | Media;
+  /**
+   * 3 to 6 pages, 4:3, 1600 × 1200 px. Straight-on, no fingers.
+   */
+  samplePages?: (number | Media)[] | null;
+  /**
+   * Number of pages
+   */
+  pages?: number | null;
+  language?: ('english' | 'tamil' | 'hindi' | 'maths')[] | null;
+  style?: ('straight' | 'slanting' | 'both') | null;
+  ageRange?: string | null;
+  /**
+   * At most one badge on the card. "Best seller" only if it really is.
+   */
+  badge?: ('none' | 'best-seller' | 'new' | 'pdf') | null;
+  outOfStock?: boolean | null;
+  /**
+   * Leave empty unless you have a real rating. Never round up or guess.
+   */
+  ratingPercent?: number | null;
+  /**
+   * Leave empty unless you have a real count.
+   */
+  studentCount?: number | null;
+  inside?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  promises?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  whoFor?: string | null;
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
   variants: {
     /**
-     * e.g. "Hard copy: straight + slanting"
+     * For you only, e.g. "Hard copy: straight + slanting"
      */
     label: string;
     format: 'hardcopy' | 'pdf';
+    /**
+     * Only if this format comes in a particular style.
+     */
+    style?: ('straight' | 'slanting' | 'both') | null;
     sku: string;
     /**
-     * In paise: ₹1,800 = 180000. (A rupee field replaces this in phase 2.)
+     * In paise: ₹1,800 = 180000.
      */
     pricePaise: number;
     confirmed?: boolean | null;
@@ -311,11 +374,44 @@ export interface UsersSelect<T extends boolean = true> {
 export interface ProductsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  published?: T;
+  description?: T;
+  cover?: T;
+  samplePages?: T;
+  pages?: T;
+  language?: T;
+  style?: T;
+  ageRange?: T;
+  badge?: T;
+  outOfStock?: T;
+  ratingPercent?: T;
+  studentCount?: T;
+  inside?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  promises?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  whoFor?: T;
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   variants?:
     | T
     | {
         label?: T;
         format?: T;
+        style?: T;
         sku?: T;
         pricePaise?: T;
         confirmed?: T;

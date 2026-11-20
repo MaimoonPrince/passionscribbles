@@ -22,6 +22,7 @@ export default async function globalSetup() {
     data: {
       title: e2eProduct.title,
       slug: e2eProduct.slug,
+      published: true,
       variants: [{ label: 'Hard copy', format: 'hardcopy', sku: 'E2E-HC', pricePaise: e2eProduct.pricePaise, confirmed: false }],
     },
   })

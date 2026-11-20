@@ -1,33 +1,71 @@
 import type { CollectionConfig } from 'payload'
 
 import { productsRead, productsWrite } from '@/access/products'
-import { slugify } from '@/lib/slug'
+import {
+  badgeField,
+  coverField,
+  descriptionField,
+  faqField,
+  listField,
+  proofFields,
+  publishedField,
+  slugField,
+} from '@/collections/shared-fields'
 
-// Phase 1: just enough of a product to prove database → page → checkout price.
-// The full model (brands, languages, images, region prices, PDFs) comes in phase 2.
+const STYLES = [
+  { label: 'Straight', value: 'straight' },
+  { label: 'Slanting', value: 'slanting' },
+  { label: 'Straight and slanting', value: 'both' },
+]
+
+// Workbooks and kits: the card and product page in docs/05 section 7. Titles stay exactly as printed
+// on the cover (not translated); the words around them are per language.
 export const Products: CollectionConfig = {
   slug: 'products',
   labels: { singular: 'Workbook', plural: 'Workbooks & kits' },
-  admin: { useAsTitle: 'title', defaultColumns: ['title', 'slug', 'updatedAt'] },
-  access: {
-    read: productsRead,
-    create: productsWrite,
-    update: productsWrite,
-    delete: productsWrite,
-  },
+  admin: { useAsTitle: 'title', defaultColumns: ['title', 'published', 'updatedAt'] },
+  access: { read: productsRead, create: productsWrite, update: productsWrite, delete: productsWrite },
   fields: [
-    { name: 'title', type: 'text', required: true },
+    { name: 'title', type: 'text', required: true, admin: { description: 'Exactly as printed on the cover.' } },
+    slugField,
+    publishedField,
+    descriptionField,
+    coverField,
     {
-      name: 'slug',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
-      admin: { description: 'Web address, e.g. english-handwriting-workbook. Filled from the title if left empty.' },
-      hooks: {
-        beforeValidate: [({ value, data }) => (value ? slugify(String(value)) : slugify(String(data?.title ?? '')))],
-      },
+      name: 'samplePages',
+      label: 'Sample pages',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      maxRows: 6,
+      admin: { description: '3 to 6 pages, 4:3, 1600 × 1200 px. Straight-on, no fingers.' },
     },
+    {
+      type: 'row',
+      fields: [
+        { name: 'pages', type: 'number', min: 1, admin: { description: 'Number of pages' } },
+        {
+          name: 'language',
+          type: 'select',
+          hasMany: true,
+          options: [
+            { label: 'English', value: 'english' },
+            { label: 'Tamil', value: 'tamil' },
+            { label: 'Hindi', value: 'hindi' },
+            { label: 'Maths', value: 'maths' },
+          ],
+        },
+        { name: 'style', type: 'select', options: STYLES },
+        { name: 'ageRange', label: 'Ages or grades', type: 'text', localized: true },
+      ],
+    },
+    badgeField,
+    { name: 'outOfStock', label: 'Out of stock', type: 'checkbox', defaultValue: false },
+    ...proofFields,
+    listField('inside', 'Inside this workbook', 6),
+    listField('promises', 'Three promises beside the buy button', 3),
+    { name: 'whoFor', label: "Who it's for", type: 'textarea', localized: true },
+    faqField,
     {
       name: 'variants',
       label: 'Formats',
@@ -35,7 +73,8 @@ export const Products: CollectionConfig = {
       required: true,
       minRows: 1,
       fields: [
-        { name: 'label', type: 'text', required: true, admin: { description: 'e.g. "Hard copy: straight + slanting"' } },
+        // Internal name for staff; visitors see the format and style in their own language.
+        { name: 'label', type: 'text', required: true, admin: { description: 'For you only, e.g. "Hard copy: straight + slanting"' } },
         {
           name: 'format',
           type: 'select',
@@ -45,6 +84,7 @@ export const Products: CollectionConfig = {
             { label: 'PDF', value: 'pdf' },
           ],
         },
+        { name: 'style', type: 'select', options: STYLES, admin: { description: 'Only if this format comes in a particular style.' } },
         { name: 'sku', label: 'SKU', type: 'text', required: true },
         {
           name: 'pricePaise',
@@ -52,16 +92,10 @@ export const Products: CollectionConfig = {
           type: 'number',
           required: true,
           min: 0,
-          validate: (v: number | null | undefined) =>
-            Number.isInteger(v) ? true : 'Whole paise only: ₹1,800 is 180000',
-          admin: { description: 'In paise: ₹1,800 = 180000. (A rupee field replaces this in phase 2.)' },
+          validate: (v: number | null | undefined) => (Number.isInteger(v) ? true : 'Whole paise only: ₹1,800 is 180000'),
+          admin: { description: 'In paise: ₹1,800 = 180000.' },
         },
-        {
-          name: 'confirmed',
-          label: 'Price confirmed by Maimoon',
-          type: 'checkbox',
-          defaultValue: false,
-        },
+        { name: 'confirmed', label: 'Price confirmed by Maimoon', type: 'checkbox', defaultValue: false },
       ],
     },
   ],
