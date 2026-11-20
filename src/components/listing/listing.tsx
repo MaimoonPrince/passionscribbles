@@ -1,0 +1,44 @@
+import { ListingCard } from '@/components/listing/listing-card'
+import { ListingTabs } from '@/components/listing/listing-tabs'
+import { getCopy } from '@/content/copy'
+import { getListing, type CardData } from '@/lib/catalogue/load'
+import type { Locale } from '@/lib/i18n'
+
+type Props = { lang: Locale; initial: 'workbooks' | 'courses'; navigate: boolean; headingLevel?: 'h1' | 'h2' }
+
+// The listing (docs/05 section 7): heading, tabs with real counts, and a 1/2/3-column grid of cards.
+export async function Listing({ lang, initial, navigate, headingLevel = 'h2' }: Props) {
+  const copy = getCopy(lang)
+  const { workbooks, courses } = await getListing(lang)
+  const Heading = headingLevel
+
+  const grid = (cards: CardData[], empty: string) =>
+    cards.length === 0 ? (
+      <p className="text-storm">{empty}</p>
+    ) : (
+      <div className="grid grid-cols-1 gap-5 min-[720px]:grid-cols-2 min-[1100px]:grid-cols-3">
+        {cards.map((card) => (
+          <ListingCard key={card.key} card={card} toConfirm={copy.card.toConfirm} />
+        ))}
+      </div>
+    )
+
+  return (
+    <section className="py-16 sm:py-[88px]">
+      <div className="mx-auto max-w-[1200px] px-4">
+        <Heading className="mb-7 text-[clamp(2rem,5.2vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-slate [&:lang(hi)]:tracking-normal [&:lang(ta)]:tracking-normal">
+          {copy.listing.heading}
+        </Heading>
+        <ListingTabs
+          lang={lang}
+          initial={initial}
+          navigate={navigate}
+          label={copy.listing.heading}
+          labels={{ workbooks: copy.listing.workbooks, courses: copy.listing.courses }}
+          counts={{ workbooks: workbooks.length, courses: courses.length }}
+          panels={{ workbooks: grid(workbooks, copy.listing.emptyWorkbooks), courses: grid(courses, copy.listing.emptyCourses) }}
+        />
+      </div>
+    </section>
+  )
+}
