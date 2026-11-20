@@ -1,0 +1,80 @@
+import type { Copy } from '@/content/copy'
+import type { Locale } from '@/lib/i18n'
+import { formatInr } from '@/lib/money'
+
+import { seatsLeft } from './batches'
+
+// What a listing card shows (docs/05 section 7.2), kept pure so every rule is unit-tested.
+
+const fill = (template: string, values: Record<string, string | number>) =>
+  template.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ''))
+
+const num = (n: number) => n.toLocaleString('en-IN')
+
+export function priceLabel(prices: number[], outOfStock: boolean, copy: Copy): string {
+  if (outOfStock) return copy.card.backSoon
+  const low = Math.min(...prices)
+  return prices.every((p) => p === low) ? formatInr(low) : `${copy.card.from} ${formatInr(low)}`
+}
+
+// The proof row: only numbers that exist. Null (or missing) hides the item; nothing takes its place.
+export function proofItems(p: { ratingPercent?: number | null; studentCount?: number | null }, copy: Copy): string[] {
+  const items: string[] = []
+  if (p.ratingPercent != null) items.push(fill(copy.card.rating, { n: num(p.ratingPercent) }))
+  if (p.studentCount != null) items.push(fill(copy.card.students, { n: num(p.studentCount) }))
+  return items
+}
+
+export type MetaItem = { icon: 'pages' | 'language' | 'style' | 'ages' | 'classes' | 'teacher' | 'mode' | 'batch'; text: string }
+
+type Lang = keyof Copy['card']['languages']
+type Style = keyof Copy['card']['styles']
+type Mode = keyof Copy['card']['modes']
+
+export function workbookMeta(
+  w: { pages?: number | null; language?: Lang[] | null; style?: Style | null; ageRange?: string | null },
+  copy: Copy,
+): MetaItem[] {
+  const c = copy.card
+  const unknown = (label: string) => `${label} ${c.toConfirm}`
+  return [
+    { icon: 'pages', text: w.pages ? fill(c.pages, { n: w.pages }) : unknown(c.pagesLabel) },
+    { icon: 'language', text: w.language?.length ? w.language.map((l) => c.languages[l]).join(', ') : unknown(c.languageLabel) },
+    { icon: 'style', text: w.style ? c.styles[w.style] : unknown(c.styleLabel) },
+    { icon: 'ages', text: w.ageRange?.trim() ? w.ageRange : unknown(c.agesLabel) },
+  ]
+}
+
+export const formatBatchDate = (iso: string, locale: Locale) =>
+  new Intl.DateTimeFormat(`${locale}-IN`, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(iso))
+
+export function courseMeta(
+  course: { classesPerWeek?: number | null; length?: string | null; mode?: Mode | null },
+  nextBatch: { startDate: string; seatLimit: number; seatsTaken?: number | null } | null,
+  locale: Locale,
+  copy: Copy,
+): MetaItem[] {
+  const c = copy.card
+  const schedule = [course.classesPerWeek ? fill(c.classes, { n: course.classesPerWeek }) : null, course.length?.trim() || null].filter(Boolean)
+  let batch = c.noBatch
+  if (nextBatch) {
+    const { left, full } = seatsLeft(nextBatch)
+    const seats = full ? c.full : left === 1 ? c.seatLeftOne : fill(c.seatsLeft, { n: left })
+    batch = fill(c.nextBatch, { date: formatBatchDate(nextBatch.startDate, locale), seats })
+  }
+  return [
+    { icon: 'classes', text: schedule.length ? schedule.join(' · ') : c.toConfirm },
+    { icon: 'teacher', text: c.byTeacher },
+    { icon: 'mode', text: course.mode ? c.modes[course.mode] : c.toConfirm },
+    { icon: 'batch', text: batch },
+  ]
+}
+
+// Arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern). Other keys: null.
+export function nextTabIndex(key: string, current: number, count: number): number | null {
+  if (key === 'ArrowRight') return (current + 1) % count
+  if (key === 'ArrowLeft') return (current - 1 + count) % count
+  if (key === 'Home') return 0
+  if (key === 'End') return count - 1
+  return null
+}
