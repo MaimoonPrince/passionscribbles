@@ -14,7 +14,7 @@ const BADGE = {
 }
 
 // The card in docs/05 section 7.2 and docs/mockups/home-v2.html. The whole card is one link.
-export function ListingCard({ card, toConfirm }: { card: CardData; toConfirm: string }) {
+export function ListingCard({ card, toConfirm, titleAs: Title = 'h3' }: { card: CardData; toConfirm: string; titleAs?: 'h2' | 'h3' }) {
   return (
     <Link
       href={card.href}
@@ -41,7 +41,7 @@ export function ListingCard({ card, toConfirm }: { card: CardData; toConfirm: st
         )}
       </div>
 
-      <h3 className="mb-1.5 text-[clamp(1.125rem,1.6vw,1.375rem)] font-semibold leading-tight tracking-[-0.01em]">{card.title}</h3>
+      <Title className="mb-1.5 text-[clamp(1.125rem,1.6vw,1.375rem)] font-semibold leading-tight tracking-[-0.01em]">{card.title}</Title>
       <p className="mb-4 line-clamp-2 text-storm">{card.description ?? toConfirm}</p>
 
       <ul className="mb-4 grid grid-cols-2 gap-x-3 gap-y-2.5 text-sm">

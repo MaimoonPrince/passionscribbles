@@ -18,7 +18,8 @@ export async function Listing({ lang, initial, navigate, headingLevel = 'h2' }: 
     ) : (
       <div className="grid grid-cols-1 gap-5 min-[720px]:grid-cols-2 min-[1100px]:grid-cols-3">
         {cards.map((card) => (
-          <ListingCard key={card.key} card={card} toConfirm={copy.card.toConfirm} />
+          // Card titles sit one level below the listing heading (h1 page → h2 cards; home h2 → h3).
+          <ListingCard key={card.key} card={card} toConfirm={copy.card.toConfirm} titleAs={headingLevel === 'h1' ? 'h2' : 'h3'} />
         ))}
       </div>
     )
