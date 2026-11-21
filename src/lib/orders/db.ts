@@ -1,5 +1,6 @@
 import { commitTransaction, createLocalReq, initTransaction, killTransaction, type Payload, type PayloadRequest } from 'payload'
 
+import type { ActionDeps, ActionOrder } from '@/lib/orders/actions'
 import { transition, type OrderStatus, type OrderStore, type TransitionResult } from '@/lib/orders/state'
 import type { StatusOrder } from '@/lib/orders/status'
 import type { ReconcileOrder } from '@/lib/payments/reconcile'
@@ -92,5 +93,30 @@ export async function findOrderByTokenHash(payload: Payload, hash: string): Prom
     subtotalPaise: o.subtotalPaise ?? 0,
     shippingPaise: o.shippingPaise ?? 0,
     totalPaise: o.totalPaise ?? 0,
+  }
+}
+
+// A staff action's change (src/lib/orders/actions.ts): the status move and the action's own fields,
+// in one transaction.
+export function applyOrderAction(payload: Payload): ActionDeps['apply'] {
+  return (id, from, to, meta, fields, onPaid) =>
+    withOrderTransaction(payload, async (store, req) => {
+      const res = await transition(store, id, from, to, meta, { onPaid })
+      if (res.ok && Object.keys(fields).length) await payload.update({ collection: 'orders', id, data: fields, depth: 0, overrideAccess: true, req })
+      return res
+    })
+}
+
+export async function findActionOrder(payload: Payload, id: number | string): Promise<ActionOrder | null> {
+  if (!/^\d{1,12}$/.test(String(id))) return null
+  const o = await payload.findByID({ collection: 'orders', id: Number(id), depth: 0, overrideAccess: true, disableErrors: true })
+  if (!o) return null
+  return {
+    id: o.id,
+    code: o.code,
+    status: o.status as OrderStatus,
+    paymentChoice: o.paymentChoice,
+    totalPaise: o.totalPaise ?? 0,
+    hasHardCopy: (o.items ?? []).some((i) => i.format === 'hardcopy'),
   }
 }

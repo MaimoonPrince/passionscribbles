@@ -2,6 +2,7 @@ import type { CollectionConfig, Field } from 'payload'
 
 import { noOne, ordersRead } from '@/access/orders'
 import { hasRole } from '@/access/users'
+import { orderEndpoints } from '@/lib/orders/endpoints'
 import { ORDER_STATUSES } from '@/lib/orders/state'
 
 const options = (values: readonly string[]) => values.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))
@@ -23,6 +24,8 @@ export const Orders: CollectionConfig = {
   },
   defaultSort: '-createdAt',
   access: { read: ordersRead, create: noOne, update: noOne, delete: noOne },
+  // Named staff actions (Mark as paid (UPI), Mark shipped, Mark delivered, Cancel): src/lib/orders/actions.ts
+  endpoints: orderEndpoints,
   fields: [
     { name: 'code', type: 'text', required: true, unique: true, index: true, admin: { description: 'e.g. PS-1042. Customers quote this on WhatsApp.' } },
     // SHA-256 of the private order-link token. The token itself is never stored.
