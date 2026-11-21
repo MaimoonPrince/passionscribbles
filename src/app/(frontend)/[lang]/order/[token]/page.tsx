@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 
-import { OrderView } from '@/components/order/order-view'
+import { OrderLive } from '@/components/order/order-live'
 import { getCopy } from '@/content/copy'
 import { getPublicSettings } from '@/lib/get-public-settings'
 import { isLocale } from '@/lib/i18n'
@@ -19,8 +19,11 @@ export const metadata: Metadata = { robots: { index: false, follow: false } }
 
 // The private order page (docs/05 8.1). The token in the address is the only key; it is looked up
 // by its hash. next.config.ts adds Referrer-Policy: no-referrer and X-Robots-Tag: noindex here.
-export default async function OrderPage({ params }: { params: Promise<{ lang: string; token: string }> }) {
+type Props = { params: Promise<{ lang: string; token: string }>; searchParams: Promise<{ confirm?: string }> }
+
+export default async function OrderPage({ params, searchParams }: Props) {
   const { lang, token } = await params
+  const { confirm } = await searchParams
   if (!isLocale(lang) || !/^[A-Za-z0-9_-]{20,100}$/.test(token)) notFound()
 
   const payload = await getPayload({ config })
@@ -30,12 +33,16 @@ export default async function OrderPage({ params }: { params: Promise<{ lang: st
   const copy = getCopy(lang)
   const settings = await getPublicSettings()
   const waWords = { ...copy.whatsapp, formats: copy.product.formats, styles: copy.card.styles }
-  const publicOrder = toPublicOrder(order, razorpayFromEnv()?.keyId ?? null)
+  const keyId = razorpayFromEnv()?.keyId ?? null
+  const publicOrder = toPublicOrder(order, keyId)
 
   return (
     <div className="mx-auto max-w-[680px] px-4 py-10">
-      <OrderView
-        order={publicOrder}
+      <OrderLive
+        token={token}
+        initial={publicOrder}
+        onlineAvailable={Boolean(keyId)}
+        confirm={confirm === '1' && publicOrder.paymentChoice === 'online'}
         words={{ ...copy.order, summary: { ...copy.checkout, formats: copy.product.formats, styles: copy.card.styles } }}
         whatsapp={{
           upi: whatsappLink(settings.whatsappNumber, messageFromOrder(publicOrder, false, waWords)),

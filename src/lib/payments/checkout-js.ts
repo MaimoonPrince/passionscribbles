@@ -30,7 +30,7 @@ export function loadCheckoutJs(): Promise<void> {
   return loading
 }
 
-type Order = { keyId: string; razorpayOrderId: string; amount: number; currency: string; code: string; prefill: { name: string; email: string; contact: string } }
+type Order = { keyId: string; razorpayOrderId: string; amount: number; currency: string; code: string; prefill?: { name: string; email: string; contact: string } }
 
 export async function payWithRazorpay(order: Order): Promise<PayResult> {
   await loadCheckoutJs()
@@ -45,7 +45,7 @@ export async function payWithRazorpay(order: Order): Promise<PayResult> {
       currency: order.currency,
       name: 'Passion Scribbles',
       description: order.code,
-      prefill: order.prefill,
+      ...(order.prefill ? { prefill: order.prefill } : {}),
       ...(color ? { theme: { color } } : {}),
       handler: (response: CheckoutResponse) => resolve({ kind: 'paid', response }),
       modal: { ondismiss: () => resolve({ kind: 'dismissed' }) },

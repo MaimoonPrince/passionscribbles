@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 
 import { Summary } from '@/components/checkout/summary'
 import { primaryButton } from '@/components/ui/button-styles'
@@ -6,11 +6,11 @@ import type { Copy } from '@/content/copy'
 import type { PublicOrder } from '@/lib/orders/status'
 
 type Words = Copy['order'] & { summary: ComponentProps<typeof Summary>['words'] }
-type Props = { order: PublicOrder; words: Words; whatsapp: { upi: string | null; paid: string | null } }
+type Props = { order: PublicOrder; words: Words; whatsapp: { upi: string | null; paid: string | null }; action?: ReactNode }
 
 // The private order page's content (docs/05 8.1). Only what PublicOrder carries: no name, phone, email
 // or address. The WhatsApp button is a plain link, opened by a real tap (docs/05 8.2).
-export function OrderView({ order, words, whatsapp }: Props) {
+export function OrderView({ order, words, whatsapp, action }: Props) {
   const pending = order.status === 'pending'
   const key: keyof Words['status'] =
     order.status !== 'pending' ? order.status : order.paymentChoice === 'online' ? 'pendingOnline' : 'pendingWhatsapp'
@@ -29,6 +29,7 @@ export function OrderView({ order, words, whatsapp }: Props) {
         {order.items.some((i) => i.format === 'pdf') && <p className="text-storm">{words.pdfNote}</p>}
       </div>
 
+      {action}
       {wa?.href && (
         <a href={wa.href} className={`${primaryButton} w-full`} rel="noopener noreferrer" target="_blank">
           {wa.label}

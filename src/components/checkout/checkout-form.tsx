@@ -85,8 +85,9 @@ export function CheckoutForm({ lang, words, states, options }: Props) {
         const result = await payWithRazorpay({ ...data.payment, code: data.code, prefill }).catch(() => ({ kind: 'dismissed' as const }))
         if (result.kind === 'paid') {
           await fetch('/api/payments/razorpay/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(result.response) }).catch(() => null)
+          return router.push(`/${lang}/order/${data.token}?confirm=1`) // the order page says "Confirming…" and checks
         }
-        return router.push(`/${lang}/order/${data.token}`) // paid, still confirming, or "Pay now"
+        return router.push(`/${lang}/order/${data.token}`) // closed: the order page offers "Pay now"
       }
       // Saved (201), or saved but Razorpay could not start (502): either way the order page takes over.
       if ((res.status === 201 || res.status === 502) && data.token) {

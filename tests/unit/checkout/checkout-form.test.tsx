@@ -131,7 +131,7 @@ describe('CheckoutForm (docs/05 8.1 steps 2–4)', () => {
     expect(readBag()).toEqual([])
   })
 
-  it('Pay online opens Razorpay for the server’s order, verifies the payment, then opens the order page', async () => {
+  it('Pay online opens Razorpay for the server’s order, verifies the payment, then opens the order page to confirm', async () => {
     writeBag([{ variantId: 'pdf', quantity: 1 }])
     const payment = { keyId: 'rzp_test_abc', razorpayOrderId: 'order_Abc', amount: 180000, currency: 'INR' }
     checkoutReply = { status: 201, body: { code: 'PS-1042', token: 'tok_private', payment } }
@@ -141,7 +141,7 @@ describe('CheckoutForm (docs/05 8.1 steps 2–4)', () => {
     await screen.findByText('Kids Workbook')
     fillDetails(false)
     fireEvent.click(screen.getByRole('button', { name: w.placeOrder }))
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/en/order/tok_private'))
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/en/order/tok_private?confirm=1'))
     expect(payWithRazorpay).toHaveBeenCalledWith({ ...payment, code: 'PS-1042', prefill: { name: 'Priya Raman', email: 'priya@example.com', contact: '9876543210' } })
     expect(verified).toEqual(response)
     expect(readBag()).toEqual([])

@@ -208,6 +208,10 @@ export const en = {
     pdfNote: 'Your PDF download will appear on this page when it is ready.',
     continueWhatsapp: 'Continue on WhatsApp to pay',
     sendWhatsapp: 'Send my order on WhatsApp',
+    payNow: 'Pay now',
+    confirming: 'Confirming your payment…',
+    slow: 'Still confirming. This page updates by itself, or refresh it in a minute.',
+    payFailed: "We couldn't open the payment. Please try again.",
     privateLink: "Bookmark this page to come back to your order. Its link is private to you, so please don't share it.",
   },
   product: {
