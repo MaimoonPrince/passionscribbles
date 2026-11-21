@@ -24,4 +24,13 @@ export const adminCopy = {
     not_found: 'This order was not found.',
   } as Record<string, string>,
   generic: 'That did not work. Please try again.',
+  // Emails to the founder. No customer details: she looks them up in admin by the code.
+  email: {
+    newSubject: 'New order {code} · {total} · {choice}',
+    newIntro: 'A new order was placed on the website. The customer and address are in admin.',
+    paidSubject: 'Paid: {code} · {total} · Razorpay',
+    paidIntro: 'This order was paid online through Razorpay.',
+    choices: { online: 'Pay online', whatsapp: 'Pay on WhatsApp' },
+    openInAdmin: 'Open it in admin:',
+  },
 }

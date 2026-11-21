@@ -12,8 +12,12 @@ export type MessageInput = { code: string; items: Item[]; totalPaise: number; pa
 
 const fill = (t: string, v: Record<string, string>) => t.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? '')
 
+// "• English Handwriting Workbook (Hard copy, Slanting) × 1", in the reader's language.
+export const itemLine = (i: Item, w: Pick<Words, 'formats' | 'styles'>): string =>
+  `• ${i.title} (${[w.formats[i.format], i.style ? w.styles[i.style] : null].filter(Boolean).join(', ')}) × ${i.quantity}`
+
 export function orderMessage({ code, items, totalPaise, payment }: MessageInput, w: Words): string {
-  const lines = items.map((i) => `• ${i.title} (${[w.formats[i.format], i.style ? w.styles[i.style] : null].filter(Boolean).join(', ')}) × ${i.quantity}`)
+  const lines = items.map((i) => itemLine(i, w))
   return [
     fill(w.greeting, { code }),
     ...lines,
