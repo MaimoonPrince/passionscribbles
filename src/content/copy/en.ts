@@ -26,6 +26,7 @@ export const en = {
     language: 'Language',
   },
   footer: {
+    findOrder: 'Find my order',
     shop: 'Shop',
     learn: 'Learn',
     help: 'Help',
@@ -228,6 +229,17 @@ export const en = {
     linksSubject: 'Your Passion Scribbles order links',
     linksIntro: 'Here are fresh private links to your orders. Older links no longer work.',
     signoff: 'Passion Scribbles',
+  },
+  find: {
+    title: 'Find your order',
+    intro: "Type the email you used when ordering. We'll email you a fresh private link to each of your orders. Older links stop working.",
+    email: 'Email',
+    submit: 'Email me my order links',
+    sending: 'Sending…',
+    done: 'If we have orders for that email, the links are on their way. Please check your inbox, and your spam folder too.',
+    invalid: 'Please type a full email address.',
+    rateLimited: 'Too many tries. Please wait an hour and try again.',
+    error: "That didn't work. Please try again.",
   },
   product: {
     insideTitle: 'Inside this workbook',

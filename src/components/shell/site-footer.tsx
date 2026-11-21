@@ -33,6 +33,7 @@ export function SiteFooter({ lang, copy, languageNames, settings }: Props) {
       copy.footer.help,
       [
         { label: copy.nav.contact, href: p('contact') },
+        { label: copy.footer.findOrder, href: p('orders/find') },
         { label: copy.footer.shipping, href: p('shipping') },
         { label: copy.footer.refunds, href: p('refunds') },
         { label: copy.footer.privacy, href: p('privacy') },
