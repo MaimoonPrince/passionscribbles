@@ -74,6 +74,8 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Follow-ups noticed (not done)
 
+- There are two Vercel projects on the same repo (passionscribbles and passionscribbles-32f9); the human deletes the one not serving passionscribbles-32f9.vercel.app so each push builds once.
+
 - The Vercel site and local `pnpm dev` share one Supabase database (the real one). Before launch, give production its own database and switch to migrations (see the push-mode note below).
 - Anyone you share the Vercel link with sees placeholder content; that is expected for now.
 

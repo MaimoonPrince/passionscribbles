@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-028 · Commits in this repo are authored as MaimoonPrince · 2026-11-21
+Decided: This repository's local git config authors commits as MaimoonPrince with GitHub's private noreply address (no real email in the history). Commits up to 0fc4557 stay authored as Techmyst; pushed history is never rewritten.
+Why: Vercel's free (Hobby) plan deploys only commits whose author is the account owner; commits authored as Techmyst were refused ("failure", with an invite to a paid team).
+Not chosen: Vercel Pro to add a second member (monthly cost); redeploying by hand after every push.
+Who: user
+
 ## D-027 · The code lives on the MaimoonPrince GitHub account · 2026-11-20
 Decided: The main repository is now the private https://github.com/MaimoonPrince/passionscribbles (git remote `origin`), the account already connected to Vercel. All 50 local commits up to d5b2e74 were pushed there on 20 Nov 2026 into the empty repo the human had created. The earlier private Techmyst/passionscribbles is kept as the remote `techmyst` and is no longer pushed to.
 Why: Vercel deploys from the account it is connected to, and the business should own its code.
