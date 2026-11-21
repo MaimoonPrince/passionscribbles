@@ -40,6 +40,7 @@ export type CreateDeps = {
   lookup: VariantLookup
   shipping: ShippingRule
   whatsappEnabled: boolean // Settings → WhatsApp number is set
+  onlineEnabled: boolean // Razorpay keys are set
   now: () => Date
   randomToken: () => string
   // Saves the order and gives it its code (the database sets both in one transaction).
@@ -50,7 +51,7 @@ type Created = { id: number | string; code: string; token: string; paymentChoice
 export type CreateResult =
   | { ok: true; order: Created }
   | { ok: false; status: 400; error: 'invalid_request'; fields: string[] }
-  | { ok: false; status: 422; error: QuoteError | 'address_required' | 'whatsapp_unavailable' }
+  | { ok: false; status: 422; error: QuoteError | 'address_required' | 'whatsapp_unavailable' | 'online_unavailable' }
 
 export const orderCode = (id: number | string): string => `PS-${1000 + Number(id)}`
 
@@ -62,6 +63,7 @@ export async function createOrder(input: unknown, deps: CreateDeps): Promise<Cre
   }
   const d = parsed.data
   if (d.paymentChoice === 'whatsapp' && !deps.whatsappEnabled) return { ok: false, status: 422, error: 'whatsapp_unavailable' }
+  if (d.paymentChoice === 'online' && !deps.onlineEnabled) return { ok: false, status: 422, error: 'online_unavailable' }
 
   const priced = await quoteBag(d.items, deps.lookup, deps.shipping)
   if (!priced.ok) return { ok: false, status: 422, error: priced.error }

@@ -20,6 +20,7 @@ function deps(overrides: Partial<CreateDeps> = {}) {
     lookup,
     shipping: { indiaPaise: 18000 },
     whatsappEnabled: true,
+    onlineEnabled: true,
     now: () => at,
     randomToken: () => 'a-random-token-of-32-bytes-in-base64url-form',
     insertOrder: vi.fn(async (data: NewOrder) => {
@@ -133,6 +134,12 @@ describe('createOrder: a guest places an order (no account, no session)', () => 
     const on = deps()
     expect(await createOrder({ ...valid, paymentChoice: 'whatsapp' }, on.d)).toMatchObject({ ok: true, order: { paymentChoice: 'whatsapp' } })
     expect(on.stored[0]).not.toHaveProperty('provider')
+  })
+
+  it('offers Pay online only while Razorpay keys are set', async () => {
+    const off = deps({ onlineEnabled: false })
+    expect(await createOrder(valid, off.d)).toEqual({ ok: false, status: 422, error: 'online_unavailable' })
+    expect(off.d.insertOrder).not.toHaveBeenCalled()
   })
 
   it('passes on a pricing refusal without saving anything', async () => {
