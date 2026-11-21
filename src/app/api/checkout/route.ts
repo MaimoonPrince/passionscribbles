@@ -1,8 +1,11 @@
 import config from '@payload-config'
+import { after } from 'next/server'
 import { getPayload } from 'payload'
 
 import { handleCheckoutRequest } from '@/lib/checkout/handler'
 import { catalogueLookup, shippingRule } from '@/lib/checkout/load'
+import { resendMailer } from '@/lib/email'
+import { dbNotifier, siteUrlFor } from '@/lib/orders/notify'
 import { insertOrder } from '@/lib/orders/store'
 import { newToken } from '@/lib/orders/token'
 import { razorpayFromEnv } from '@/lib/payments/razorpay'
@@ -22,6 +25,7 @@ export async function POST(request: Request) {
 
   const payload = await getPayload({ config })
   const settings = await payload.findGlobal({ slug: 'settings', overrideAccess: true, depth: 0 })
+  const notify = dbNotifier(payload, resendMailer(), siteUrlFor(request))
 
   return handleCheckoutRequest(body, {
     // Generous, because many Indian mobile users share one IP address.
@@ -39,6 +43,8 @@ export async function POST(request: Request) {
     saveProviderOrderId: async (id, razorpayOrderId) => {
       await payload.update({ collection: 'orders', id, data: { providerOrderId: razorpayOrderId }, overrideAccess: true, depth: 0 })
     },
+    // The founder's alert and the customer's order link, sent after the response so checkout stays quick.
+    onCreated: ({ id, token }) => after(() => notify.newOrder(id, token)),
     log: (message) => console.warn(message),
   })
 }

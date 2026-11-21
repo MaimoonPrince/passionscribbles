@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 
-import { findOrderByRazorpayId, markPaidInTransaction, withOrderTransaction } from '@/lib/orders/db'
+import { deferred, findOrderByRazorpayId, markPaidInTransaction, withOrderTransaction } from '@/lib/orders/db'
 import { transition } from '@/lib/orders/state'
 import type { WebhookStore } from '@/lib/payments/webhook'
 
@@ -11,7 +11,7 @@ export function dbWebhookStore(payload: Payload, onPaid?: (orderId: number | str
   return {
     async once(event, fn) {
       try {
-        return await withOrderTransaction(payload, async (store, req) => {
+        return await withOrderTransaction(payload, async (store, req, afterCommit) => {
           const row = await payload.create({
             collection: 'payment-events',
             data: { provider: event.provider, eventId: event.eventId, type: event.type, receivedAt: new Date().toISOString(), result: 'ignored' },
@@ -21,7 +21,7 @@ export function dbWebhookStore(payload: Payload, onPaid?: (orderId: number | str
           })
           const { result, orderId } = await fn({
             findOrder: (razorpayOrderId) => findOrderByRazorpayId(payload, razorpayOrderId, req),
-            markPaid: (id, paymentId) => markPaidInTransaction(payload, store, req, id, paymentId, `razorpay webhook ${event.eventId}`, onPaid),
+            markPaid: (id, paymentId) => markPaidInTransaction(payload, store, req, id, paymentId, `razorpay webhook ${event.eventId}`, deferred(afterCommit, onPaid)),
             markRefunded: (id, from) => transition(store, id, from, 'refunded', { reason: `razorpay refund ${event.eventId}` }),
           })
           await payload.update({ collection: 'payment-events', id: row.id, data: { result, order: orderId == null ? null : Number(orderId) }, depth: 0, overrideAccess: true, req })

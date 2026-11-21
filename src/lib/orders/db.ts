@@ -18,10 +18,19 @@ async function transactionSql(payload: Payload, req: PayloadRequest): Promise<Sq
   return session.db
 }
 
-// Runs `fn` with an OrderStore bound to one transaction; commits only if it finishes.
-export async function withOrderTransaction<T>(payload: Payload, fn: (store: OrderStore, req: PayloadRequest) => Promise<T>): Promise<T> {
+type Fulfil = (orderId: number | string) => Promise<void>
+
+// Runs `fn` with an OrderStore bound to one transaction; commits only if it finishes. Work passed to
+// `afterCommit` (emails) runs only once the change is committed, never for a rolled-back one, and a
+// failure there is logged, never undoing the order change.
+export async function withOrderTransaction<T>(
+  payload: Payload,
+  fn: (store: OrderStore, req: PayloadRequest, afterCommit: (task: () => Promise<void>) => void) => Promise<T>,
+): Promise<T> {
   const req = await createLocalReq({}, payload)
+  const tasks: (() => Promise<void>)[] = []
   await initTransaction(req)
+  let result: T
   try {
     const db = await transactionSql(payload, req)
     const { sql } = await import('@payloadcms/db-postgres')
@@ -39,14 +48,19 @@ export async function withOrderTransaction<T>(payload: Payload, fn: (store: Orde
         await payload.update({ collection: 'orders', id, data: { statusHistory }, depth: 0, overrideAccess: true, req })
       },
     }
-    const result = await fn(store, req)
+    result = await fn(store, req, (task) => tasks.push(task))
     await commitTransaction(req)
-    return result
   } catch (error) {
     await killTransaction(req)
     throw error
   }
+  for (const task of tasks) await task().catch(() => console.warn('[orders] after-commit task failed'))
+  return result
 }
+
+// onPaid, held back until the commit.
+export const deferred = (afterCommit: (task: () => Promise<void>) => void, onPaid?: Fulfil): Fulfil | undefined =>
+  onPaid && (async (id) => afterCommit(() => onPaid(id)))
 
 // pending → paid for an online payment Razorpay has confirmed, inside an open order transaction.
 // onPaid (fulfilment) runs once, inside it too.
@@ -66,9 +80,11 @@ export async function markPaidInTransaction(
   return res
 }
 
-export function markPaidOnline(payload: Payload, onPaid?: (orderId: number | string) => Promise<void>) {
+export function markPaidOnline(payload: Payload, onPaid?: Fulfil) {
   return (orderId: number | string, paymentId: string, reason = 'razorpay payment confirmed'): Promise<TransitionResult> =>
-    withOrderTransaction(payload, (store, req) => markPaidInTransaction(payload, store, req, orderId, paymentId, reason, onPaid))
+    withOrderTransaction(payload, (store, req, afterCommit) =>
+      markPaidInTransaction(payload, store, req, orderId, paymentId, reason, deferred(afterCommit, onPaid)),
+    )
 }
 
 export async function findOrderByRazorpayId(payload: Payload, razorpayOrderId: string, req?: PayloadRequest): Promise<ReconcileOrder | null> {
@@ -100,8 +116,8 @@ export async function findOrderByTokenHash(payload: Payload, hash: string): Prom
 // in one transaction.
 export function applyOrderAction(payload: Payload): ActionDeps['apply'] {
   return (id, from, to, meta, fields, onPaid) =>
-    withOrderTransaction(payload, async (store, req) => {
-      const res = await transition(store, id, from, to, meta, { onPaid })
+    withOrderTransaction(payload, async (store, req, afterCommit) => {
+      const res = await transition(store, id, from, to, meta, { onPaid: deferred(afterCommit, onPaid) })
       if (res.ok && Object.keys(fields).length) await payload.update({ collection: 'orders', id, data: fields, depth: 0, overrideAccess: true, req })
       return res
     })

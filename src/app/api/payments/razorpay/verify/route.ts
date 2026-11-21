@@ -2,6 +2,8 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 
 import { findOrderByRazorpayId, markPaidOnline } from '@/lib/orders/db'
+import { resendMailer } from '@/lib/email'
+import { dbNotifier, siteUrlFor } from '@/lib/orders/notify'
 import { razorpayFromEnv } from '@/lib/payments/razorpay'
 import { reconcilePayment } from '@/lib/payments/reconcile'
 import { handleVerifyRequest } from '@/lib/payments/verify'
@@ -31,7 +33,7 @@ export async function POST(request: Request) {
     reconcile: (order, paymentId) =>
       reconcilePayment(order, paymentId, {
         fetchPayment: (id) => razorpay!.client.fetchPayment(id),
-        markPaid: markPaidOnline(payload),
+        markPaid: markPaidOnline(payload, dbNotifier(payload, resendMailer(), siteUrlFor(request)).paid),
         log: (message) => console.warn(message),
       }),
   })

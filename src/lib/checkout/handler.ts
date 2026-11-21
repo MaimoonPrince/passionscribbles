@@ -12,6 +12,7 @@ export type CheckoutDeps = {
   orderDeps: Omit<CreateDeps, 'onlineEnabled'>
   razorpay: { client: RazorpayClient; keyId: string } | null
   saveProviderOrderId: (orderId: number | string, razorpayOrderId: string) => Promise<void>
+  onCreated: (order: { id: number | string; token: string }) => void // emails, after the response
   log: (message: string) => void
 }
 
@@ -28,6 +29,7 @@ export async function handleCheckoutRequest(body: unknown, deps: CheckoutDeps): 
   }
 
   const { id, code, token, paymentChoice, totalPaise, currency } = res.order
+  deps.onCreated({ id, token })
   if (paymentChoice === 'whatsapp' || !deps.razorpay) return reply(201, { code, token, payment: null })
 
   try {

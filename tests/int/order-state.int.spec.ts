@@ -51,6 +51,16 @@ describe('order state in Postgres', () => {
     expect(saved.statusHistory?.[0]).toMatchObject({ from: 'pending', to: 'paid' })
   })
 
+  it('fulfilment (emails) runs only after the change is committed', async () => {
+    const { id } = await newOrder()
+    let seen: string | undefined
+    await markPaidOnline(payload, async (orderId) => {
+      // Read outside the transaction: only a committed change is visible here.
+      seen = (await payload.findByID({ collection: 'orders', id: orderId, overrideAccess: true })).status
+    })(id, 'pay_B')
+    expect(seen).toBe('paid')
+  })
+
   it('a failure after the status change rolls the whole change back', async () => {
     const { id } = await newOrder()
     await expect(

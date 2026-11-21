@@ -2,7 +2,9 @@ import type { Endpoint, PayloadRequest } from 'payload'
 
 import type { Role } from '@/access/users'
 import { runOrderAction, type OrderAction } from '@/lib/orders/actions'
+import { resendMailer } from '@/lib/email'
 import { applyOrderAction, findActionOrder } from '@/lib/orders/db'
+import { dbNotifier } from '@/lib/orders/notify'
 
 // POST /api/orders/:id/<action> for the admin buttons (R5 step 18). Payload puts the logged-in staff
 // member on req.user; everything else is decided in runOrderAction.
@@ -37,8 +39,10 @@ export const orderEndpoints: Endpoint[] = ACTIONS.map((action) => ({
       now: () => new Date(),
       findOrder: (id) => findActionOrder(req.payload, id),
       apply: applyOrderAction(req.payload),
-      onPaid: async () => {}, // fulfilment (emails) arrives in R5 step 19
+      onPaid: async () => {}, // a UPI payment the founder marked herself: nobody to tell (the invoice email is R6)
     })
+    // Tell the customer their parcel is on its way (after the change is committed).
+    if (action === 'mark-shipped' && res.status === 200) await dbNotifier(req.payload, resendMailer(), process.env.SITE_URL ?? '').shipped(String(req.routeParams?.id))
     return Response.json(res.body, { status: res.status, headers: { 'cache-control': 'no-store' } })
   },
 }))

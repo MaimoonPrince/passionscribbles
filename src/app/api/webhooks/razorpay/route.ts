@@ -1,6 +1,8 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
+import { resendMailer } from '@/lib/email'
+import { dbNotifier, siteUrlFor } from '@/lib/orders/notify'
 import { handleRazorpayWebhook } from '@/lib/payments/webhook'
 import { dbWebhookStore } from '@/lib/payments/webhook-store'
 
@@ -14,7 +16,7 @@ export async function POST(request: Request) {
   const payload = await getPayload({ config })
   return handleRazorpayWebhook(rawBody, request.headers, {
     webhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET || null,
-    store: dbWebhookStore(payload),
+    store: dbWebhookStore(payload, dbNotifier(payload, resendMailer(), siteUrlFor(request)).paid),
     log: (message) => console.info(message),
   })
 }

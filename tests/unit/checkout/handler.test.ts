@@ -36,6 +36,7 @@ function deps(overrides: Partial<CheckoutDeps> = {}) {
     },
     razorpay: { client, keyId: 'rzp_test_abc123' },
     saveProviderOrderId: vi.fn(async () => {}),
+    onCreated: vi.fn(),
     log: vi.fn(),
     ...overrides,
   }
@@ -54,6 +55,20 @@ describe('POST /api/checkout', () => {
     })
     expect(client.createOrder).toHaveBeenCalledWith({ amountPaise: 198000, currency: 'INR', receipt: 'PS-1042', notes: { orderId: '42' } })
     expect(d.saveProviderOrderId).toHaveBeenCalledWith(42, 'order_Abc123')
+  })
+
+  it('tells the notifier once about the saved order (its id and private token), even if Razorpay then fails', async () => {
+    const { d, client } = deps()
+    vi.mocked(client.createOrder).mockRejectedValueOnce(new Error('down'))
+    await handleCheckoutRequest(body, d)
+    expect(d.onCreated).toHaveBeenCalledTimes(1)
+    expect(d.onCreated).toHaveBeenCalledWith({ id: 42, token: 'tok_private' })
+  })
+
+  it('tells the notifier nothing when no order was saved', async () => {
+    const { d } = deps()
+    await handleCheckoutRequest({ ...body, email: 'nope' }, d)
+    expect(d.onCreated).not.toHaveBeenCalled()
   })
 
   it('a tampered amount changes nothing: Razorpay is asked for the server total', async () => {

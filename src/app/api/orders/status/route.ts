@@ -3,6 +3,8 @@ import { getPayload } from 'payload'
 
 import { findOrderByRazorpayId, findOrderByTokenHash, markPaidOnline } from '@/lib/orders/db'
 import { handleOrderStatus } from '@/lib/orders/status'
+import { resendMailer } from '@/lib/email'
+import { dbNotifier, siteUrlFor } from '@/lib/orders/notify'
 import { razorpayFromEnv } from '@/lib/payments/razorpay'
 import { reconcileOrder } from '@/lib/payments/reconcile'
 import { clientIp, dbCounterStore, limit } from '@/lib/rate-limit'
@@ -31,7 +33,7 @@ export async function POST(request: Request) {
       if (!current || !razorpay) return
       await reconcileOrder(current, (id) => razorpay.client.fetchOrderPayments(id), {
         fetchPayment: (id) => razorpay.client.fetchPayment(id),
-        markPaid: markPaidOnline(payload),
+        markPaid: markPaidOnline(payload, dbNotifier(payload, resendMailer(), siteUrlFor(request)).paid),
         log: (message) => console.warn(message),
       })
     },
