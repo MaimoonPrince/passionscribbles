@@ -53,5 +53,12 @@ jobs:
           node-version: 24
       - run: corepack enable pnpm
       - run: pnpm install --frozen-lockfile
+      # The committed migrations must build the whole schema on an empty database (dev uses push mode).
+      - name: Migrations build the schema from scratch
+        run: |
+          PGPASSWORD=postgres psql -h localhost -U postgres -c 'CREATE DATABASE ci_migrate'
+          DATABASE_URL=postgresql://postgres:postgres@localhost:5432/ci_migrate pnpm payload migrate
+      # Integration tests need a database, so they run here on the throwaway one, never on the shared real one.
+      - run: pnpm test:int
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
