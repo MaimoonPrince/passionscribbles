@@ -22,8 +22,8 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Build checklist (docs/03; phases 3, 8 and 9 are replaced by the redesign)
 
-- [x] 0. Setup (GitHub repo private, CI green on GitHub; Vercel preview still to do with phase 1)
-- [~] 1. Walking skeleton: steps 1–7 and 9 done; step 8 (Sentry) built but not committed; step 10 (Vercel preview) waits on the human
+- [x] 0. Setup (GitHub repo private, CI green on GitHub; Vercel preview live, see phase 1 step 10)
+- [~] 1. Walking skeleton: steps 1–7 and 9 done; step 8 (Sentry) built but not committed; step 10 (Vercel preview) done 21 Nov 2026: https://passionscribbles-32f9.vercel.app (Mumbai region, same Supabase database as local dev; checked: pages 200, /api/health ok, anonymous Users/Home/Settings/Handwriting reads 403, headers present). Every *.vercel.app address sends `X-Robots-Tag: noindex, nofollow`; the real domain never does
 - [ ] 2. Content model and admin
 - [ ] 4. Shop and Razorpay 🔴 (order flow changed by D-016; built as R5)
 - [ ] 5. PDF workbooks 🔴
@@ -73,6 +73,9 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - (none)
 
 ## Follow-ups noticed (not done)
+
+- The Vercel site and local `pnpm dev` share one Supabase database (the real one). Before launch, give production its own database and switch to migrations (see the push-mode note below).
+- Anyone you share the Vercel link with sees placeholder content; that is expected for now.
 
 - The parked recorder's second root layout (src/app/(tools)/layout.tsx) breaks `pnpm build` locally (Turbopack can't resolve the next/font module there). It is uncommitted, so CI is unaffected; fix it (share fonts differently or move the tool under the main layout) before committing the recorder.
 - The language switch's "EN" link is named "English" for screen readers; Lighthouse flags this (zero weight) as label-content-name-mismatch. Make the name start with the visible text.
