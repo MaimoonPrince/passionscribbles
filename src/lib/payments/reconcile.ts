@@ -37,3 +37,16 @@ export async function reconcilePayment(order: ReconcileOrder, paymentId: string,
   const res = await deps.markPaid(order.id, payment.id)
   return res.ok ? 'paid' : 'already'
 }
+
+// When no payment id is known (the order page polling, or the reconcile job): look at every attempt on
+// the Razorpay order and check the captured one, if any, exactly as above.
+export async function reconcileOrder(
+  order: ReconcileOrder,
+  listPayments: (razorpayOrderId: string) => Promise<RazorpayPayment[]>,
+  deps: ReconcileDeps,
+): Promise<ReconcileResult> {
+  if (order.status !== 'pending') return 'already'
+  if (!order.providerOrderId) return 'wrong_order'
+  const captured = (await listPayments(order.providerOrderId)).find((p) => p.status === 'captured')
+  return captured ? reconcilePayment(order, captured.id, deps) : 'not_captured'
+}

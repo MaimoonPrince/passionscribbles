@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { reconcilePayment, type ReconcileDeps, type ReconcileOrder } from '@/lib/payments/reconcile'
+import { reconcileOrder, reconcilePayment, type ReconcileDeps, type ReconcileOrder } from '@/lib/payments/reconcile'
 import type { RazorpayPayment } from '@/lib/payments/razorpay'
 
 const order: ReconcileOrder = { id: 42, code: 'PS-1042', status: 'pending', totalPaise: 198000, currency: 'INR', providerOrderId: 'order_Abc' }
@@ -64,5 +64,29 @@ describe('reconcilePayment', () => {
     const d = deps(captured)
     expect(await reconcilePayment({ ...order, providerOrderId: null }, 'pay_X1', d)).toBe('wrong_order')
     expect(d.fetchPayment).not.toHaveBeenCalled()
+  })
+})
+
+describe('reconcileOrder: no payment id known (the order page or the reconcile job)', () => {
+  it('finds the captured payment among the attempts on the Razorpay order and checks it', async () => {
+    const d = deps(captured)
+    const failed = { ...captured, id: 'pay_F1', status: 'failed' }
+    const list = vi.fn(async () => [failed, captured])
+    expect(await reconcileOrder(order, list, d)).toBe('paid')
+    expect(list).toHaveBeenCalledWith('order_Abc')
+    expect(d.markPaid).toHaveBeenCalledWith(42, 'pay_X1')
+  })
+
+  it('leaves the order pending when no attempt was captured', async () => {
+    const d = deps(captured)
+    expect(await reconcileOrder(order, vi.fn(async () => [{ ...captured, status: 'failed' }]), d)).toBe('not_captured')
+    expect(d.markPaid).not.toHaveBeenCalled()
+  })
+
+  it('does not ask Razorpay about an order that is not pending or has no Razorpay order', async () => {
+    const list = vi.fn(async () => [captured])
+    expect(await reconcileOrder({ ...order, status: 'paid' }, list, deps(captured))).toBe('already')
+    expect(await reconcileOrder({ ...order, providerOrderId: null }, list, deps(captured))).toBe('wrong_order')
+    expect(list).not.toHaveBeenCalled()
   })
 })

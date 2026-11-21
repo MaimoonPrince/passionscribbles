@@ -20,7 +20,7 @@ const body = {
 
 function deps(overrides: Partial<CheckoutDeps> = {}) {
   const stored: NewOrder[] = []
-  const client: RazorpayClient = { createOrder: vi.fn(async () => ({ id: 'order_Abc123' })), fetchPayment: vi.fn(async () => null) }
+  const client: RazorpayClient = { createOrder: vi.fn(async () => ({ id: 'order_Abc123' })), fetchPayment: vi.fn(async () => null), fetchOrderPayments: vi.fn(async () => []) }
   const d: CheckoutDeps = {
     rateLimit: vi.fn(async () => ({ ok: true as const })),
     orderDeps: {

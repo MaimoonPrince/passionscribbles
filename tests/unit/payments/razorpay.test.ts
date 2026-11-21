@@ -49,6 +49,30 @@ describe('razorpayClient (the REST API through fetch, no SDK)', () => {
   })
 })
 
+describe('razorpayClient.fetchOrderPayments', () => {
+  it('lists the payments on a Razorpay order, keeping only the fields we check', async () => {
+    const fetchFn = vi.fn(async () =>
+      reply(200, { entity: 'collection', count: 2, items: [
+        { id: 'pay_A', order_id: 'order_Abc', status: 'failed', amount: 378000, currency: 'INR', email: 'p@example.com' },
+        { id: 'pay_B', order_id: 'order_Abc', status: 'captured', amount: 378000, currency: 'INR', contact: '+919876543210' },
+      ] }),
+    )
+    const rz = razorpayClient(KEY_ID, SECRET, fetchFn)
+    expect(await rz.fetchOrderPayments('order_Abc')).toEqual([
+      { id: 'pay_A', order_id: 'order_Abc', status: 'failed', amount: 378000, currency: 'INR' },
+      { id: 'pay_B', order_id: 'order_Abc', status: 'captured', amount: 378000, currency: 'INR' },
+    ])
+    expect((fetchFn.mock.calls[0] as unknown as [string])[0]).toBe('https://api.razorpay.com/v1/orders/order_Abc/payments')
+  })
+
+  it('answers an empty list for an unknown or malformed Razorpay order, without calling Razorpay for a malformed one', async () => {
+    expect(await razorpayClient(KEY_ID, SECRET, vi.fn(async () => reply(404, {}))).fetchOrderPayments('order_Missing')).toEqual([])
+    const fetchFn = vi.fn()
+    expect(await razorpayClient(KEY_ID, SECRET, fetchFn).fetchOrderPayments('order_../x')).toEqual([])
+    expect(fetchFn).not.toHaveBeenCalled()
+  })
+})
+
 describe('razorpayFromEnv', () => {
   it('is off when the keys are missing', () => {
     expect(razorpayFromEnv({ NODE_ENV: 'production' })).toBeNull()
@@ -64,6 +88,7 @@ describe('razorpayFromEnv', () => {
     expect(fake?.keyId).toBe('rzp_test_fake')
     expect(await fake?.client.createOrder({ amountPaise: 100, currency: 'INR', receipt: 'PS-1001', notes: { orderId: '1' } })).toEqual({ id: 'order_fakePS1001' })
     expect(await fake?.client.fetchPayment('pay_anything')).toBeNull()
+    expect(await fake?.client.fetchOrderPayments('order_fakePS1001')).toEqual([])
   })
 
   it('refuses the fake client in production', () => {

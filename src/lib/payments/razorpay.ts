@@ -1,6 +1,7 @@
 // Razorpay's REST API through fetch (plan R5: no SDK for two calls). Card and UPI details never reach
 // us: the buyer pays inside Razorpay Checkout, and we only create orders and look payments up.
-// Docs: https://razorpay.com/docs/api/orders/create/ and https://razorpay.com/docs/api/payments/fetch-with-id/
+// Docs: https://razorpay.com/docs/api/orders/create/, https://razorpay.com/docs/api/payments/fetch-with-id/
+// and https://razorpay.com/docs/api/orders/fetch-payments/
 
 const API = 'https://api.razorpay.com/v1'
 
@@ -8,8 +9,12 @@ export type RazorpayPayment = { id: string; order_id: string; status: string; am
 export type RazorpayClient = {
   createOrder(input: { amountPaise: number; currency: 'INR'; receipt: string; notes: { orderId: string } }): Promise<{ id: string }>
   fetchPayment(paymentId: string): Promise<RazorpayPayment | null>
+  fetchOrderPayments(razorpayOrderId: string): Promise<RazorpayPayment[]>
 }
 type FetchFn = (url: string, init?: RequestInit) => Promise<Response>
+
+// Keep only what reconciliation checks; Razorpay's reply also carries the payer's email and phone.
+const keep = (p: RazorpayPayment): RazorpayPayment => ({ id: p.id, order_id: p.order_id, status: p.status, amount: p.amount, currency: p.currency })
 
 export function razorpayClient(keyId: string, keySecret: string, fetchFn: FetchFn = fetch): RazorpayClient {
   const headers = {
@@ -35,9 +40,16 @@ export function razorpayClient(keyId: string, keySecret: string, fetchFn: FetchF
       const res = await fetchFn(`${API}/payments/${paymentId}`, { headers, signal: AbortSignal.timeout(10_000) })
       if (res.status === 404 || res.status === 400) return null
       if (!res.ok) throw new Error(`razorpay fetch payment failed (${res.status})`)
-      const p = (await res.json()) as RazorpayPayment
-      // Keep only what reconciliation checks; the reply also carries the payer's email and phone.
-      return { id: p.id, order_id: p.order_id, status: p.status, amount: p.amount, currency: p.currency }
+      return keep((await res.json()) as RazorpayPayment)
+    },
+    // Every payment attempt on one Razorpay order: finds a capture even if no verify call or webhook came.
+    async fetchOrderPayments(razorpayOrderId) {
+      if (!/^order_[A-Za-z0-9]{1,40}$/.test(razorpayOrderId)) return []
+      const res = await fetchFn(`${API}/orders/${razorpayOrderId}/payments`, { headers, signal: AbortSignal.timeout(10_000) })
+      if (res.status === 404 || res.status === 400) return []
+      if (!res.ok) throw new Error(`razorpay fetch order payments failed (${res.status})`)
+      const { items } = (await res.json()) as { items: RazorpayPayment[] }
+      return items.map(keep)
     },
   }
 }
@@ -50,6 +62,9 @@ const fakeClient: RazorpayClient = {
   },
   async fetchPayment() {
     return null
+  },
+  async fetchOrderPayments() {
+    return []
   },
 }
 
