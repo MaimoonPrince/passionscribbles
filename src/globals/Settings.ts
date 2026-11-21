@@ -1,7 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { settingsRead, settingsUpdate } from '@/access/settings'
-import { validateHttpsUrl, validatePinCode, validateWhatsappNumber, validateWholePaise } from '@/lib/settings'
+import { SHIPPING_INDIA_DEFAULT_PAISE, validateHttpsUrl, validatePinCode, validateWhatsappNumber, validateWholePaise } from '@/lib/settings'
 
 // Business details for the website, invoices and parcel labels (docs/05 sections 8 and 9; docs/06 step 1).
 // Field help mirrors docs/07-founder-form.md, section A.
@@ -45,7 +45,7 @@ export const Settings: GlobalConfig = {
               label: 'Shipping in India (paise)',
               type: 'number',
               required: true,
-              defaultValue: 18000,
+              defaultValue: SHIPPING_INDIA_DEFAULT_PAISE,
               min: 0,
               validate: validateWholePaise,
               admin: { description: 'One charge per order with a hard copy. In paise: ₹180 = 18000. PDF-only orders pay no shipping.' },

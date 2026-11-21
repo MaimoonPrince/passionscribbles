@@ -28,7 +28,11 @@ export const validateWhatsappNumber = (v: string | null | undefined): true | str
 export const validatePinCode = (v: string | null | undefined): true | string =>
   !v || /^\d{6}$/.test(v) ? true : 'Six digits, e.g. 600037'
 
-export const validateWholePaise = (v: number | null | undefined): true | string =>
+// ₹180 packing and shipping in India, from the workshop flyer (docs/02 section 9; unconfirmed).
+// Used until the owner first saves Settings, since an unsaved global has no stored value yet.
+export const SHIPPING_INDIA_DEFAULT_PAISE = 18000
+
+export const validateWholePaise =(v: number | null | undefined): true | string =>
   typeof v === 'number' && Number.isSafeInteger(v) && v >= 0 ? true : 'Whole paise only: ₹180 is 18000'
 
 export const validateHttpsUrl =(v: string | null | undefined): true | string => {
