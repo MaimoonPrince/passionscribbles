@@ -225,6 +225,8 @@ export const en = {
     shippedIntro: 'Your order {code} has been posted.',
     courier: 'Courier: {courier}',
     tracking: 'Tracking number: {tracking}',
+    linksSubject: 'Your Passion Scribbles order links',
+    linksIntro: 'Here are fresh private links to your orders. Older links no longer work.',
     signoff: 'Passion Scribbles',
   },
   product: {

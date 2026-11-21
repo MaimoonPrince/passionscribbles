@@ -67,6 +67,12 @@ export function customerOrderSaved(o: EmailOrder, orderLink: string): Email {
   }
 }
 
+// "Find my order": one email with a fresh private link to each of their orders.
+export function customerOrderLinks(to: string, lang: Locale, links: { code: string; link: string }[]): Email {
+  const w = getCopy(lang).email
+  return { to, subject: w.linksSubject, text: [w.linksIntro, '', ...links.map((l) => `${l.code}: ${l.link}`), '', w.signoff].join('\n') }
+}
+
 export function customerShipped(o: EmailOrder): Email {
   const w = getCopy(o.language).email
   return {

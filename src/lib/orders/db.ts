@@ -1,8 +1,10 @@
 import { commitTransaction, createLocalReq, initTransaction, killTransaction, type Payload, type PayloadRequest } from 'payload'
 
+import type { Locale } from '@/lib/i18n'
 import type { ActionDeps, ActionOrder } from '@/lib/orders/actions'
 import { transition, type OrderStatus, type OrderStore, type TransitionResult } from '@/lib/orders/state'
 import type { StatusOrder } from '@/lib/orders/status'
+import { hashToken, newToken } from '@/lib/orders/token'
 import type { CronOrder } from '@/lib/payments/cron'
 import type { ReconcileOrder } from '@/lib/payments/reconcile'
 
@@ -162,3 +164,16 @@ export async function findPendingOnline(payload: Payload, createdBefore: Date): 
 
 export const cancelUnpaid = (payload: Payload, id: number | string): Promise<TransitionResult> =>
   withOrderTransaction(payload, (store) => transition(store, id, 'pending', 'cancelled', { reason: 'unpaid after 24 hours' }))
+
+// "Find my order": the ten most recent orders placed with this email (stored lowercase at checkout).
+export async function ordersForEmail(payload: Payload, email: string): Promise<{ id: number | string; code: string; language: Locale }[]> {
+  const { docs } = await payload.find({ collection: 'orders', where: { email: { equals: email } }, sort: '-createdAt', limit: 10, depth: 0, overrideAccess: true })
+  return docs.map((o) => ({ id: o.id, code: o.code, language: o.language ?? 'en' }))
+}
+
+// A fresh private link for an order. Only the new token's hash is stored, so the old link stops working.
+export async function rotateOrderToken(payload: Payload, id: number | string): Promise<string> {
+  const token = newToken()
+  await payload.update({ collection: 'orders', id, data: { accessTokenHash: hashToken(token) }, depth: 0, overrideAccess: true })
+  return token
+}

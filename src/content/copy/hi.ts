@@ -226,6 +226,8 @@ export const hi: Copy = {
     shippedIntro: 'आपका ऑर्डर {code} पोस्ट कर दिया गया है।',
     courier: 'कूरियर: {courier}',
     tracking: 'ट्रैकिंग नंबर: {tracking}',
+    linksSubject: 'आपके Passion Scribbles ऑर्डर के लिंक',
+    linksIntro: 'ये आपके ऑर्डर के नए निजी लिंक हैं। पुराने लिंक अब काम नहीं करेंगे।',
     signoff: 'Passion Scribbles',
   },
   product: {

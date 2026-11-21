@@ -226,6 +226,8 @@ export const ta: Copy = {
     shippedIntro: 'உங்கள் ஆர்டர் {code} அனுப்பப்பட்டுவிட்டது.',
     courier: 'கூரியர்: {courier}',
     tracking: 'டிராக்கிங் எண்: {tracking}',
+    linksSubject: 'உங்கள் Passion Scribbles ஆர்டர் இணைப்புகள்',
+    linksIntro: 'உங்கள் ஆர்டர்களுக்கான புதிய தனிப்பட்ட இணைப்புகள் இதோ. பழைய இணைப்புகள் இனி வேலை செய்யாது.',
     signoff: 'Passion Scribbles',
   },
   product: {
