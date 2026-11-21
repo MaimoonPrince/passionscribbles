@@ -1,0 +1,27 @@
+// The order action buttons (src/components/admin/order-actions.tsx), in Payload's own theme.
+.ps-order-actions {
+  display: grid;
+  gap: calc(var(--base) * 0.75);
+  margin-bottom: var(--base);
+  padding: var(--base);
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-m);
+
+  form {
+    display: grid;
+    gap: calc(var(--base) * 0.4);
+  }
+
+  input {
+    padding: calc(var(--base) * 0.4) calc(var(--base) * 0.5);
+    border: 1px solid var(--theme-elevation-250);
+    border-radius: var(--style-radius-s);
+    background: var(--theme-input-bg);
+    color: var(--theme-text);
+  }
+
+  &__error {
+    font-weight: 600;
+    color: var(--theme-error-500);
+  }
+}

@@ -1,0 +1,27 @@
+// Words for the founder's order buttons in admin (Payload's admin is in English).
+export const adminCopy = {
+  title: 'Order actions',
+  markPaid: 'Mark as paid (UPI)',
+  upiReference: 'UPI reference number',
+  amountReceived: 'Amount received (₹)',
+  total: 'Order total: {total}',
+  markShipped: 'Mark shipped',
+  courier: 'Courier',
+  trackingNumber: 'Tracking number',
+  markDelivered: 'Mark delivered',
+  cancel: 'Cancel order',
+  cancelReason: 'Reason (optional)',
+  working: 'Saving…',
+  badAmount: 'Type the amount in rupees, for example 1980 or 1,980.50.',
+  errors: {
+    amount_mismatch: 'That amount is not the order total. Check the payment in your UPI app before marking it paid.',
+    wrong_status: 'This order has changed. Reload the page.',
+    stale: 'Someone changed this order a moment ago. Reload the page.',
+    not_whatsapp_order: 'Online orders are marked paid by Razorpay, not here.',
+    no_hard_copy: 'This order has nothing to post.',
+    invalid_request: 'Please check what you typed.',
+    forbidden: 'Your role cannot do this.',
+    not_found: 'This order was not found.',
+  } as Record<string, string>,
+  generic: 'That did not work. Please try again.',
+}
