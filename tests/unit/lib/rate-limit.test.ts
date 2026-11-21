@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { clientIp, hashIp, limit, type CounterStore } from '@/lib/rate-limit'
+import { clientIp, hashIp, limit, tooManyResponse, type CounterStore } from '@/lib/rate-limit'
 
 // The same counting rule as the database upsert, kept in memory.
 function memoryStore() {
@@ -66,6 +66,15 @@ describe('limit(): a fixed-window counter per route and visitor', () => {
   it('refuses to run without a secret (an unkeyed hash of an IP could be reversed)', async () => {
     const { store } = memoryStore()
     await expect(limit(store, rule({ secret: '' }))).rejects.toThrow(/secret/)
+  })
+})
+
+describe('tooManyResponse', () => {
+  it('answers 429 with Retry-After and nothing else', async () => {
+    const res = tooManyResponse(42)
+    expect(res.status).toBe(429)
+    expect(res.headers.get('retry-after')).toBe('42')
+    expect(await res.json()).toEqual({ error: 'rate_limited' })
   })
 })
 

@@ -38,6 +38,7 @@ export default async function WorkbookPage({ params }: { params: Promise<{ lang:
             outOfStock={Boolean(w.outOfStock)}
             cover={cover}
             promises={(w.promises ?? []).map((p) => p.text)}
+            bagHref={`/${lang}/bag`}
             words={{ ...copy.product, toConfirm: copy.card.toConfirm, backSoon: copy.card.backSoon, coverLabel: copy.placeholder.workbookCover, styles: copy.card.styles }}
           />
         </div>
@@ -49,9 +50,10 @@ export default async function WorkbookPage({ params }: { params: Promise<{ lang:
         <Teacher lang={lang} label={copy.product.teacherLabel} roles={copy.product.teacherRoles} readStory={copy.product.readStory} portraitLabel={copy.placeholder.portrait} />
         <Faq title={copy.product.faqTitle} items={w.faq ?? []} />
         <Closing title={w.title}>
-          <button type="button" disabled className={`${primaryButton} disabled:cursor-not-allowed disabled:opacity-60`}>
-            {copy.product.addToBag}
-          </button>
+          {/* Back up to the buy box: the format and style are chosen there. */}
+          <a href="#buy-box" className={primaryButton}>
+            {copy.product.chooseFormat}
+          </a>
         </Closing>
       </div>
     </div>

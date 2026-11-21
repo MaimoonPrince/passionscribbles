@@ -2,12 +2,15 @@
 
 import { Check } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { useRef, useState } from 'react'
 
 import { Placeholder } from '@/components/placeholder'
 import { BottomBar } from '@/components/product/bottom-bar'
 import { Segmented } from '@/components/product/segmented'
 import { primaryButton } from '@/components/ui/button-styles'
+import { readBag, writeBag } from '@/lib/bag/browser'
+import { addLine } from '@/lib/bag/cookie'
 import { defaultChoice, formatsOf, pickVariant, stylesFor, type Format, type Style, type Variant } from '@/lib/catalogue/buy-box'
 import { formatInr } from '@/lib/money'
 
@@ -15,25 +18,37 @@ type Words = {
   formatLabel: string
   styleLabel: string
   addToBag: string
-  soon: string
+  added: string
+  viewBag: string
+  bagFull: string
   toConfirm: string
   backSoon: string
   coverLabel: string
   formats: Record<Format, string>
   styles: Record<Style, string>
 }
-type Props = { variants: (Variant & { confirmed: boolean })[]; outOfStock: boolean; cover: { url: string; alt: string } | null; promises: string[]; words: Words }
+type Props = { variants: (Variant & { confirmed: boolean })[]; outOfStock: boolean; cover: { url: string; alt: string } | null; promises: string[]; bagHref: string; words: Words }
 
-// The sticky buy box for a workbook (docs/05 7.3). "Add to bag" is wired in R5; until then it says so.
-export function WorkbookBuyBox({ variants, outOfStock, cover, promises, words }: Props) {
+// The sticky buy box for a workbook (docs/05 7.3). "Add to bag" puts the chosen format in the bag
+// cookie (IDs and quantities only); prices are worked out again on the server.
+export function WorkbookBuyBox({ variants, outOfStock, cover, promises, bagHref, words }: Props) {
   const [choice, setChoice] = useState(() => defaultChoice(variants))
   const button = useRef<HTMLButtonElement>(null)
   const variant = pickVariant(variants, choice.format, choice.style) as (Variant & { confirmed: boolean }) | undefined
   const styles = stylesFor(variants, choice.format)
   const price = outOfStock || !variant ? words.backSoon : formatInr(variant.pricePaise)
+  const canAdd = Boolean(variant) && !outOfStock
+  const [status, setStatus] = useState<'added' | 'full' | null>(null)
+
+  function add() {
+    if (!variant || outOfStock) return
+    const res = addLine(readBag(), variant.id, variant.format)
+    if (res.ok) writeBag(res.lines)
+    setStatus(res.ok ? 'added' : 'full')
+  }
 
   return (
-    <div className="grid gap-5 rounded-card border border-mist bg-paper-2 p-5 shadow-card">
+    <div id="buy-box" className="grid scroll-mt-24 gap-5 rounded-card border border-mist bg-paper-2 p-5 shadow-card">
       <div className="grid grid-cols-[96px_1fr] items-center gap-4">
         {cover ? (
           <div className="relative aspect-[4/3] overflow-hidden rounded-chip">
@@ -53,7 +68,10 @@ export function WorkbookBuyBox({ variants, outOfStock, cover, promises, words }:
           label={words.formatLabel}
           options={formatsOf(variants).map((f) => ({ value: f, label: words.formats[f] }))}
           value={choice.format}
-          onChange={(format) => setChoice({ format, style: stylesFor(variants, format)[0] ?? null })}
+          onChange={(format) => {
+            setChoice({ format, style: stylesFor(variants, format)[0] ?? null })
+            setStatus(null)
+          }}
         />
       )}
       {styles.length > 1 && (
@@ -61,15 +79,28 @@ export function WorkbookBuyBox({ variants, outOfStock, cover, promises, words }:
           label={words.styleLabel}
           options={styles.map((s) => ({ value: s, label: words.styles[s] }))}
           value={choice.style}
-          onChange={(style: Style) => setChoice((c) => ({ ...c, style }))}
+          onChange={(style: Style) => {
+            setChoice((c) => ({ ...c, style }))
+            setStatus(null)
+          }}
         />
       )}
 
       <div>
-        <button ref={button} type="button" disabled className={`${primaryButton} w-full disabled:cursor-not-allowed disabled:opacity-60`}>
+        <button ref={button} type="button" disabled={!canAdd} onClick={add} className={`${primaryButton} w-full disabled:cursor-not-allowed disabled:opacity-60`}>
           {words.addToBag}
         </button>
-        <p className="mt-2 text-sm text-storm">{words.soon}</p>
+        <p role="status" className="mt-2 min-h-5 text-sm text-storm">
+          {status === 'added' && (
+            <>
+              {words.added}{' '}
+              <Link href={bagHref} className="font-semibold text-slate underline underline-offset-2">
+                {words.viewBag}
+              </Link>
+            </>
+          )}
+          {status === 'full' && words.bagFull}
+        </p>
       </div>
 
       {promises.length > 0 && (
@@ -82,7 +113,7 @@ export function WorkbookBuyBox({ variants, outOfStock, cover, promises, words }:
           ))}
         </ul>
       )}
-      <BottomBar watch={button} price={price} label={words.addToBag} disabled />
+      <BottomBar watch={button} price={price} label={words.addToBag} disabled={!canAdd} onClick={add} />
     </div>
   )
 }

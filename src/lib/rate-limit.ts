@@ -35,6 +35,9 @@ export async function limit(store: CounterStore, rule: Rule): Promise<LimitResul
   return count <= rule.max ? { ok: true } : { ok: false, retryAfterSeconds: Math.ceil((endsAt - now) / 1000) }
 }
 
+export const tooManyResponse = (retryAfterSeconds: number): Response =>
+  Response.json({ error: 'rate_limited' }, { status: 429, headers: { 'retry-after': String(retryAfterSeconds), 'cache-control': 'no-store' } })
+
 // The visitor's IP as the host reports it. On Vercel, x-real-ip is set by the platform.
 export function clientIp(headers: Headers): string {
   const ip = headers.get('x-real-ip') ?? headers.get('x-forwarded-for')?.split(',')[0]
