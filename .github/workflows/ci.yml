@@ -46,6 +46,9 @@ jobs:
       # Throwaway database that exists only for this run. No real data or secrets.
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ci
       PAYLOAD_SECRET: ci-only-not-a-secret
+      # A fake Razorpay client (refused in production and next to a live key); signatures stay real.
+      PAYMENTS_FAKE: '1'
+      RAZORPAY_WEBHOOK_SECRET: ci-only-webhook-secret
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

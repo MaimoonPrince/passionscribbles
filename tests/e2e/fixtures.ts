@@ -9,6 +9,11 @@ export const e2eProduct = {
   pricePaise: 123400, // ₹1,234
 }
 
+// CI only (the throwaway Postgres): a WhatsApp number so "Pay on WhatsApp" is offered, and a staff
+// login for "Mark as paid (UPI)". Test values that exist only in that database, never anywhere real.
+export const e2eWhatsappNumber = '919800000000'
+export const e2eStaff = { email: 'e2e-staff@example.com', password: 'e2e-only-not-a-real-password' }
+
 async function removeE2eProduct(payload: Awaited<ReturnType<typeof getPayload>>) {
   await payload.delete({ collection: 'products', where: { slug: { equals: e2eProduct.slug } }, overrideAccess: true })
 }
@@ -26,5 +31,11 @@ export default async function globalSetup() {
       variants: [{ label: 'Hard copy', format: 'hardcopy', sku: 'E2E-HC', pricePaise: e2eProduct.pricePaise, confirmed: false }],
     },
   })
+
+  if (process.env.CI) {
+    await payload.updateGlobal({ slug: 'settings', data: { whatsappNumber: e2eWhatsappNumber }, overrideAccess: true })
+    const existing = await payload.find({ collection: 'users', where: { email: { equals: e2eStaff.email } }, overrideAccess: true })
+    if (!existing.totalDocs) await payload.create({ collection: 'users', data: { ...e2eStaff, role: 'fulfilment' }, overrideAccess: true })
+  }
   return async () => removeE2eProduct(payload)
 }
