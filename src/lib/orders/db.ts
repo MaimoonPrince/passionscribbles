@@ -1,0 +1,65 @@
+import { commitTransaction, createLocalReq, initTransaction, killTransaction, type Payload, type PayloadRequest } from 'payload'
+
+import { transition, type OrderStatus, type OrderStore, type TransitionResult } from '@/lib/orders/state'
+import type { ReconcileOrder } from '@/lib/payments/reconcile'
+
+// The database side of the state machine (src/lib/orders/state.ts). Server only.
+
+type Sql = { execute: (query: unknown) => Promise<{ rows: Record<string, unknown>[] }> }
+
+// The open transaction's own connection. Payload keeps it in db.sessions (as its own getTransaction
+// helper does); we refuse to fall back to a connection outside the transaction.
+async function transactionSql(payload: Payload, req: PayloadRequest): Promise<Sql> {
+  const id = await req.transactionID
+  const session = id ? (payload.db as unknown as { sessions?: Record<string, { db: Sql }> }).sessions?.[String(id)] : undefined
+  if (!session) throw new Error('Order changes must run inside a database transaction')
+  return session.db
+}
+
+// Runs `fn` with an OrderStore bound to one transaction; commits only if it finishes.
+export async function withOrderTransaction<T>(payload: Payload, fn: (store: OrderStore, req: PayloadRequest) => Promise<T>): Promise<T> {
+  const req = await createLocalReq({}, payload)
+  await initTransaction(req)
+  try {
+    const db = await transactionSql(payload, req)
+    const { sql } = await import('@payloadcms/db-postgres')
+    const store: OrderStore = {
+      // One UPDATE with the old status in its WHERE: of two racing callers, only one gets the row back.
+      async compareAndSet(id, from, to) {
+        const { rows } = await db.execute(sql`
+          UPDATE "orders" SET "status" = ${to}, "updated_at" = now()
+          WHERE "id" = ${id} AND "status" = ${from} RETURNING "id"`)
+        return rows.length === 1
+      },
+      async appendHistory(id, entry) {
+        const doc = await payload.findByID({ collection: 'orders', id, depth: 0, overrideAccess: true, req })
+        const statusHistory = [...(doc.statusHistory ?? []), { ...entry, by: entry.by == null ? null : Number(entry.by), at: entry.at.toISOString() }]
+        await payload.update({ collection: 'orders', id, data: { statusHistory }, depth: 0, overrideAccess: true, req })
+      },
+    }
+    const result = await fn(store, req)
+    await commitTransaction(req)
+    return result
+  } catch (error) {
+    await killTransaction(req)
+    throw error
+  }
+}
+
+// pending → paid for an online payment Razorpay has confirmed. onPaid (fulfilment) runs once, inside.
+export function markPaidOnline(payload: Payload, onPaid?: (orderId: number | string) => Promise<void>) {
+  return (orderId: number | string, paymentId: string, reason = 'razorpay payment confirmed'): Promise<TransitionResult> =>
+    withOrderTransaction(payload, async (store, req) => {
+      const res = await transition(store, orderId, 'pending', 'paid', { reason }, { onPaid })
+      if (res.ok) {
+        await payload.update({ collection: 'orders', id: orderId, data: { providerPaymentId: paymentId, paidAt: new Date().toISOString() }, depth: 0, overrideAccess: true, req })
+      }
+      return res
+    })
+}
+
+export async function findOrderByRazorpayId(payload: Payload, razorpayOrderId: string): Promise<ReconcileOrder | null> {
+  const { docs } = await payload.find({ collection: 'orders', where: { providerOrderId: { equals: razorpayOrderId } }, limit: 1, depth: 0, overrideAccess: true })
+  const o = docs[0]
+  return o ? { id: o.id, code: o.code, status: o.status as OrderStatus, totalPaise: o.totalPaise ?? 0, currency: o.currency, providerOrderId: o.providerOrderId ?? null } : null
+}
