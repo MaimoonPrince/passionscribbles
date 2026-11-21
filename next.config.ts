@@ -3,7 +3,7 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
-import { securityHeaders } from './src/lib/security-headers'
+import { noindexHeaders, securityHeaders, vercelAppHost } from './src/lib/security-headers'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
@@ -13,7 +13,10 @@ const nextConfig: NextConfig = {
   // (http://192.168.1.4:3000). No effect on production builds.
   allowedDevOrigins: ['192.168.1.4'],
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      { source: '/:path*', has: [{ type: 'host', value: vercelAppHost }], headers: noindexHeaders },
+    ]
   },
   // The temporary /shop pages became /workbooks in R3 (docs/05 section 6.3). permanent → 308.
   async redirects() {

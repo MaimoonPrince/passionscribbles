@@ -23,3 +23,9 @@ export const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()' },
   { key: 'Content-Security-Policy-Report-Only', value: csp },
 ]
+
+// Until launch the site is only on *.vercel.app and still shows placeholders, so those addresses tell
+// search engines not to index anything. The real domain never matches, so launch needs no switch.
+// Next.js anchors `has` values (^…$).
+export const vercelAppHost = '.*\.vercel\.app'
+export const noindexHeaders = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]

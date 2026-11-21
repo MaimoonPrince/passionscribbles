@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { securityHeaders } from '@/lib/security-headers'
+import { noindexHeaders, securityHeaders, vercelAppHost } from '@/lib/security-headers'
 
 const get = (key: string) => securityHeaders.find((h) => h.key === key)?.value
 
@@ -33,5 +33,28 @@ describe('security headers', () => {
 
   it('never allows eval outside local development', () => {
     expect(get('Content-Security-Policy-Report-Only')).not.toContain('unsafe-eval')
+  })
+})
+
+describe('noindex before launch', () => {
+  const matches = (host: string) => new RegExp(`^${vercelAppHost}$`).test(host)
+
+  it('applies to the Vercel addresses', () => {
+    expect(matches('passionscribbles-32f9.vercel.app')).toBe(true)
+    expect(matches('passionscribbles-git-main-maimoonprince.vercel.app')).toBe(true)
+  })
+
+  it('never applies to the real domain', () => {
+    expect(matches('passionscribbles.com')).toBe(false)
+    expect(matches('www.passionscribbles.com')).toBe(false)
+    expect(matches('vercel.app.passionscribbles.com')).toBe(false)
+  })
+
+  it('tells search engines not to index or follow', () => {
+    expect(noindexHeaders).toEqual([{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }])
+  })
+
+  it('is not part of the headers every site gets', () => {
+    expect(securityHeaders.some((h) => h.key === 'X-Robots-Tag')).toBe(false)
   })
 })
