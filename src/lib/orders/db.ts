@@ -46,20 +46,31 @@ export async function withOrderTransaction<T>(payload: Payload, fn: (store: Orde
   }
 }
 
-// pending → paid for an online payment Razorpay has confirmed. onPaid (fulfilment) runs once, inside.
-export function markPaidOnline(payload: Payload, onPaid?: (orderId: number | string) => Promise<void>) {
-  return (orderId: number | string, paymentId: string, reason = 'razorpay payment confirmed'): Promise<TransitionResult> =>
-    withOrderTransaction(payload, async (store, req) => {
-      const res = await transition(store, orderId, 'pending', 'paid', { reason }, { onPaid })
-      if (res.ok) {
-        await payload.update({ collection: 'orders', id: orderId, data: { providerPaymentId: paymentId, paidAt: new Date().toISOString() }, depth: 0, overrideAccess: true, req })
-      }
-      return res
-    })
+// pending → paid for an online payment Razorpay has confirmed, inside an open order transaction.
+// onPaid (fulfilment) runs once, inside it too.
+export async function markPaidInTransaction(
+  payload: Payload,
+  store: OrderStore,
+  req: PayloadRequest,
+  orderId: number | string,
+  paymentId: string,
+  reason: string,
+  onPaid?: (orderId: number | string) => Promise<void>,
+): Promise<TransitionResult> {
+  const res = await transition(store, orderId, 'pending', 'paid', { reason }, { onPaid })
+  if (res.ok) {
+    await payload.update({ collection: 'orders', id: orderId, data: { providerPaymentId: paymentId, paidAt: new Date().toISOString() }, depth: 0, overrideAccess: true, req })
+  }
+  return res
 }
 
-export async function findOrderByRazorpayId(payload: Payload, razorpayOrderId: string): Promise<ReconcileOrder | null> {
-  const { docs } = await payload.find({ collection: 'orders', where: { providerOrderId: { equals: razorpayOrderId } }, limit: 1, depth: 0, overrideAccess: true })
+export function markPaidOnline(payload: Payload, onPaid?: (orderId: number | string) => Promise<void>) {
+  return (orderId: number | string, paymentId: string, reason = 'razorpay payment confirmed'): Promise<TransitionResult> =>
+    withOrderTransaction(payload, (store, req) => markPaidInTransaction(payload, store, req, orderId, paymentId, reason, onPaid))
+}
+
+export async function findOrderByRazorpayId(payload: Payload, razorpayOrderId: string, req?: PayloadRequest): Promise<ReconcileOrder | null> {
+  const { docs } = await payload.find({ collection: 'orders', where: { providerOrderId: { equals: razorpayOrderId } }, limit: 1, depth: 0, overrideAccess: true, req })
   const o = docs[0]
   return o ? { id: o.id, code: o.code, status: o.status as OrderStatus, totalPaise: o.totalPaise ?? 0, currency: o.currency, providerOrderId: o.providerOrderId ?? null } : null
 }
