@@ -28,7 +28,10 @@ export const validateWhatsappNumber = (v: string | null | undefined): true | str
 export const validatePinCode = (v: string | null | undefined): true | string =>
   !v || /^\d{6}$/.test(v) ? true : 'Six digits, e.g. 600037'
 
-export const validateHttpsUrl = (v: string | null | undefined): true | string => {
+export const validateWholePaise = (v: number | null | undefined): true | string =>
+  typeof v === 'number' && Number.isSafeInteger(v) && v >= 0 ? true : 'Whole paise only: ₹180 is 18000'
+
+export const validateHttpsUrl =(v: string | null | undefined): true | string => {
   if (!v) return true
   try {
     return new URL(v).protocol === 'https:' && /^https:\/\//.test(v) ? true : 'A full https:// link'

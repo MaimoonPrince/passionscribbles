@@ -1,7 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { settingsRead, settingsUpdate } from '@/access/settings'
-import { validateHttpsUrl, validatePinCode, validateWhatsappNumber } from '@/lib/settings'
+import { validateHttpsUrl, validatePinCode, validateWhatsappNumber, validateWholePaise } from '@/lib/settings'
 
 // Business details for the website, invoices and parcel labels (docs/05 sections 8 and 9; docs/06 step 1).
 // Field help mirrors docs/07-founder-form.md, section A.
@@ -30,6 +30,34 @@ export const Settings: GlobalConfig = {
           type: 'upload',
           relationTo: 'media',
           admin: { description: 'SVG, or PNG with a clear background, at least 600 px wide. Until then the header shows the name in type.' },
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Orders and shipping',
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'shippingIndiaPaise',
+              label: 'Shipping in India (paise)',
+              type: 'number',
+              required: true,
+              defaultValue: 18000,
+              min: 0,
+              validate: validateWholePaise,
+              admin: { description: 'One charge per order with a hard copy. In paise: ₹180 = 18000. PDF-only orders pay no shipping.' },
+            },
+            { name: 'shippingConfirmed', label: 'Shipping charge confirmed by Maimoon', type: 'checkbox', defaultValue: false },
+          ],
+        },
+        {
+          name: 'orderAlertEmail',
+          label: 'Email for new-order alerts',
+          type: 'email',
+          admin: { description: 'Every new order is emailed here, in case a customer never presses send on WhatsApp. Never shown on the website.' },
         },
       ],
     },

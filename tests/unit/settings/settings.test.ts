@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { settingsRead, settingsUpdate } from '@/access/settings'
-import { toPublicSettings, validateHttpsUrl, validatePinCode, validateWhatsappNumber } from '@/lib/settings'
+import { toPublicSettings, validateHttpsUrl, validatePinCode, validateWhatsappNumber, validateWholePaise } from '@/lib/settings'
 
 const req = (user: { id: number; role: 'owner' | 'editor' | 'fulfilment' } | null) => ({ req: { user } }) as never
 
@@ -38,6 +38,9 @@ describe('toPublicSettings: what the website may show', () => {
     pinCode: '600037',
     labelPhone: '919800000001',
     gstEnabled: false,
+    shippingIndiaPaise: 18000,
+    shippingConfirmed: false,
+    orderAlertEmail: 'alerts@example.com',
   }
 
   it('keeps only the WhatsApp number, email and social links', () => {
@@ -49,9 +52,9 @@ describe('toPublicSettings: what the website may show', () => {
     })
   })
 
-  it('never exposes the seller name, address, label phone or GST switch', () => {
+  it('never exposes the seller name, address, label phone, GST switch, shipping fields or alert email', () => {
     const shown = JSON.stringify(toPublicSettings(full))
-    for (const secret of ['Seller', 'Door 1', 'Mogappair', 'Chennai', '600037', '919800000001', 'gst']) {
+    for (const secret of ['Seller', 'Door 1', 'Mogappair', 'Chennai', '600037', '919800000001', 'gst', 'alerts@', '18000', 'shipping']) {
       expect(shown).not.toContain(secret)
     }
   })
@@ -92,5 +95,16 @@ describe('field checks', () => {
     ['instagram.com/x', 'A full https:// link'],
   ])('social link %s', (value, expected) => {
     expect(validateHttpsUrl(value)).toBe(expected)
+  })
+
+  it.each([
+    [18000, true],
+    [0, true],
+    [180.5, 'Whole paise only: ₹180 is 18000'],
+    [-1, 'Whole paise only: ₹180 is 18000'],
+    [Number.MAX_SAFE_INTEGER + 2, 'Whole paise only: ₹180 is 18000'],
+    [null, 'Whole paise only: ₹180 is 18000'],
+  ])('shipping amount %s', (value, expected) => {
+    expect(validateWholePaise(value)).toBe(expected)
   })
 })

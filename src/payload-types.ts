@@ -673,6 +673,15 @@ export interface Setting {
    * SVG, or PNG with a clear background, at least 600 px wide. Until then the header shows the name in type.
    */
   logo?: (number | null) | Media;
+  /**
+   * One charge per order with a hard copy. In paise: ₹180 = 18000. PDF-only orders pay no shipping.
+   */
+  shippingIndiaPaise: number;
+  shippingConfirmed?: boolean | null;
+  /**
+   * Every new order is emailed here, in case a customer never presses send on WhatsApp. Never shown on the website.
+   */
+  orderAlertEmail?: string | null;
   sellerName?: string | null;
   addressLine1?: string | null;
   addressLine2?: string | null;
@@ -804,6 +813,9 @@ export interface SettingsSelect<T extends boolean = true> {
   instagramUrl?: T;
   youtubeUrl?: T;
   logo?: T;
+  shippingIndiaPaise?: T;
+  shippingConfirmed?: T;
+  orderAlertEmail?: T;
   sellerName?: T;
   addressLine1?: T;
   addressLine2?: T;
