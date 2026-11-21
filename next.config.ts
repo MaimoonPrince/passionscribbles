@@ -3,7 +3,7 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
-import { noindexHeaders, securityHeaders, vercelAppHost } from './src/lib/security-headers'
+import { noindexHeaders, orderPageHeaders, securityHeaders, vercelAppHost } from './src/lib/security-headers'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
     return [
       { source: '/:path*', headers: securityHeaders },
       { source: '/:path*', has: [{ type: 'host', value: vercelAppHost }], headers: noindexHeaders },
+      { source: '/:lang(en|ta|hi)/order/:path*', headers: orderPageHeaders },
     ]
   },
   // The temporary /shop pages became /workbooks in R3 (docs/05 section 6.3). permanent → 308.

@@ -1,6 +1,7 @@
 import { commitTransaction, createLocalReq, initTransaction, killTransaction, type Payload, type PayloadRequest } from 'payload'
 
 import { transition, type OrderStatus, type OrderStore, type TransitionResult } from '@/lib/orders/state'
+import type { StatusOrder } from '@/lib/orders/status'
 import type { ReconcileOrder } from '@/lib/payments/reconcile'
 
 // The database side of the state machine (src/lib/orders/state.ts). Server only.
@@ -73,4 +74,23 @@ export async function findOrderByRazorpayId(payload: Payload, razorpayOrderId: s
   const { docs } = await payload.find({ collection: 'orders', where: { providerOrderId: { equals: razorpayOrderId } }, limit: 1, depth: 0, overrideAccess: true, req })
   const o = docs[0]
   return o ? { id: o.id, code: o.code, status: o.status as OrderStatus, totalPaise: o.totalPaise ?? 0, currency: o.currency, providerOrderId: o.providerOrderId ?? null } : null
+}
+
+// The order behind a private order link, by the SHA-256 of its token (only the hash is stored).
+export async function findOrderByTokenHash(payload: Payload, hash: string): Promise<StatusOrder | null> {
+  const { docs } = await payload.find({ collection: 'orders', where: { accessTokenHash: { equals: hash } }, limit: 1, depth: 0, overrideAccess: true })
+  const o = docs[0]
+  if (!o) return null
+  return {
+    id: o.id,
+    code: o.code,
+    status: o.status as OrderStatus,
+    paymentChoice: o.paymentChoice,
+    providerOrderId: o.providerOrderId ?? null,
+    currency: o.currency,
+    items: (o.items ?? []).map((i) => ({ title: i.title ?? '', format: i.format ?? 'hardcopy', style: i.style ?? null, quantity: i.quantity ?? 1, linePaise: i.linePaise ?? 0 })),
+    subtotalPaise: o.subtotalPaise ?? 0,
+    shippingPaise: o.shippingPaise ?? 0,
+    totalPaise: o.totalPaise ?? 0,
+  }
 }

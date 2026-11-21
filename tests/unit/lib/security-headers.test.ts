@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { noindexHeaders, securityHeaders, vercelAppHost } from '@/lib/security-headers'
+import { noindexHeaders, orderPageHeaders, securityHeaders, vercelAppHost } from '@/lib/security-headers'
 
 const get = (key: string) => securityHeaders.find((h) => h.key === key)?.value
 
@@ -68,5 +68,14 @@ describe('noindex before launch', () => {
 
   it('is not part of the headers every site gets', () => {
     expect(securityHeaders.some((h) => h.key === 'X-Robots-Tag')).toBe(false)
+  })
+})
+
+describe('the private order page', () => {
+  it('sends no referrer (its address holds the private token) and asks search engines to keep away', () => {
+    expect(orderPageHeaders).toEqual([
+      { key: 'Referrer-Policy', value: 'no-referrer' },
+      { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+    ])
   })
 })

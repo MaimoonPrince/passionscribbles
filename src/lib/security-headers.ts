@@ -31,3 +31,10 @@ export const securityHeaders = [
 // Next.js anchors `has` values (^…$).
 export const vercelAppHost = '.*\.vercel\.app'
 export const noindexHeaders = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
+
+// The private order page (/[lang]/order/<token>): its address is the key to the order, so it is never
+// sent on as a referrer, and it is never indexed. Listed after securityHeaders, so it wins.
+export const orderPageHeaders = [
+  { key: 'Referrer-Policy', value: 'no-referrer' },
+  { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+]

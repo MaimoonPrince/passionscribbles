@@ -1,18 +1,19 @@
 import type { Copy } from '@/content/copy'
 import type { Format, Style } from '@/lib/catalogue/buy-box'
-import type { Quote } from '@/lib/checkout/price'
 import { formatInr } from '@/lib/money'
 
 type Words = Copy['checkout'] & { formats: Record<Format, string>; styles: Record<Style, string> }
+type Line = { title: string; format: Format; style: Style | null; quantity: number; linePaise: number }
+type Priced = { lines: Line[]; subtotalPaise: number; shippingPaise: number; totalPaise: number }
 
-// The order as the server priced it, read-only. Changes happen in the bag.
-export function Summary({ quote, words }: { quote: Quote; words: Words }) {
+// The order as the server priced it, read-only (checkout and the order page). Changes happen in the bag.
+export function Summary({ quote, words }: { quote: Priced; words: Words }) {
   return (
     <section aria-labelledby="summary-title" className="grid gap-4 rounded-card border border-mist bg-paper-2 p-5">
       <h2 id="summary-title" className="text-xl font-extrabold">{words.summaryTitle}</h2>
       <ul className="grid gap-3">
-        {quote.lines.map((l) => (
-          <li key={l.variantId} className="flex items-start justify-between gap-3">
+        {quote.lines.map((l, i) => (
+          <li key={i} className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="font-semibold">{l.title}</p>
               <p className="text-storm">
