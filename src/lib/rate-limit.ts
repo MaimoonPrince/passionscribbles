@@ -58,3 +58,11 @@ export function dbCounterStore(payload: Payload): CounterStore {
     },
   }
 }
+
+// Deletes counters whose window has ended (run by the reconcile job). Returns how many went.
+export async function pruneCounters(payload: Payload, before: Date): Promise<number> {
+  const { sql } = await import('@payloadcms/db-postgres')
+  const db = payload.db as unknown as { drizzle: { execute: (q: unknown) => Promise<{ rowCount?: number | null }> } }
+  const res = await db.drizzle.execute(sql`DELETE FROM "rate_limits" WHERE "expires_at" < ${before.toISOString()}`)
+  return res.rowCount ?? 0
+}

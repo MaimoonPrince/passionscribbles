@@ -3,6 +3,7 @@ import { commitTransaction, createLocalReq, initTransaction, killTransaction, ty
 import type { ActionDeps, ActionOrder } from '@/lib/orders/actions'
 import { transition, type OrderStatus, type OrderStore, type TransitionResult } from '@/lib/orders/state'
 import type { StatusOrder } from '@/lib/orders/status'
+import type { CronOrder } from '@/lib/payments/cron'
 import type { ReconcileOrder } from '@/lib/payments/reconcile'
 
 // The database side of the state machine (src/lib/orders/state.ts). Server only.
@@ -136,3 +137,28 @@ export async function findActionOrder(payload: Payload, id: number | string): Pr
     hasHardCopy: (o.items ?? []).some((i) => i.format === 'hardcopy'),
   }
 }
+
+// Online orders still pending that were placed before `createdBefore`, oldest first (the reconcile job).
+export async function findPendingOnline(payload: Payload, createdBefore: Date): Promise<CronOrder[]> {
+  const { docs } = await payload.find({
+    collection: 'orders',
+    where: { and: [{ status: { equals: 'pending' } }, { paymentChoice: { equals: 'online' } }, { createdAt: { less_than: createdBefore.toISOString() } }] },
+    sort: 'createdAt',
+    limit: 100,
+    depth: 0,
+    overrideAccess: true,
+  })
+  return docs.map((o) => ({
+    id: o.id,
+    code: o.code,
+    status: o.status as OrderStatus,
+    paymentChoice: o.paymentChoice,
+    totalPaise: o.totalPaise ?? 0,
+    currency: o.currency,
+    providerOrderId: o.providerOrderId ?? null,
+    createdAt: o.createdAt,
+  }))
+}
+
+export const cancelUnpaid = (payload: Payload, id: number | string): Promise<TransitionResult> =>
+  withOrderTransaction(payload, (store) => transition(store, id, 'pending', 'cancelled', { reason: 'unpaid after 24 hours' }))
