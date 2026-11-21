@@ -2,6 +2,7 @@ import * as migration_20261121_163003_baseline from './20261121_163003_baseline'
 import * as migration_20261121_164912_settings_orders_shipping from './20261121_164912_settings_orders_shipping';
 import * as migration_20261121_165428_orders from './20261121_165428_orders';
 import * as migration_20261121_165707_payment_events from './20261121_165707_payment_events';
+import * as migration_20261121_165909_rate_limits from './20261121_165909_rate_limits';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261121_165707_payment_events.up,
     down: migration_20261121_165707_payment_events.down,
-    name: '20261121_165707_payment_events'
+    name: '20261121_165707_payment_events',
+  },
+  {
+    up: migration_20261121_165909_rate_limits.up,
+    down: migration_20261121_165909_rate_limits.down,
+    name: '20261121_165909_rate_limits'
   },
 ];
