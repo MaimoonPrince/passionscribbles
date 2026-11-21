@@ -1,5 +1,6 @@
 import * as migration_20261121_163003_baseline from './20261121_163003_baseline';
 import * as migration_20261121_164912_settings_orders_shipping from './20261121_164912_settings_orders_shipping';
+import * as migration_20261121_165428_orders from './20261121_165428_orders';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261121_164912_settings_orders_shipping.up,
     down: migration_20261121_164912_settings_orders_shipping.down,
-    name: '20261121_164912_settings_orders_shipping'
+    name: '20261121_164912_settings_orders_shipping',
+  },
+  {
+    up: migration_20261121_165428_orders.up,
+    down: migration_20261121_165428_orders.down,
+    name: '20261121_165428_orders'
   },
 ];

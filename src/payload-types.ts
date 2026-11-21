@@ -72,6 +72,7 @@ export interface Config {
     courses: Course;
     batches: Batch;
     media: Media;
+    orders: Order;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,6 +85,7 @@ export interface Config {
     courses: CoursesSelect<false> | CoursesSelect<true>;
     batches: BatchesSelect<false> | BatchesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    orders: OrdersSelect<false> | OrdersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -373,6 +375,81 @@ export interface Batch {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders".
+ */
+export interface Order {
+  id: number;
+  /**
+   * e.g. PS-1042. Customers quote this on WhatsApp.
+   */
+  code: string;
+  accessTokenHash: string;
+  status: 'pending' | 'paid' | 'shipped' | 'delivered' | 'cancelled' | 'refunded';
+  paymentChoice: 'online' | 'whatsapp';
+  provider?: 'razorpay' | null;
+  providerOrderId?: string | null;
+  providerPaymentId?: string | null;
+  currency: 'INR';
+  /**
+   * A copy taken when the order was placed. Later price changes never alter it.
+   */
+  items: {
+    productId?: string | null;
+    variantId?: string | null;
+    title?: string | null;
+    label?: string | null;
+    format?: ('hardcopy' | 'pdf') | null;
+    style?: ('straight' | 'slanting' | 'both') | null;
+    unitPaise?: number | null;
+    quantity?: number | null;
+    linePaise?: number | null;
+    id?: string | null;
+  }[];
+  subtotalPaise?: number | null;
+  shippingPaise?: number | null;
+  totalPaise?: number | null;
+  name: string;
+  phone: string;
+  email: string;
+  /**
+   * Only for orders with a hard copy.
+   */
+  address?: {
+    line1?: string | null;
+    line2?: string | null;
+    city?: string | null;
+    state?: string | null;
+    pin?: string | null;
+  };
+  country?: string | null;
+  language?: ('en' | 'ta' | 'hi') | null;
+  consentAt?: string | null;
+  consentTextVersion?: string | null;
+  upiReference?: string | null;
+  amountReceivedPaise?: number | null;
+  paidAt?: string | null;
+  courier?: string | null;
+  trackingNumber?: string | null;
+  shippedAt?: string | null;
+  deliveredAt?: string | null;
+  statusHistory?:
+    | {
+        from?: string | null;
+        to?: string | null;
+        at?: string | null;
+        /**
+         * Empty when the system did it.
+         */
+        by?: (number | null) | User;
+        reason?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -414,6 +491,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'orders';
+        value: number | Order;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -613,6 +694,72 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders_select".
+ */
+export interface OrdersSelect<T extends boolean = true> {
+  code?: T;
+  accessTokenHash?: T;
+  status?: T;
+  paymentChoice?: T;
+  provider?: T;
+  providerOrderId?: T;
+  providerPaymentId?: T;
+  currency?: T;
+  items?:
+    | T
+    | {
+        productId?: T;
+        variantId?: T;
+        title?: T;
+        label?: T;
+        format?: T;
+        style?: T;
+        unitPaise?: T;
+        quantity?: T;
+        linePaise?: T;
+        id?: T;
+      };
+  subtotalPaise?: T;
+  shippingPaise?: T;
+  totalPaise?: T;
+  name?: T;
+  phone?: T;
+  email?: T;
+  address?:
+    | T
+    | {
+        line1?: T;
+        line2?: T;
+        city?: T;
+        state?: T;
+        pin?: T;
+      };
+  country?: T;
+  language?: T;
+  consentAt?: T;
+  consentTextVersion?: T;
+  upiReference?: T;
+  amountReceivedPaise?: T;
+  paidAt?: T;
+  courier?: T;
+  trackingNumber?: T;
+  shippedAt?: T;
+  deliveredAt?: T;
+  statusHistory?:
+    | T
+    | {
+        from?: T;
+        to?: T;
+        at?: T;
+        by?: T;
+        reason?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
