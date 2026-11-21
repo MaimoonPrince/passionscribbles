@@ -20,7 +20,8 @@ Before launch, run `pnpm launch:check`. It lists every placeholder still live an
 The site resizes and compresses images itself. Don't upload photos with location data switched on; the site strips it, but it's better not to send it.
 
 ## Step 1 · Business details (5 minutes)
-Admin → **Settings**. Fill in the seller name, "From" address, phone for labels, WhatsApp order number (with country code, digits only), email and social links. Save.
+Admin → **Settings**. Fill in the seller name, "From" address, phone for labels, WhatsApp order number (with country code, digits only), email and social links. Under **Orders and shipping**, add the **Email for new-order alerts** (every new order is emailed there). Save.
+The WhatsApp number also switches on "Pay on WhatsApp" at checkout.
 *Check:* the footer shows your links, and a test invoice shows your name and address in the FROM box.
 
 ## Step 2 · Record the handwriting (10 minutes)
@@ -51,7 +52,7 @@ Admin → **Courses** → fill each from section D of the form. Then under **Bat
 *Check:* the course page shows each batch with "seats left"; a batch with 0 seats says "Full".
 
 ## Step 6 · Shipping
-Admin → **Settings → Shipping**: enter the charges, the free-shipping amount if any, and the dispatch time. Tick **Confirmed**.
+Admin → **Settings → Orders and shipping**: enter the shipping charge for India in paise (₹180 = 18000), charged once per order with a hard copy. Tick **Shipping charge confirmed by Maimoon**. (A free-shipping amount and the dispatch time are not built yet.)
 
 ## Step 7 · Student results and stories
 For each testimonial (section G of the form):

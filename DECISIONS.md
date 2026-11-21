@@ -14,6 +14,54 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-037 · "Find my order" gives fresh links · 2026-11-22
+Decided: `/[lang]/orders/find` asks for the email used at checkout and always answers the same way. After the reply, the ten most recent orders for that email each get a new private link token (only its hash is stored, so the old link stops working) and the links go out in one email. Limited to 5 requests an hour per visitor and 3 per email (counted by a keyed hash of the email).
+Why: The order link can't be re-sent as it was, because only its hash is kept (D-007's rule, kept by D-010). The same reply and the after-the-reply work keep anyone from learning whether an email has ordered here.
+Not chosen: storing tokens in a form that can be read back; a login just to see an order (accounts come in phase 6b and stay optional).
+Who: AI, within the R5 plan approved by the user (21 Nov 2026)
+
+## D-036 · How a Razorpay payment becomes "paid" · 2026-11-22
+Decided: Only server code moves an order to paid, and only after checking a captured payment for that Razorpay order with exactly the order's total and currency. Four places can do it, all through the one state machine: the webhook (`payment.captured`, the final word), the verify route (after the checkout signature, it asks Razorpay itself), the order page's status check (asks Razorpay while an online order is pending), and a daily reconcile job. Events handled: `payment.captured` → paid; `payment.failed` → recorded only, the order stays pending so the parent can pay again; `refund.processed` → refunded when the whole total is refunded, otherwise recorded only. Each webhook event ID is stored once in PaymentEvents in the same transaction as the order change. Online orders still unpaid after 24 hours are cancelled by the job, but only when Razorpay confirms nothing was captured.
+Why: Covers a missed webhook within seconds (the order page) and at worst within a day (the job), without trusting the browser. Leaving a failed attempt pending matches how Razorpay's popup lets people retry.
+Not chosen: a `failed` order status (phase 4 of docs/03); marking paid from the checkout signature alone; a 15-minute job (Vercel's free plan runs cron once a day; Pro, other hosting or a GitHub Actions schedule can run it more often).
+Who: AI proposal approved by the user (R5 plan, decision 4)
+
+## D-035 · Order states and fulfilment · 2026-11-22
+Decided: Orders move only through `src/lib/orders/state.ts`: pending → paid | cancelled; paid → shipped | refunded; shipped → delivered | refunded; delivered → refunded. Each move is one compare-and-set (`UPDATE … WHERE status = <from>`) inside a transaction, with a history entry (from, to, when, staff member, reason). Fulfilment (for now the emails) runs only on pending → paid and only after the commit, so a rolled-back or replayed payment sends nothing. Staff never type a status: named actions (Mark as paid (UPI), Mark shipped, Mark delivered, Cancel) check role, state and input on the server. Order codes are PS-(1000 + database id).
+Why: AGENTS.md security rules; docs/05 8.3.
+Not chosen: `fulfilled` for digital orders (comes with PDF delivery in phase 5); a separate counter table for order codes (the database id is already gap-tolerant and unique; the gap-free invoice counter is R6).
+Who: AI proposal approved by the user (R5 plan)
+
+## D-034 · Checkout details: English letters for name and address · 2026-11-22
+Decided: The checkout asks for name, WhatsApp number (stored as digits with the country code; ten digits starting 6–9 count as Indian), email, and for hard copies an address in English letters and digits, a state from the 36 states and union territories, and a 6-digit PIN. The name is English-only too, because it is printed large on the parcel label. Consent is a required tick, stored with its time and wording version. India only for hard copies until phase 7.
+Why: Couriers and the A4 label need Latin script (docs/05 8.1). To confirm with the founder, together with the address rule.
+Not chosen: names in any script (a one-line change if the founder prefers it).
+Who: AI, within the R5 plan approved by the user; the name rule is to confirm
+
+## D-033 · No new packages for payments, email or rate limits · 2026-11-22
+Decided: Razorpay and Resend are called through their REST APIs with `fetch`; signatures use `node:crypto`; Razorpay Checkout is Razorpay's own `checkout.js`, loaded from checkout.razorpay.com only when a buyer pays online. Rate limits are counted in our own Postgres (`rate_limits`, one atomic upsert per request, keys hold only an HMAC of the IP or email, keyed with PAYLOAD_SECRET); the daily job clears old rows.
+Why: Each SDK would wrap two or three calls; the package rule in AGENTS.md prefers no new dependency. Serverless functions share no memory, so limits must live in the database.
+Not chosen: the `razorpay` and `resend` npm packages; Upstash (an account and a service); in-memory limits.
+Who: AI proposal approved by the user (R5 plan)
+
+## D-032 · How payment code is tested · 2026-11-22
+Decided: Unit tests use fakes and never touch a database. Integration tests (`tests/int`) and Playwright run only on GitHub CI, against its throwaway Postgres; locally `.env.local` points at the shared real database. In CI only, `PAYMENTS_FAKE=1` swaps Razorpay's API for a fake that makes order IDs and finds no payments, so an order there becomes paid only through a correctly signed webhook (signatures stay real, with a CI-only secret). The app refuses `PAYMENTS_FAKE` in production or next to an `rzp_live_` key. CI also runs the committed migrations on a second empty database. Razorpay's real popup is checked by hand in test mode on the preview.
+Why: No secrets in CI; Razorpay outages must not fail our build.
+Not chosen: Razorpay test keys in GitHub secrets and calls to the real test API from CI.
+Who: AI proposal approved by the user (R5 plan, decision 3)
+
+## D-031 · Schema changes as migrations from R5 · 2026-11-22
+Decided: A baseline migration of the R1–R4 schema, then one migration per schema change (Settings shipping and alert email, Orders, PaymentEvents, RateLimits). Local dev keeps Payload's push mode on the shared database; CI proves the migrations build the whole schema on an empty database. Generated migrations are not linted.
+Why: AGENTS.md (one migration per commit), and production will start from an empty database.
+Not chosen: push mode only until launch.
+Who: AI proposal approved by the user (R5 plan, decision 1)
+
+## D-030 · R5 scope: workbooks, Razorpay India and Pay on WhatsApp · 2026-11-22
+Decided: R5 sells workbooks only, hard copy and PDF; a PDF order reaches "paid" and its page says the download is coming (watermarked delivery is phase 5). Course "Add to bag" stays disabled until phase 6 (seat holds, enrolments). The two payment paths are Razorpay India in INR and Pay on WhatsApp (offered only while Settings has a WhatsApp number). Razorpay International comes first in phase 7 (same code, USD prices), PayPal second. Turnstile on checkout waits for R7.
+Why: docs/05 R5; D-004 and D-016. Orders already store `currency` and `provider`, so phase 7 adds to them.
+Not chosen: hiding PDFs until phase 5; courses in R5; PayPal first.
+Who: AI proposal approved by the user (R5 plan, decisions 2 and 5)
+
 ## D-029 · Vercel connects through Supabase's transaction pooler · 2026-11-21
 Decided: Vercel's `DATABASE_URL` uses Supabase's transaction pooler (port 6543). Local `.env.local` keeps the session pooler (port 5432), which dev "push" mode and migrations need. The duplicate Vercel project `passionscribbles` was deleted; `passionscribbles-32f9` is the only one. The human made both changes in Vercel.
 Why: On the session pooler every Vercel function instance kept its connections open, and with two projects deploying the 15 slots filled: Supabase logged EMAXCONNSESSION, /api/health answered 503 and /en/workbooks 500. The transaction pooler lends a connection only while a query runs.

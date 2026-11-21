@@ -4,7 +4,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Current phase
 
-**Redesign phase R4 built and checked (20 Nov 2026); waiting on the human's phone scroll test. Next: R5, bag, checkout and the two payment paths 🔴** (or R2 first, once the handwriting recording arrives). R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
+**Redesign phase R5 (bag, checkout, Razorpay and Pay on WhatsApp 🔴) built, 21–22 Nov 2026: 28 commits, ccc0b22…(this commit). Not yet run on GitHub CI (integration and Playwright tests run only there) and not yet tried with real Razorpay test keys: both wait on the human (see Next step).** R4 still waits on the human's phone scroll test. R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
 
 `docs/05` replaces the customer-facing design in phases 3, 8 and 9 of `docs/03` and changes the order flow in phase 4. Decisions D-014 to D-021 record what changed.
 
@@ -15,7 +15,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - [~] R2. The handwriting hero: paused 20 Nov 2026 at the human's request until the recording exists. Done: handwriting maths (176a293), Handwriting global + GET /api/handwriting (daa478f). Built but NOT committed (awaiting review): the staff recorder at /tools/handwriting and POST /api/handwriting/save. A shareable recorder for the founder is a private Claude artifact (https://claude.ai/artifact/ThvCi57594Ge64chZf3KY8); she copies her strokes into WhatsApp. To do when the recording arrives: load it, then the still, the scroll replay, Lite mode and the R2 checks.
 - [x] R3. The listing and product pages (20 Nov 2026): content in en/ta/hi; workbook fields, Courses and Batches with published-only access (reviewed); sample catalogue (`pnpm seed`); card, tabs, /workbooks, /courses; workbook and course pages with sticky buy box, pickers, batch picker, phone bottom bar; 308 from /shop. Keyboard tabs, Tamil at 360px (strings doubled), Lighthouse accessibility 100 on five pages.
 - [~] R4. Home sections and scroll motion (20 Nov 2026): Home global in admin (staff-only); the eleven home sections, still, in the 6.2 order with placeholders and `[to confirm]` where content is missing; Lite mode before first paint; scroll motion (reel by scroll, promise word by word, stacking reasons, section entrances, Lenis, sliding tab pill); before/after slider. Section 14 items 4, 5, 6 checked; item 11 by `?lite=1` and the lite unit tests (the browser can't emulate reduced motion). First-load JS ~145 KB on /en (budget 170). Lighthouse mobile: /en perf 96 a11y 100, /ta perf 90–98 a11y 100, /en/workbooks perf 100 a11y 100. Left: the human scrolls it on a real Android phone.
-- [ ] R5. Bag, checkout and the two payment paths 🔴
+- [~] R5. Bag, checkout and the two payment paths 🔴 (21–22 Nov 2026, ccc0b22…this commit). Built: migrations from now on (D-031); the order state machine with compare-and-set and history (D-035); Settings shipping charge (₹180, unconfirmed) and order-alert email; server price and shipping recompute; Orders, PaymentEvents and RateLimits collections with access tests; a Postgres rate limiter (D-033); the bag cookie, drawer, header count and /bag; checkout page and form (English-only name and address, D-034); POST /api/checkout (guest only, no login ever); Razorpay client through fetch with a CI-only fake (D-032); checkout and webhook signatures; verify route; webhook with event-ID dedupe and amount checks; Razorpay popup; the WhatsApp message builder; the order page with status, Pay now and "Confirming…"; staff actions and admin buttons (Mark as paid (UPI), Mark shipped, Mark delivered, Cancel); order emails after commit (Resend through fetch); daily reconcile job; "Find my order" (D-037); Playwright for both paths. `pnpm check`: 652 unit tests. Not yet verified: the CI run (integration tests, Playwright, migrations on an empty database) and the human's test-mode and phone checks below.
 - [ ] R6. Invoice and labels 🔴
 - [ ] R7. Content pages
 - [ ] R8. Quality gate
@@ -25,7 +25,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - [x] 0. Setup (GitHub repo private, CI green on GitHub; Vercel preview live, see phase 1 step 10)
 - [~] 1. Walking skeleton: steps 1–7 and 9 done; step 8 (Sentry) built but not committed; step 10 (Vercel preview) done 21 Nov 2026: https://passionscribbles-32f9.vercel.app (Mumbai region, same Supabase database as local dev; checked: pages 200, /api/health ok, anonymous Users/Home/Settings/Handwriting reads 403, headers present). Every *.vercel.app address sends `X-Robots-Tag: noindex, nofollow`; the real domain never does. Vercel uses the Supabase transaction pooler (port 6543, D-029); the duplicate Vercel project is deleted
 - [ ] 2. Content model and admin
-- [ ] 4. Shop and Razorpay 🔴 (order flow changed by D-016; built as R5)
+- [~] 4. Shop and Razorpay 🔴 (order flow changed by D-016; built as R5, see above; the reconcile job runs daily, not every 15 minutes, on Vercel Hobby: D-036)
 - [ ] 5. PDF workbooks 🔴
 - [ ] 6. Courses, batches and the workbook bundle 🔴
 - [ ] 6b. Customer accounts 🔴
@@ -37,6 +37,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Done recently
 
+- R5 (21–22 Nov 2026), commits ccc0b22…(this commit). CI run and test-mode checks still to do.
 - R4 (20 Nov 2026), commits 3bd7dda…7cc7eb2 (phone check by the human still to do).
 - R3 (20 Nov 2026), commits 81bd975…35f29a2.
 - R1 (14 Nov 2026), commits 696eefb…eab5561. See the session log.
@@ -46,11 +47,19 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Next step
 
-- Human: scroll the home page on an Android phone (same Wi-Fi, `pnpm dev`, then http://192.168.1.4:3000/en). Check the reel stops when you stop, the words resolve, the cards stack, and nothing jumps. Also try it with the phone's "Remove animations" setting on: the page should be complete and still.
-- AI: R5 plan (bag, checkout, the two payment paths 🔴), after the human confirms.
+- Human: `git push` main, then tell the AI how GitHub CI went (or paste the failing lines). This is the first run of the R5 integration tests, the Playwright tests for both payment paths and the migrations on an empty database; expect a small fix or two.
+- Human: Razorpay test mode (see Waiting on the human), then place a test order on the preview with Razorpay's test card or UPI and check it ends "Paid"; open the WhatsApp button on an Android phone and check the message.
+- Human: scroll the home page on an Android phone (R4 check, unchanged).
+- AI: fix whatever CI finds; then R6 (invoice and labels 🔴) or R2 once the recording arrives.
 
 ## Waiting on the human
 
+- R5, Razorpay dashboard in **Test mode**: generate the test key ID and secret; add a webhook to `https://passionscribbles-32f9.vercel.app/api/webhooks/razorpay` with a secret you generate, events `payment.captured`, `payment.failed`, `refund.processed`; set payment capture to automatic.
+- R5, settings: put `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` and `SITE_URL` in `.env.local` and in Vercel; `CRON_SECRET` in Vercel only. Check Vercel Deployment Protection lets Razorpay reach the webhook URL.
+- R5, optional: a Resend account, then `RESEND_API_KEY` and `EMAIL_FROM` (until the domain is verified, Resend only delivers to the account's own address). Without them, emails are skipped and logged by subject.
+- R5, admin → Settings: the WhatsApp number (switches on Pay on WhatsApp), the order-alert email, and the shipping charge once the founder confirms ₹180.
+- R5, admin: once the Owner account exists, try the order buttons on a test order; make one Fulfilment user and check they don't see Cancel.
+- R5, ask the founder: is international payment active on her Razorpay account (phase 7)? Are English-only name and address fields fine (D-034)? Pay before WhatsApp opens (D-016, to confirm)?
 - The R4 phone scroll test (see Next step).
 - Fill admin → Home page (promise paragraph, three reasons, featured offer, Maimoon's portrait and story, FAQ); until then the home page shows placeholders and `[to confirm]`.
 - The handwriting recording (send the copied text from the shared recorder); then R2 resumes.
@@ -74,6 +83,13 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Follow-ups noticed (not done)
 
+- docs/06 step 6 used to name a free-shipping amount and a dispatch time in Settings; neither exists yet. Build them (or drop them from docs/06) by R7.
+- `checkout-form.tsx` is 166 lines (guideline ~150); the payment cards could move to their own component.
+- Turnstile on checkout and on "Find my order" (R7, once the Cloudflare account exists): Pay on WhatsApp orders could be spammed and each emails the founder.
+- Course "Add to bag" stays disabled until phase 6; there is no Playwright check for it because CI has no course.
+- First-load JS was not re-measured after the bag drawer joined every page (R8 bundle check).
+- The order list in admin shows totals in paise; a rupee column would read better.
+- Sentry is still uncommitted, so payment errors reach only the logs.
 - The Vercel site and local `pnpm dev` share one Supabase database (the real one). Before launch, give production its own database and switch to migrations (see the push-mode note below).
 - Anyone you share the Vercel link with sees placeholder content; that is expected for now.
 
@@ -92,10 +108,24 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - GitHub secret scanning is not available on this private personal repo; propose a free secret check in CI.
 - Playwright's browser can't start inside the AI's sandbox on this machine; browser tests are verified on GitHub CI.
 
+## R5 self-check (docs/05 section 15)
+
+- Not built from the brief: course enrolment in the bag (phase 6); international shipping and USD (phase 7); Turnstile (R7); PDF download (phase 5). Instead: India only, workbooks only, rate limits.
+- Numbers chosen: shipping ₹180 per order with a hard copy (unconfirmed); limits 20 checkouts / 10 min / IP, 30 verifies, 60 status checks, 120 quotes, 5 + 3 find-my-order per hour; unpaid online orders cancelled after 24 h; order page checks for ~30 s; Razorpay cap ₹5,00,000.
+- Packages added: none (D-033).
+- Handwriting: unchanged (placeholder recording still in use).
+- Motion on a timer: none added. The order page polls the server while confirming a payment; that is a network check, not motion.
+- Radii and colours: only the three radii and the ten tokens; the Razorpay popup is themed with the slate token; admin styles use Payload's own theme variables.
+- `[to confirm]` and placeholders: no new ones.
+- Personal data in URLs: none. The order page address holds only the private token; the WhatsApp message carries code, items, total and payment line only; order pages send no referrer.
+- Tested on a real phone: nothing yet. Desktop and emulated 360 px only (bag drawer, checkout, find-my-order in Tamil).
+- Human next: push and report CI; Razorpay test mode; WhatsApp on a phone.
+
 ## Session log
 
 | Date | Phase / step | What happened | Checks run | Commit |
 |---|---|---|---|---|
+| 2026-11-22 | R5 | Bag, checkout, Razorpay India, Pay on WhatsApp, order page, staff actions, emails, reconcile job, find my order, Playwright for both paths | `pnpm check` (652 tests) every commit; live route probes on `pnpm dev`; 360 px Tamil for drawer, checkout, find page; CI not yet run | ccc0b22…(this commit) |
 | 2026-11-21 | Phase 1 step 10 | Vercel preview live; noindex on *.vercel.app; commits authored as MaimoonPrince; database connection limit fixed by the transaction pooler | `pnpm check`, live page/health/header/403 probes, Supabase pooler logs | 6eaac84…(this commit) |
 | 2026-11-20 | R4 | Home global, home sections, Lite mode, motion maths, scroll motion, Lenis, tab pill, before/after slider | `pnpm check` (208 tests), clean-worktree build, first-load JS measured, Lighthouse mobile ×3 (+2 reruns), 360px Tamil, keyboard tabs and slider, `?lite=1` | 3bd7dda…7cc7eb2 |
 | 2026-11-20 | R3 | Localization, catalogue fields, courses/batches, seed, listing, product pages, 308 | `pnpm check` (166 tests), clean-worktree build, live access probes, keyboard, 360/1280px, doubled Tamil, Lighthouse a11y 100 ×5 | 81bd975…35f29a2 |
