@@ -180,6 +180,12 @@ export const hi: Copy = {
       generic: 'आपका ऑर्डर नहीं हो पाया। फिर से कोशिश करें।',
     },
   },
+  whatsapp: {
+    greeting: 'नमस्ते Passion Scribbles! मैंने ऑर्डर {code} किया है।',
+    total: 'कुल: {total}',
+    payUpi: 'भुगतान: यहीं UPI से करना है।',
+    paidOnline: 'भुगतान: ऑनलाइन हो गया (Razorpay)',
+  },
   product: {
     insideTitle: 'इस वर्कबुक में',
     learnTitle: 'आप क्या सीखेंगे',

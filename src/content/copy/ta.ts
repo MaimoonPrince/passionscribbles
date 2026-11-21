@@ -180,6 +180,12 @@ export const ta: Copy = {
       generic: 'உங்கள் ஆர்டரைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.',
     },
   },
+  whatsapp: {
+    greeting: 'வணக்கம் Passion Scribbles! நான் {code} என்ற ஆர்டரைச் செய்துள்ளேன்.',
+    total: 'மொத்தம்: {total}',
+    payUpi: 'பணம்: இங்கேயே UPI மூலம் செலுத்த விரும்புகிறேன்.',
+    paidOnline: 'பணம்: ஆன்லைனில் செலுத்திவிட்டேன் (Razorpay)',
+  },
   product: {
     insideTitle: 'இந்தப் பயிற்சி நூலில்',
     learnTitle: 'நீங்கள் கற்பவை',

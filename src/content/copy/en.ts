@@ -179,6 +179,12 @@ export const en = {
       generic: "We couldn't place your order. Please try again.",
     },
   },
+  whatsapp: {
+    greeting: "Hi Passion Scribbles! I've placed order {code}.",
+    total: 'Total: {total}',
+    payUpi: "Payment: I'd like to pay by UPI here.",
+    paidOnline: 'Payment: Paid online (Razorpay)',
+  },
   product: {
     insideTitle: 'Inside this workbook',
     learnTitle: "What you'll learn",
