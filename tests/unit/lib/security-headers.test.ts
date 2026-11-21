@@ -31,6 +31,18 @@ describe('security headers', () => {
     expect(get('Content-Security-Policy')).toBeUndefined()
   })
 
+  it('allows Razorpay Checkout: its script, its frames, its API and logging, and its images', () => {
+    const csp = get('Content-Security-Policy-Report-Only') ?? ''
+    const directive = (name: string) => csp.split('; ').find((d) => d.startsWith(`${name} `)) ?? ''
+    expect(directive('script-src')).toContain('https://checkout.razorpay.com')
+    expect(directive('frame-src')).toContain('https://api.razorpay.com')
+    expect(directive('frame-src')).toContain('https://checkout.razorpay.com')
+    expect(directive('connect-src')).toContain('https://api.razorpay.com')
+    expect(directive('connect-src')).toContain('https://lumberjack.razorpay.com')
+    expect(directive('img-src')).toContain('https://cdn.razorpay.com')
+    expect(csp).not.toContain('*.razorpay.com')
+  })
+
   it('never allows eval outside local development', () => {
     expect(get('Content-Security-Policy-Report-Only')).not.toContain('unsafe-eval')
   })

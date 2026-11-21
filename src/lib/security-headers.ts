@@ -1,14 +1,16 @@
 // Sent with every response (see next.config.ts). Plan: docs/01, "Website hardening".
 // The Content-Security-Policy is report-only for now: the browser logs what it would block,
 // and we tighten and enforce it in phase 10 once Razorpay, PayPal, Turnstile and analytics are in.
+// Razorpay Checkout (R5): its script, its popup frames, its API and logging calls, and its images.
 const csp = [
   "default-src 'self'",
   // 'unsafe-eval' only in local development, where Next.js hot reload needs it. Never in production.
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' https://checkout.razorpay.com${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "img-src 'self' data: blob:",
-  "connect-src 'self'",
+  "img-src 'self' data: blob: https://cdn.razorpay.com",
+  "connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com",
+  "frame-src https://api.razorpay.com https://checkout.razorpay.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -8,6 +8,8 @@ import { INDIAN_STATES } from '@/lib/orders/details'
 
 const push = vi.fn()
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }))
+const payWithRazorpay = vi.fn()
+vi.mock('@/lib/payments/checkout-js', () => ({ payWithRazorpay: (...a: unknown[]) => payWithRazorpay(...a) }))
 
 const copy = getCopy('en')
 const words = { ...copy.checkout, formats: copy.product.formats, styles: copy.card.styles }
@@ -32,16 +34,23 @@ const quoteFor = (items: { variantId: string; quantity: number }[]) => {
 
 let checkoutReply: { status: number; body: unknown } = { status: 201, body: { code: 'PS-1042', token: 'tok_private', payment: null } }
 let sent: unknown = null
+let verified: unknown = null
 
 beforeEach(() => {
   push.mockReset()
+  payWithRazorpay.mockReset()
   sent = null
+  verified = null
   checkoutReply = { status: 201, body: { code: 'PS-1042', token: 'tok_private', payment: null } }
   vi.stubGlobal(
     'fetch',
     vi.fn(async (url: string, init: RequestInit) => {
       const body = JSON.parse(String(init.body))
       if (url === '/api/bag/quote') return new Response(JSON.stringify(quoteFor(body.items)))
+      if (url === '/api/payments/razorpay/verify') {
+        verified = body
+        return new Response(JSON.stringify({ paid: true }))
+      }
       sent = body
       return new Response(JSON.stringify(checkoutReply.body), { status: checkoutReply.status })
     }),
@@ -120,6 +129,34 @@ describe('CheckoutForm (docs/05 8.1 steps 2–4)', () => {
       language: 'en',
     })
     expect(readBag()).toEqual([])
+  })
+
+  it('Pay online opens Razorpay for the server’s order, verifies the payment, then opens the order page', async () => {
+    writeBag([{ variantId: 'pdf', quantity: 1 }])
+    const payment = { keyId: 'rzp_test_abc', razorpayOrderId: 'order_Abc', amount: 180000, currency: 'INR' }
+    checkoutReply = { status: 201, body: { code: 'PS-1042', token: 'tok_private', payment } }
+    const response = { razorpay_order_id: 'order_Abc', razorpay_payment_id: 'pay_X1', razorpay_signature: 'f'.repeat(64) }
+    payWithRazorpay.mockResolvedValue({ kind: 'paid', response })
+    renderForm()
+    await screen.findByText('Kids Workbook')
+    fillDetails(false)
+    fireEvent.click(screen.getByRole('button', { name: w.placeOrder }))
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/en/order/tok_private'))
+    expect(payWithRazorpay).toHaveBeenCalledWith({ ...payment, code: 'PS-1042', prefill: { name: 'Priya Raman', email: 'priya@example.com', contact: '9876543210' } })
+    expect(verified).toEqual(response)
+    expect(readBag()).toEqual([])
+  })
+
+  it('closing the Razorpay popup still leads to the order page (it offers "Pay now")', async () => {
+    writeBag([{ variantId: 'pdf', quantity: 1 }])
+    checkoutReply = { status: 201, body: { code: 'PS-1042', token: 'tok_private', payment: { keyId: 'k', razorpayOrderId: 'order_Abc', amount: 180000, currency: 'INR' } } }
+    payWithRazorpay.mockResolvedValue({ kind: 'dismissed' })
+    renderForm()
+    await screen.findByText('Kids Workbook')
+    fillDetails(false)
+    fireEvent.click(screen.getByRole('button', { name: w.placeOrder }))
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/en/order/tok_private'))
+    expect(verified).toBeNull()
   })
 
   it('marks the fields the server refused and keeps the bag', async () => {

@@ -12,6 +12,7 @@ import { readBag, writeBag } from '@/lib/bag/browser'
 import type { Format, Style } from '@/lib/catalogue/buy-box'
 import type { Quote } from '@/lib/checkout/price'
 import type { Locale } from '@/lib/i18n'
+import { payWithRazorpay } from '@/lib/payments/checkout-js'
 
 type Words = Copy['checkout'] & { formats: Record<Format, string>; styles: Record<Style, string> }
 type Props = { lang: Locale; words: Words; states: readonly string[]; options: { online: boolean; whatsapp: boolean } }
@@ -70,7 +71,23 @@ export function CheckoutForm({ lang, words, states, options }: Props) {
     setBad([])
     try {
       const res = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
-      const data = (await res.json()) as { token?: string; error?: string; fields?: string[] }
+      const data = (await res.json()) as {
+        code?: string
+        token?: string
+        error?: string
+        fields?: string[]
+        payment?: { keyId: string; razorpayOrderId: string; amount: number; currency: string } | null
+      }
+      // Pay online: the order is saved; Razorpay's popup takes the payment, then the server checks it.
+      if (res.status === 201 && data.token && data.code && data.payment) {
+        writeBag([])
+        const prefill = { name: body.name, email: body.email, contact: body.phone }
+        const result = await payWithRazorpay({ ...data.payment, code: data.code, prefill }).catch(() => ({ kind: 'dismissed' as const }))
+        if (result.kind === 'paid') {
+          await fetch('/api/payments/razorpay/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(result.response) }).catch(() => null)
+        }
+        return router.push(`/${lang}/order/${data.token}`) // paid, still confirming, or "Pay now"
+      }
       // Saved (201), or saved but Razorpay could not start (502): either way the order page takes over.
       if ((res.status === 201 || res.status === 502) && data.token) {
         writeBag([])
