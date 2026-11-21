@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-029 · Vercel connects through Supabase's transaction pooler · 2026-11-21
+Decided: Vercel's `DATABASE_URL` uses Supabase's transaction pooler (port 6543). Local `.env.local` keeps the session pooler (port 5432), which dev "push" mode and migrations need. The duplicate Vercel project `passionscribbles` was deleted; `passionscribbles-32f9` is the only one. The human made both changes in Vercel.
+Why: On the session pooler every Vercel function instance kept its connections open, and with two projects deploying the 15 slots filled: Supabase logged EMAXCONNSESSION, /api/health answered 503 and /en/workbooks 500. The transaction pooler lends a connection only while a query runs.
+Not chosen: capping Payload's pool size in code (not needed once the pooler changed; revisit if errors return); a paid Supabase plan for more connections.
+Who: user
+
 ## D-028 · Commits in this repo are authored as MaimoonPrince · 2026-11-21
 Decided: This repository's local git config authors commits as MaimoonPrince with GitHub's private noreply address (no real email in the history). Commits up to 0fc4557 stay authored as Techmyst; pushed history is never rewritten.
 Why: Vercel's free (Hobby) plan deploys only commits whose author is the account owner; commits authored as Techmyst were refused ("failure", with an invite to a paid team).

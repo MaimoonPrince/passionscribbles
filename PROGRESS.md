@@ -23,7 +23,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 ## Build checklist (docs/03; phases 3, 8 and 9 are replaced by the redesign)
 
 - [x] 0. Setup (GitHub repo private, CI green on GitHub; Vercel preview live, see phase 1 step 10)
-- [~] 1. Walking skeleton: steps 1–7 and 9 done; step 8 (Sentry) built but not committed; step 10 (Vercel preview) done 21 Nov 2026: https://passionscribbles-32f9.vercel.app (Mumbai region, same Supabase database as local dev; checked: pages 200, /api/health ok, anonymous Users/Home/Settings/Handwriting reads 403, headers present). Every *.vercel.app address sends `X-Robots-Tag: noindex, nofollow`; the real domain never does
+- [~] 1. Walking skeleton: steps 1–7 and 9 done; step 8 (Sentry) built but not committed; step 10 (Vercel preview) done 21 Nov 2026: https://passionscribbles-32f9.vercel.app (Mumbai region, same Supabase database as local dev; checked: pages 200, /api/health ok, anonymous Users/Home/Settings/Handwriting reads 403, headers present). Every *.vercel.app address sends `X-Robots-Tag: noindex, nofollow`; the real domain never does. Vercel uses the Supabase transaction pooler (port 6543, D-029); the duplicate Vercel project is deleted
 - [ ] 2. Content model and admin
 - [ ] 4. Shop and Razorpay 🔴 (order flow changed by D-016; built as R5)
 - [ ] 5. PDF workbooks 🔴
@@ -74,8 +74,6 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Follow-ups noticed (not done)
 
-- There are two Vercel projects on the same repo (passionscribbles and passionscribbles-32f9); the human deletes the one not serving passionscribbles-32f9.vercel.app so each push builds once.
-
 - The Vercel site and local `pnpm dev` share one Supabase database (the real one). Before launch, give production its own database and switch to migrations (see the push-mode note below).
 - Anyone you share the Vercel link with sees placeholder content; that is expected for now.
 
@@ -98,6 +96,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 | Date | Phase / step | What happened | Checks run | Commit |
 |---|---|---|---|---|
+| 2026-11-21 | Phase 1 step 10 | Vercel preview live; noindex on *.vercel.app; commits authored as MaimoonPrince; database connection limit fixed by the transaction pooler | `pnpm check`, live page/health/header/403 probes, Supabase pooler logs | 6eaac84…(this commit) |
 | 2026-11-20 | R4 | Home global, home sections, Lite mode, motion maths, scroll motion, Lenis, tab pill, before/after slider | `pnpm check` (208 tests), clean-worktree build, first-load JS measured, Lighthouse mobile ×3 (+2 reruns), 360px Tamil, keyboard tabs and slider, `?lite=1` | 3bd7dda…7cc7eb2 |
 | 2026-11-20 | R3 | Localization, catalogue fields, courses/batches, seed, listing, product pages, 308 | `pnpm check` (166 tests), clean-worktree build, live access probes, keyboard, 360/1280px, doubled Tamil, Lighthouse a11y 100 ×5 | 81bd975…35f29a2 |
 | 2026-11-14 | R1 | Tokens, grain, fonts, Settings, i18n routing, shell, placeholder, coming-soon pages | `pnpm check` (85 tests), build, live route/403 checks, 360/1280px, doubled-Tamil test, Lighthouse a11y 100 ×3 | 696eefb…eab5561 |
