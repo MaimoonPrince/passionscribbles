@@ -9,7 +9,7 @@ import { Placeholder } from '@/components/placeholder'
 import { BottomBar } from '@/components/product/bottom-bar'
 import { Segmented } from '@/components/product/segmented'
 import { primaryButton } from '@/components/ui/button-styles'
-import { readBag, writeBag } from '@/lib/bag/browser'
+import { openBagDrawer, readBag, writeBag } from '@/lib/bag/browser'
 import { addLine } from '@/lib/bag/cookie'
 import { defaultChoice, formatsOf, pickVariant, stylesFor, type Format, type Style, type Variant } from '@/lib/catalogue/buy-box'
 import { formatInr } from '@/lib/money'
@@ -43,7 +43,10 @@ export function WorkbookBuyBox({ variants, outOfStock, cover, promises, bagHref,
   function add() {
     if (!variant || outOfStock) return
     const res = addLine(readBag(), variant.id, variant.format)
-    if (res.ok) writeBag(res.lines)
+    if (res.ok) {
+      writeBag(res.lines)
+      openBagDrawer()
+    }
     setStatus(res.ok ? 'added' : 'full')
   }
 

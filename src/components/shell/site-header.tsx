@@ -1,6 +1,7 @@
 import { Menu, ShoppingBag, X } from 'lucide-react'
 import Link from 'next/link'
 
+import { BagCount } from '@/components/bag/bag-count'
 import { LanguageSwitch } from '@/components/shell/language-switch'
 import { quietButton } from '@/components/ui/button-styles'
 import type { Copy } from '@/content/copy'
@@ -54,7 +55,7 @@ export function SiteHeader({ lang, copy, languageNames }: Props) {
             <ShoppingBag aria-hidden className="size-[18px] shrink-0" />
             <span className="max-[420px]:max-w-[3.75rem]">{copy.header.bag}</span>
             <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-pill border border-mist bg-paper px-1.5 text-[0.8125rem] tabular-nums max-[420px]:absolute max-[420px]:-right-1 max-[420px]:-top-1">
-              0<span className="sr-only"> {copy.header.bagCount}</span>
+              <BagCount label={copy.header.bagCount} />
             </span>
           </Link>
 

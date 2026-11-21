@@ -3,6 +3,12 @@ import { BAG_COOKIE, parseBag, serialiseBag, type BagLine } from '@/lib/bag/cook
 // Reading and writing the bag cookie in the browser. Every change fires BAG_EVENT so the header
 // count and the drawer update without a reload.
 export const BAG_EVENT = 'ps-bag-change'
+export const BAG_OPEN_EVENT = 'ps-bag-open'
+
+// Asks the bag drawer (in the page layout) to open, e.g. right after "Add to bag".
+export const openBagDrawer = (): void => {
+  window.dispatchEvent(new Event(BAG_OPEN_EVENT))
+}
 const THIRTY_DAYS = 60 * 60 * 24 * 30
 
 export function readBag(): BagLine[] {

@@ -4,6 +4,7 @@ import React from 'react'
 
 import '../globals.css'
 
+import { BagDrawer } from '@/components/bag/bag-drawer'
 import { SiteFooter } from '@/components/shell/site-footer'
 import { SiteHeader } from '@/components/shell/site-header'
 import { SmoothScroll } from '@/components/shell/smooth-scroll'
@@ -48,6 +49,7 @@ export default async function LangLayout({ children, params }: Props) {
           {children}
         </main>
         <SiteFooter lang={lang} copy={copy} languageNames={languageNames} settings={settings} />
+        <BagDrawer lang={lang} words={{ ...copy.bag, formats: copy.product.formats, styles: copy.card.styles }} />
         <SmoothScroll />
       </body>
     </html>
