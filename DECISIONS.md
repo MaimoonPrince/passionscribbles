@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-038 · Row level security on every table · 2026-11-23
+Decided: Every table Payload builds has Postgres row level security switched on with no policies. A Payload `afterSchemaInit` hook (`src/lib/db-rls.ts`) marks each table, so dev push mode keeps it on and migrations include it (`20261123_161722_enable_rls`). CI fails if any table on the migrated empty database lacks it. Applied to the shared Supabase database through push mode on 23 Nov 2026: 48 of 48 tables; Supabase's REST API with the publishable key now returns nothing (it returned the staff user row before).
+Why: Supabase's public data API reaches the `public` schema through the `anon` and `authenticated` roles, which held full rights on every table. Supabase's own `ensure_rls` trigger switched RLS on at table creation, but push mode switched it off again because our schema didn't declare it. Payload connects as the tables' owner with BYPASSRLS, so it is unaffected.
+Not chosen: RLS policies (nothing should use Supabase's API); revoking `anon` grants in a migration (those roles exist only on Supabase, so CI's plain Postgres would fail); moving local dev off push mode (D-031).
+Who: user approved the plan (23 Nov 2026)
+
 ## D-037 · "Find my order" gives fresh links · 2026-11-22
 Decided: `/[lang]/orders/find` asks for the email used at checkout and always answers the same way. After the reply, the ten most recent orders for that email each get a new private link token (only its hash is stored, so the old link stops working) and the links go out in one email. Limited to 5 requests an hour per visitor and 3 per email (counted by a keyed hash of the email).
 Why: The order link can't be re-sent as it was, because only its hash is kept (D-007's rule, kept by D-010). The same reply and the after-the-reply work keep anyone from learning whether an email has ordered here.

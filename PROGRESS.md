@@ -47,7 +47,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Next step
 
-- Human: `git push` main, then tell the AI how GitHub CI went (or paste the failing lines). This is the first run of the R5 integration tests, the Playwright tests for both payment paths and the migrations on an empty database; expect a small fix or two.
+- Done 23 Nov 2026: R5 pushed, GitHub CI green (check and e2e), Vercel deployed 90b2731.
 - Human: Razorpay test mode (see Waiting on the human), then place a test order on the preview with Razorpay's test card or UPI and check it ends "Paid"; open the WhatsApp button on an Android phone and check the message.
 - Human: scroll the home page on an Android phone (R4 check, unchanged).
 - AI: fix whatever CI finds; then R6 (invoice and labels 🔴) or R2 once the recording arrives.
@@ -83,6 +83,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Follow-ups noticed (not done)
 
+- Optional, human: Supabase → Project Settings → Data API, switch it off (or remove `public` from exposed schemas). The site never uses it; RLS already blocks it (D-038).
 - docs/06 step 6 used to name a free-shipping amount and a dispatch time in Settings; neither exists yet. Build them (or drop them from docs/06) by R7.
 - `checkout-form.tsx` is 166 lines (guideline ~150); the payment cards could move to their own component.
 - Turnstile on checkout and on "Find my order" (R7, once the Cloudflare account exists): Pay on WhatsApp orders could be spammed and each emails the founder.
@@ -125,6 +126,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 | Date | Phase / step | What happened | Checks run | Commit |
 |---|---|---|---|---|
+| 2026-11-23 | Security | R5 pushed (CI green, Vercel deployed); row level security on all 48 tables (D-038) | `pnpm check` (653 tests), migration reviewed (48 ENABLE only), live SQL count 48/48, anon REST reads empty, live and local pages 200 | 99785c3…(this commit) |
 | 2026-11-22 | R5 | Bag, checkout, Razorpay India, Pay on WhatsApp, order page, staff actions, emails, reconcile job, find my order, Playwright for both paths | `pnpm check` (652 tests) every commit; live route probes on `pnpm dev`; 360 px Tamil for drawer, checkout, find page; CI not yet run | ccc0b22…(this commit) |
 | 2026-11-21 | Phase 1 step 10 | Vercel preview live; noindex on *.vercel.app; commits authored as MaimoonPrince; database connection limit fixed by the transaction pooler | `pnpm check`, live page/health/header/403 probes, Supabase pooler logs | 6eaac84…(this commit) |
 | 2026-11-20 | R4 | Home global, home sections, Lite mode, motion maths, scroll motion, Lenis, tab pill, before/after slider | `pnpm check` (208 tests), clean-worktree build, first-load JS measured, Lighthouse mobile ×3 (+2 reruns), 360px Tamil, keyboard tabs and slider, `?lite=1` | 3bd7dda…7cc7eb2 |
