@@ -61,6 +61,13 @@ jobs:
         run: |
           PGPASSWORD=postgres psql -h localhost -U postgres -c 'CREATE DATABASE ci_migrate'
           DATABASE_URL=postgresql://postgres:postgres@localhost:5432/ci_migrate pnpm payload migrate
+      # Every table must have row level security on, so Supabase's data API can't reach it (D-038).
+      - name: Every table has row level security
+        run: |
+          open=$(PGPASSWORD=postgres psql -h localhost -U postgres -d ci_migrate -tA -c "select count(*) from pg_tables where schemaname='public' and not rowsecurity")
+          total=$(PGPASSWORD=postgres psql -h localhost -U postgres -d ci_migrate -tA -c "select count(*) from pg_tables where schemaname='public'")
+          echo "tables: $total, without RLS: $open"
+          test "$total" -gt 0 && test "$open" -eq 0
       # Integration tests need a database, so they run here on the throwaway one, never on the shared real one.
       - run: pnpm test:int
       - run: pnpm exec playwright install --with-deps chromium
