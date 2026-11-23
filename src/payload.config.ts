@@ -16,6 +16,7 @@ import { Products } from './collections/Products'
 import { Handwriting } from './globals/Handwriting'
 import { Home } from './globals/Home'
 import { Settings } from './globals/Settings'
+import { enableRowLevelSecurity } from './lib/db-rls'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -46,6 +47,7 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
+    afterSchemaInit: [enableRowLevelSecurity],
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
