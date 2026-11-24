@@ -1,7 +1,16 @@
 import type { GlobalConfig } from 'payload'
 
 import { settingsRead, settingsUpdate } from '@/access/settings'
-import { SHIPPING_INDIA_DEFAULT_PAISE, validateHttpsUrl, validatePinCode, validateWhatsappNumber, validateWholePaise } from '@/lib/settings'
+import { INDIAN_STATES } from '@/lib/orders/details'
+import {
+  SHIPPING_INDIA_DEFAULT_PAISE,
+  validateGstin,
+  validateGstOff,
+  validateHttpsUrl,
+  validatePinCode,
+  validateWhatsappNumber,
+  validateWholePaise,
+} from '@/lib/settings'
 
 // Business details for the website, invoices and parcel labels (docs/05 sections 8 and 9; docs/06 step 1).
 // Field help mirrors docs/07-founder-form.md, section A.
@@ -69,6 +78,7 @@ export const Settings: GlobalConfig = {
         { name: 'addressLine1', label: 'FROM address: line 1', type: 'text' },
         { name: 'addressLine2', label: 'FROM address: line 2', type: 'text' },
         { name: 'city', label: 'City', type: 'text' },
+        { name: 'sellerState', label: 'State', type: 'select', options: [...INDIAN_STATES] },
         { name: 'pinCode', label: 'PIN code', type: 'text', validate: validatePinCode },
         { name: 'labelPhone', label: 'Phone printed on parcel labels', type: 'text' },
         {
@@ -76,8 +86,11 @@ export const Settings: GlobalConfig = {
           label: 'GST invoices',
           type: 'checkbox',
           defaultValue: false,
+          validate: validateGstOff,
           admin: { description: 'Leave off. Turn on only after GST registration, with your accountant (D-018).' },
         },
+        // Shown only once GST is on (docs/05 8.4: build the fields now, hidden while off).
+        { name: 'gstin', label: 'GSTIN', type: 'text', validate: validateGstin, admin: { condition: (data) => Boolean(data?.gstEnabled) } },
       ],
     },
   ],

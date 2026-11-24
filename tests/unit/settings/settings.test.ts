@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest'
 
 import { settingsRead, settingsUpdate } from '@/access/settings'
-import { toPublicSettings, validateHttpsUrl, validatePinCode, validateWhatsappNumber, validateWholePaise } from '@/lib/settings'
+import { Products } from '@/collections/Products'
+import { Settings } from '@/globals/Settings'
+import {
+  toPublicSettings,
+  validateGstin,
+  validateGstOff,
+  validateGstRate,
+  validateHsnCode,
+  validateHttpsUrl,
+  validatePinCode,
+  validateWhatsappNumber,
+  validateWholePaise,
+} from '@/lib/settings'
 
 const req = (user: { id: number; role: 'owner' | 'editor' | 'fulfilment' } | null) => ({ req: { user } }) as never
 
@@ -108,3 +120,72 @@ describe('field checks', () => {
     expect(validateWholePaise(value)).toBe(expected)
   })
 })
+
+// GST stays off until tax invoices are built with her accountant (D-018; plan R6 step 3).
+describe('GST fields, hidden while GST is off', () => {
+  it('refuses to switch GST invoices on, because tax invoices are not built yet', () => {
+    expect(validateGstOff(false)).toBe(true)
+    expect(validateGstOff(null)).toBe(true)
+    expect(validateGstOff(true)).toBe('Tax invoices are not built yet. Ask before turning this on.')
+  })
+
+  it.each([
+    ['33ABCDE1234F1Z5', true],
+    ['', true],
+    [null, true],
+    ['33abcde1234f1z5', 'A 15-character GSTIN, e.g. 33ABCDE1234F1Z5'],
+    ['33ABCDE1234F1Z', 'A 15-character GSTIN, e.g. 33ABCDE1234F1Z5'],
+    ['33ABCDE1234F1X5', 'A 15-character GSTIN, e.g. 33ABCDE1234F1Z5'],
+  ])('GSTIN %s', (value, expected) => {
+    expect(validateGstin(value)).toBe(expected)
+  })
+
+  it.each([
+    ['4901', true],
+    ['49011010', true],
+    ['', true],
+    ['490', 'HSN code: 4 to 8 digits'],
+    ['49O1', 'HSN code: 4 to 8 digits'],
+  ])('HSN code %s', (value, expected) => {
+    expect(validateHsnCode(value)).toBe(expected)
+  })
+
+  it.each([
+    [0, true],
+    [5, true],
+    [null, true],
+    [2.5, 'A whole percentage from 0 to 100'],
+    [-1, 'A whole percentage from 0 to 100'],
+    [101, 'A whole percentage from 0 to 100'],
+  ])('GST rate %s', (value, expected) => {
+    expect(validateGstRate(value)).toBe(expected)
+  })
+
+  it('keeps the product GST fields out of admin until GST is built', () => {
+    const variants = Products.fields.find((f) => 'name' in f && f.name === 'variants') as { fields: { name?: string; admin?: { hidden?: boolean } }[] }
+    for (const name of ['hsnCode', 'gstRatePercent']) {
+      expect(variants.fields.find((f) => f.name === name)?.admin?.hidden).toBe(true)
+    }
+  })
+
+  it('shows the GSTIN only while GST is on, and takes the seller state from the list', () => {
+    const fields = JSON.stringify(Settings.fields, (_k, v) => (typeof v === 'function' ? v.toString() : v))
+    expect(fields).toContain('"name":"gstin"')
+    expect(fields).toContain('"name":"sellerState"')
+    const gstin = findField(Settings.fields as AnyField[], 'gstin') as { admin?: { condition?: (data: unknown) => boolean } }
+    expect(gstin.admin?.condition?.({ gstEnabled: false })).toBe(false)
+    expect(gstin.admin?.condition?.({ gstEnabled: true })).toBe(true)
+    const state = findField(Settings.fields as AnyField[], 'sellerState') as { options?: string[] }
+    expect(state.options).toContain('Tamil Nadu')
+  })
+})
+
+type AnyField = { name?: string; fields?: AnyField[] }
+function findField(fields: AnyField[], name: string): AnyField | undefined {
+  for (const f of fields) {
+    if (f.name === name) return f
+    const inner = f.fields && findField(f.fields, name)
+    if (inner) return inner
+  }
+  return undefined
+}

@@ -43,3 +43,17 @@ export const validateHttpsUrl =(v: string | null | undefined): true | string => 
     return 'A full https:// link'
   }
 }
+
+// GST stays off (D-018): the invoice has no tax lines yet, so switching it on would print a wrong
+// invoice. Building tax invoices, with her accountant, is what lifts this check.
+export const validateGstOff = (v: boolean | null | undefined): true | string =>
+  v ? 'Tax invoices are not built yet. Ask before turning this on.' : true
+
+// Two digits for the state, the 10-character PAN, the entity number, "Z", and a check character.
+export const validateGstin = (v: string | null | undefined): true | string =>
+  !v || /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(v) ? true : 'A 15-character GSTIN, e.g. 33ABCDE1234F1Z5'
+
+export const validateHsnCode = (v: string | null | undefined): true | string => (!v || /^\d{4,8}$/.test(v) ? true : 'HSN code: 4 to 8 digits')
+
+export const validateGstRate = (v: number | null | undefined): true | string =>
+  v == null || (Number.isInteger(v) && v >= 0 && v <= 100) ? true : 'A whole percentage from 0 to 100'

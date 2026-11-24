@@ -255,6 +255,8 @@ export interface Product {
      */
     pricePaise: number;
     confirmed?: boolean | null;
+    hsnCode?: string | null;
+    gstRatePercent?: number | null;
     id?: string | null;
   }[];
   updatedAt: string;
@@ -669,6 +671,8 @@ export interface ProductsSelect<T extends boolean = true> {
         sku?: T;
         pricePaise?: T;
         confirmed?: T;
+        hsnCode?: T;
+        gstRatePercent?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -927,12 +931,53 @@ export interface Setting {
   addressLine1?: string | null;
   addressLine2?: string | null;
   city?: string | null;
+  sellerState?:
+    | (
+        | 'Andaman and Nicobar Islands'
+        | 'Andhra Pradesh'
+        | 'Arunachal Pradesh'
+        | 'Assam'
+        | 'Bihar'
+        | 'Chandigarh'
+        | 'Chhattisgarh'
+        | 'Dadra and Nagar Haveli and Daman and Diu'
+        | 'Delhi'
+        | 'Goa'
+        | 'Gujarat'
+        | 'Haryana'
+        | 'Himachal Pradesh'
+        | 'Jammu and Kashmir'
+        | 'Jharkhand'
+        | 'Karnataka'
+        | 'Kerala'
+        | 'Ladakh'
+        | 'Lakshadweep'
+        | 'Madhya Pradesh'
+        | 'Maharashtra'
+        | 'Manipur'
+        | 'Meghalaya'
+        | 'Mizoram'
+        | 'Nagaland'
+        | 'Odisha'
+        | 'Puducherry'
+        | 'Punjab'
+        | 'Rajasthan'
+        | 'Sikkim'
+        | 'Tamil Nadu'
+        | 'Telangana'
+        | 'Tripura'
+        | 'Uttar Pradesh'
+        | 'Uttarakhand'
+        | 'West Bengal'
+      )
+    | null;
   pinCode?: string | null;
   labelPhone?: string | null;
   /**
    * Leave off. Turn on only after GST registration, with your accountant (D-018).
    */
   gstEnabled?: boolean | null;
+  gstin?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1061,9 +1106,11 @@ export interface SettingsSelect<T extends boolean = true> {
   addressLine1?: T;
   addressLine2?: T;
   city?: T;
+  sellerState?: T;
   pinCode?: T;
   labelPhone?: T;
   gstEnabled?: T;
+  gstin?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

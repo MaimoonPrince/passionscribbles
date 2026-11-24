@@ -11,6 +11,7 @@ import {
   publishedField,
   slugField,
 } from '@/collections/shared-fields'
+import { validateGstRate, validateHsnCode } from '@/lib/settings'
 
 const STYLES = [
   { label: 'Straight', value: 'straight' },
@@ -96,6 +97,10 @@ export const Products: CollectionConfig = {
           admin: { description: 'In paise: ₹1,800 = 180000.' },
         },
         { name: 'confirmed', label: 'Price confirmed by Maimoon', type: 'checkbox', defaultValue: false },
+        // For tax invoices later (docs/05 8.4). Hidden until GST invoices are built; then show them
+        // (remove `hidden`) and fill them in with her accountant.
+        { name: 'hsnCode', label: 'HSN code', type: 'text', validate: validateHsnCode, admin: { hidden: true } },
+        { name: 'gstRatePercent', label: 'GST rate (%)', type: 'number', min: 0, max: 100, validate: validateGstRate, admin: { hidden: true } },
       ],
     },
   ],
