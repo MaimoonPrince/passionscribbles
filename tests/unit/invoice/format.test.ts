@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { financialYear, formatInvoiceAmount, formatInvoiceDate, formatInvoiceNumber, INVOICE_PREFIX } from '@/lib/invoice/format'
+import { financialYear, formatInvoiceAmount, formatInvoiceDate, formatInvoiceNumber, formatLabelPhone, INVOICE_PREFIX } from '@/lib/invoice/format'
 
 // Invoice numbers run per Indian financial year (April to March), counted in India's time zone.
 describe('financialYear', () => {
@@ -49,5 +49,16 @@ describe('formatInvoiceAmount', () => {
 
   it('refuses amounts that are not whole paise', () => {
     expect(() => formatInvoiceAmount(10.5)).toThrow()
+  })
+})
+
+describe('formatLabelPhone', () => {
+  it.each([
+    ['919876543210', '+91 98765 43210'],
+    ['971501234567', '+971501234567'],
+    [null, ''],
+    ['', ''],
+  ])('%s → %s', (digits, shown) => {
+    expect(formatLabelPhone(digits)).toBe(shown)
   })
 })

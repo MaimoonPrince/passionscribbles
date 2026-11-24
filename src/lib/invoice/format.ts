@@ -36,3 +36,10 @@ export function formatInvoiceAmount(paise: number): string {
   if (!Number.isSafeInteger(paise)) throw new Error(`Amount must be whole paise, got ${paise}`)
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(paise / 100)
 }
+
+// A phone stored as digits with the country code, as a courier reads it: "+91 98765 43210".
+export function formatLabelPhone(digits: string | null | undefined): string {
+  if (!digits) return ''
+  const india = /^91(\d{5})(\d{5})$/.exec(digits)
+  return india ? `+91 ${india[1]} ${india[2]}` : `+${digits}`
+}
