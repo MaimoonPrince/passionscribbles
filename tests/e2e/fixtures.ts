@@ -16,6 +16,14 @@ export const e2ePdfProduct = {
   pricePaise: 49900, // ₹499
 }
 
+// CI only: a published Privacy page in English and no other language, to check that a Tamil or Hindi
+// page marks the English fallback with lang="en" (R7).
+export const e2ePrivacyTitle = 'E2E Privacy Policy'
+const text = (t: string) => ({ type: 'text', text: t, format: 0, detail: 0, mode: 'normal', style: '', version: 1 })
+const e2ePrivacyBody = {
+  root: { type: 'root', format: '', indent: 0, version: 1, direction: 'ltr', children: [{ type: 'paragraph', format: '', indent: 0, version: 1, direction: 'ltr', textFormat: 0, children: [text('E2E privacy text.')] }] },
+}
+
 // CI only (the throwaway Postgres): a WhatsApp number so "Pay on WhatsApp" is offered, and a staff
 // login for "Mark as paid (UPI)". Test values that exist only in that database, never anywhere real.
 export const e2eWhatsappNumber = '919800000000'
@@ -54,6 +62,8 @@ export default async function globalSetup() {
     await payload.updateGlobal({ slug: 'settings', data: { whatsappNumber: e2eWhatsappNumber }, overrideAccess: true })
     const existing = await payload.find({ collection: 'users', where: { email: { equals: e2eStaff.email } }, overrideAccess: true })
     if (!existing.totalDocs) await payload.create({ collection: 'users', data: { ...e2eStaff, role: 'fulfilment' }, overrideAccess: true })
+    await payload.delete({ collection: 'pages', where: { slug: { equals: 'privacy' } }, overrideAccess: true })
+    await payload.create({ collection: 'pages', locale: 'en', data: { slug: 'privacy', published: true, title: e2ePrivacyTitle, body: e2ePrivacyBody as never }, overrideAccess: true })
   }
   return async () => removeE2eProduct(payload)
 }
