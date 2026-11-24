@@ -78,6 +78,7 @@ export interface Config {
     'invoice-counters': InvoiceCounter;
     pages: Page;
     'consent-records': ConsentRecord;
+    testimonials: Testimonial;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -96,6 +97,7 @@ export interface Config {
     'invoice-counters': InvoiceCountersSelect<false> | InvoiceCountersSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     'consent-records': ConsentRecordsSelect<false> | ConsentRecordsSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -592,6 +594,55 @@ export interface ConsentRecord {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  /**
+   * For you only, e.g. "Grade 4 cursive, Nov 2026". Never shown.
+   */
+  label: string;
+  kind: 'quote' | 'before-after';
+  /**
+   * Exactly as they said it. Shorten only with their agreement.
+   */
+  quote?: string | null;
+  /**
+   * Empty unless the consent covers a name.
+   */
+  firstName?: string | null;
+  /**
+   * e.g. Anna Nagar. Never a street.
+   */
+  area?: string | null;
+  grade?: string | null;
+  course?: (number | null) | Course;
+  product?: (number | null) | Product;
+  /**
+   * 4:3, 1600 × 1200 px. Crop out the child’s name unless the consent covers it.
+   */
+  before?: (number | null) | Media;
+  /**
+   * The same page area and crop as the before photo.
+   */
+  after?: (number | null) | Media;
+  /**
+   * Tick if any photo shows a face. Then the consent must cover a face.
+   */
+  showsFace?: boolean | null;
+  /**
+   * Required to publish. Owner only.
+   */
+  consent?: (number | null) | ConsentRecord;
+  /**
+   * Owner only. Refused without a valid consent record.
+   */
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -657,6 +708,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'consent-records';
         value: number | ConsentRecord;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: number | Testimonial;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -993,6 +1048,27 @@ export interface ConsentRecordsSelect<T extends boolean = true> {
   howGiven?: T;
   evidenceNote?: T;
   withdrawnOn?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  label?: T;
+  kind?: T;
+  quote?: T;
+  firstName?: T;
+  area?: T;
+  grade?: T;
+  course?: T;
+  product?: T;
+  before?: T;
+  after?: T;
+  showsFace?: T;
+  consent?: T;
+  published?: T;
   updatedAt?: T;
   createdAt?: T;
 }

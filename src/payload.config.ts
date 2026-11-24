@@ -13,6 +13,7 @@ import { RateLimits } from './collections/RateLimits'
 import { InvoiceCounters } from './collections/InvoiceCounters'
 import { Pages } from './collections/Pages'
 import { ConsentRecords } from './collections/ConsentRecords'
+import { Testimonials } from './collections/Testimonials'
 import { Batches } from './collections/Batches'
 import { Courses } from './collections/Courses'
 import { Products } from './collections/Products'
@@ -31,7 +32,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Products, Courses, Batches, Media, Orders, PaymentEvents, RateLimits, InvoiceCounters, Pages, ConsentRecords],
+  collections: [Users, Products, Courses, Batches, Media, Orders, PaymentEvents, RateLimits, InvoiceCounters, Pages, ConsentRecords, Testimonials],
   globals: [Settings, Home, Handwriting],
   // Content in English, Tamil and Hindi (docs/05 section 6; docs/06 step 10). Empty Tamil or Hindi
   // falls back to English. Only fields marked `localized: true` have a version per language.
