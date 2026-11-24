@@ -76,6 +76,7 @@ export interface Config {
     'payment-events': PaymentEvent;
     'rate-limits': RateLimit;
     'invoice-counters': InvoiceCounter;
+    pages: Page;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -92,6 +93,7 @@ export interface Config {
     'payment-events': PaymentEventsSelect<false> | PaymentEventsSelect<true>;
     'rate-limits': RateLimitsSelect<false> | RateLimitsSelect<true>;
     'invoice-counters': InvoiceCountersSelect<false> | InvoiceCountersSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -514,6 +516,48 @@ export interface InvoiceCounter {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  slug: 'shipping' | 'refunds' | 'privacy' | 'terms' | 'mp-tutoring-academy' | 'modern-kannamma';
+  /**
+   * Visitors see this only when ticked. Staff always see it.
+   */
+  published?: boolean | null;
+  title: string;
+  /**
+   * The policy in plain words. Have it checked before launch; never paste bank or UPI details here.
+   */
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Shown on its coming-soon page.
+   */
+  sentence?: string | null;
+  /**
+   * e.g. 1.0. Raise it when the meaning changes.
+   */
+  version?: string | null;
+  updatedOn?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -571,6 +615,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'invoice-counters';
         value: number | InvoiceCounter;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -875,6 +923,21 @@ export interface RateLimitsSelect<T extends boolean = true> {
 export interface InvoiceCountersSelect<T extends boolean = true> {
   financialYear?: T;
   lastNumber?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  slug?: T;
+  published?: T;
+  title?: T;
+  body?: T;
+  sentence?: T;
+  version?: T;
+  updatedOn?: T;
   updatedAt?: T;
   createdAt?: T;
 }

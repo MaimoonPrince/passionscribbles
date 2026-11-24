@@ -7,6 +7,7 @@ import * as migration_20261123_161722_enable_rls from './20261123_161722_enable_
 import * as migration_20261124_155203_invoice_counters from './20261124_155203_invoice_counters';
 import * as migration_20261124_155335_settings_products_gst from './20261124_155335_settings_products_gst';
 import * as migration_20261124_155449_orders_invoice from './20261124_155449_orders_invoice';
+import * as migration_20261124_164730_pages from './20261124_164730_pages';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261124_155449_orders_invoice.up,
     down: migration_20261124_155449_orders_invoice.down,
-    name: '20261124_155449_orders_invoice'
+    name: '20261124_155449_orders_invoice',
+  },
+  {
+    up: migration_20261124_164730_pages.up,
+    down: migration_20261124_164730_pages.down,
+    name: '20261124_164730_pages'
   },
 ];
