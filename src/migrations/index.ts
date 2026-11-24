@@ -12,6 +12,7 @@ import * as migration_20261124_165438_consent_records from './20261124_165438_co
 import * as migration_20261124_165632_testimonials from './20261124_165632_testimonials';
 import * as migration_20261124_170159_about from './20261124_170159_about';
 import * as migration_20261124_170450_posts from './20261124_170450_posts';
+import * as migration_20261124_170824_enquiries from './20261124_170824_enquiries';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20261124_170450_posts.up,
     down: migration_20261124_170450_posts.down,
-    name: '20261124_170450_posts'
+    name: '20261124_170450_posts',
+  },
+  {
+    up: migration_20261124_170824_enquiries.up,
+    down: migration_20261124_170824_enquiries.down,
+    name: '20261124_170824_enquiries'
   },
 ];
