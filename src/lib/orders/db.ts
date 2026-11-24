@@ -1,6 +1,8 @@
 import { commitTransaction, createLocalReq, initTransaction, killTransaction, type Payload, type PayloadRequest } from 'payload'
 
 import type { Locale } from '@/lib/i18n'
+import { financialYear, formatInvoiceNumber, INVOICE_PREFIX } from '@/lib/invoice/format'
+import { sellerSnapshot } from '@/lib/invoice/seller'
 import type { ActionDeps, ActionOrder } from '@/lib/orders/actions'
 import { transition, type OrderStatus, type OrderStore, type TransitionResult } from '@/lib/orders/state'
 import type { StatusOrder } from '@/lib/orders/status'
@@ -49,6 +51,18 @@ export async function withOrderTransaction<T>(
         const doc = await payload.findByID({ collection: 'orders', id, depth: 0, overrideAccess: true, req })
         const statusHistory = [...(doc.statusHistory ?? []), { ...entry, by: entry.by == null ? null : Number(entry.by), at: entry.at.toISOString() }]
         await payload.update({ collection: 'orders', id, data: { statusHistory }, depth: 0, overrideAccess: true, req })
+      },
+      // The next number for the year, in one upsert. Its row lock makes a racing payment wait for this
+      // transaction, and a rollback undoes the increment, so numbers are never shared or skipped.
+      async issueInvoice(id, at) {
+        const fy = financialYear(at)
+        const { rows } = await db.execute(sql`
+          INSERT INTO "invoice_counters" ("financial_year", "last_number") VALUES (${fy}, 1)
+          ON CONFLICT ("financial_year") DO UPDATE SET "last_number" = "invoice_counters"."last_number" + 1, "updated_at" = now()
+          RETURNING "last_number"`)
+        const settings = await payload.findGlobal({ slug: 'settings', depth: 0, overrideAccess: true, req })
+        const data = { invoiceNumber: formatInvoiceNumber(INVOICE_PREFIX, fy, Number(rows[0]?.last_number)), invoicedAt: at.toISOString(), invoiceSeller: sellerSnapshot(settings) }
+        await payload.update({ collection: 'orders', id, data, depth: 0, overrideAccess: true, req })
       },
     }
     result = await fn(store, req, (task) => tasks.push(task))

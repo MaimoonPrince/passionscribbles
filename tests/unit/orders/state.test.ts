@@ -28,6 +28,7 @@ function fakeStore(initial: OrderStatus) {
     appendHistory: vi.fn(async (_id, entry) => {
       history.push(entry)
     }),
+    issueInvoice: vi.fn(async () => {}),
   }
   return { store, history, status: () => status }
 }
@@ -58,6 +59,7 @@ describe('transition(): changes the order only through the allowed moves', () =>
     expect(res).toEqual({ ok: false, error: 'not_allowed' })
     expect(store.compareAndSet).not.toHaveBeenCalled()
     expect(store.appendHistory).not.toHaveBeenCalled()
+    expect(store.issueInvoice).not.toHaveBeenCalled()
     expect(onPaid).not.toHaveBeenCalled()
     expect(status()).toBe(from)
   })
@@ -82,6 +84,7 @@ describe('transition(): changes the order only through the allowed moves', () =>
     const res = await transition(store, 7, 'pending', 'paid', { reason: 'late webhook' }, { onPaid, now })
     expect(res).toEqual({ ok: false, error: 'stale' })
     expect(history).toEqual([])
+    expect(store.issueInvoice).not.toHaveBeenCalled()
     expect(onPaid).not.toHaveBeenCalled()
     expect(status()).toBe('paid')
   })
@@ -117,6 +120,46 @@ describe('transition(): fulfilment runs only on pending → paid, exactly once',
     const { store } = fakeStore(from)
     const onPaid = vi.fn()
     await transition(store, 7, from, to, { reason: 'test' }, { onPaid, now })
+    expect(onPaid).not.toHaveBeenCalled()
+  })
+})
+
+// Invoice numbers (docs/05 8.4; plan R6 step 5): given inside the same transaction that marks the
+// order paid, so a rolled-back payment gives its number back and two payments never share one.
+describe('transition(): the invoice number is issued only on pending → paid, exactly once', () => {
+  it('issues the invoice once, with the time of payment, after the history and before fulfilment', async () => {
+    const { store } = fakeStore('pending')
+    const steps: string[] = []
+    vi.mocked(store.appendHistory).mockImplementation(async () => {
+      steps.push('history')
+    })
+    vi.mocked(store.issueInvoice).mockImplementation(async () => {
+      steps.push('invoice')
+    })
+    await transition(store, 7, 'pending', 'paid', { reason: 'webhook' }, { onPaid: async () => void steps.push('onPaid'), now })
+    expect(store.issueInvoice).toHaveBeenCalledTimes(1)
+    expect(store.issueInvoice).toHaveBeenCalledWith(7, at)
+    expect(steps).toEqual(['history', 'invoice', 'onPaid'])
+  })
+
+  it('a replayed or racing pending → paid does not issue a second invoice', async () => {
+    const { store } = fakeStore('pending')
+    await transition(store, 7, 'pending', 'paid', { reason: 'webhook' }, { now })
+    await transition(store, 7, 'pending', 'paid', { reason: 'reconcile' }, { now })
+    expect(store.issueInvoice).toHaveBeenCalledTimes(1)
+  })
+
+  it.each(ALLOWED.filter(([f, t]) => !(f === 'pending' && t === 'paid')))('%s → %s never issues an invoice', async (from, to) => {
+    const { store } = fakeStore(from)
+    await transition(store, 7, from, to, { reason: 'test' }, { now })
+    expect(store.issueInvoice).not.toHaveBeenCalled()
+  })
+
+  it('if issuing the invoice fails, fulfilment does not run (the caller rolls the transaction back)', async () => {
+    const { store } = fakeStore('pending')
+    vi.mocked(store.issueInvoice).mockRejectedValue(new Error('counter missing'))
+    const onPaid = vi.fn()
+    await expect(transition(store, 7, 'pending', 'paid', { reason: 'webhook' }, { onPaid, now })).rejects.toThrow('counter missing')
     expect(onPaid).not.toHaveBeenCalled()
   })
 })

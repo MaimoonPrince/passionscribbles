@@ -28,6 +28,9 @@ export type OrderStore = {
   // Returns true only for the one caller that changed it.
   compareAndSet(orderId: OrderId, from: OrderStatus, to: OrderStatus): Promise<boolean>
   appendHistory(orderId: OrderId, entry: HistoryEntry): Promise<void>
+  // Gives the order the next invoice number for the financial year of `at` (docs/05 8.4). Called only
+  // on pending → paid, in the same transaction, so a rolled-back payment gives its number back.
+  issueInvoice(orderId: OrderId, at: Date): Promise<void>
 }
 
 export type TransitionMeta = { by?: OrderId | null; reason: string }
@@ -51,6 +54,9 @@ export async function transition(
   const at = (hooks.now ?? (() => new Date()))()
   await store.appendHistory(orderId, { from, to, at, by: meta.by ?? null, reason: meta.reason })
 
-  if (from === 'pending' && to === 'paid') await hooks.onPaid?.(orderId)
+  if (from === 'pending' && to === 'paid') {
+    await store.issueInvoice(orderId, at)
+    await hooks.onPaid?.(orderId)
+  }
   return { ok: true }
 }
