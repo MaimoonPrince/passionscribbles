@@ -6,9 +6,10 @@ export type PublicSettings = {
   email: string | null
   instagramUrl: string | null
   youtubeUrl: string | null
+  publicArea: string | null // the area for the Contact page, never the street (docs/05 6.3)
 }
 
-type SettingsLike = Partial<Record<'whatsappNumber' | 'email' | 'instagramUrl' | 'youtubeUrl', string | null>>
+type SettingsLike = Partial<Record<'whatsappNumber' | 'email' | 'instagramUrl' | 'youtubeUrl' | 'publicArea', string | null>>
 
 const orNull = (v: string | null | undefined) => (v && v.trim() ? v.trim() : null)
 
@@ -18,6 +19,7 @@ export function toPublicSettings(doc: SettingsLike): PublicSettings {
     email: orNull(doc.email),
     instagramUrl: orNull(doc.instagramUrl),
     youtubeUrl: orNull(doc.youtubeUrl),
+    publicArea: orNull(doc.publicArea),
   }
 }
 

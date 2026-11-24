@@ -1224,6 +1224,10 @@ export interface Setting {
    */
   whatsappNumber?: string | null;
   email?: string | null;
+  /**
+   * The area only, e.g. "Mogappair, Chennai". Never the street or door number.
+   */
+  publicArea?: string | null;
   instagramUrl?: string | null;
   youtubeUrl?: string | null;
   /**
@@ -1440,6 +1444,7 @@ export interface About {
 export interface SettingsSelect<T extends boolean = true> {
   whatsappNumber?: T;
   email?: T;
+  publicArea?: T;
   instagramUrl?: T;
   youtubeUrl?: T;
   logo?: T;

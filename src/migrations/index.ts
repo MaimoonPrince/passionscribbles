@@ -13,6 +13,7 @@ import * as migration_20261124_165632_testimonials from './20261124_165632_testi
 import * as migration_20261124_170159_about from './20261124_170159_about';
 import * as migration_20261124_170450_posts from './20261124_170450_posts';
 import * as migration_20261124_170824_enquiries from './20261124_170824_enquiries';
+import * as migration_20261124_171131_settings_public_area from './20261124_171131_settings_public_area';
 
 export const migrations = [
   {
@@ -88,6 +89,11 @@ export const migrations = [
   {
     up: migration_20261124_170824_enquiries.up,
     down: migration_20261124_170824_enquiries.down,
-    name: '20261124_170824_enquiries'
+    name: '20261124_170824_enquiries',
+  },
+  {
+    up: migration_20261124_171131_settings_public_area.up,
+    down: migration_20261124_171131_settings_public_area.down,
+    name: '20261124_171131_settings_public_area'
   },
 ];

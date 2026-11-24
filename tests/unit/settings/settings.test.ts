@@ -43,6 +43,7 @@ describe('toPublicSettings: what the website may show', () => {
     email: 'hello@example.com',
     instagramUrl: 'https://instagram.com/passion_scribbles',
     youtubeUrl: '',
+    publicArea: 'Anna Nagar West',
     sellerName: 'Seller',
     addressLine1: 'Door 1, Street',
     addressLine2: 'Mogappair West',
@@ -55,12 +56,13 @@ describe('toPublicSettings: what the website may show', () => {
     orderAlertEmail: 'alerts@example.com',
   }
 
-  it('keeps only the WhatsApp number, email and social links', () => {
+  it('keeps only the WhatsApp number, email, social links and the public area', () => {
     expect(toPublicSettings(full)).toEqual({
       whatsappNumber: '919800000000',
       email: 'hello@example.com',
       instagramUrl: 'https://instagram.com/passion_scribbles',
       youtubeUrl: null,
+      publicArea: 'Anna Nagar West',
     })
   })
 
@@ -72,7 +74,7 @@ describe('toPublicSettings: what the website may show', () => {
   })
 
   it('turns empty or missing values into null so the page can hide them', () => {
-    expect(toPublicSettings({})).toEqual({ whatsappNumber: null, email: null, instagramUrl: null, youtubeUrl: null })
+    expect(toPublicSettings({})).toEqual({ whatsappNumber: null, email: null, instagramUrl: null, youtubeUrl: null, publicArea: null })
   })
 })
 

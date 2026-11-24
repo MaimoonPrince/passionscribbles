@@ -32,6 +32,13 @@ export const Settings: GlobalConfig = {
           admin: { description: 'Digits only, with the country code (e.g. 919876543210). Leave empty to hide every WhatsApp button.' },
         },
         { name: 'email', label: 'Email customers can write to', type: 'email' },
+        {
+          name: 'publicArea',
+          label: 'Area shown on the Contact page',
+          type: 'text',
+          maxLength: 60,
+          admin: { description: 'The area only, e.g. "Mogappair, Chennai". Never the street or door number.' },
+        },
         { name: 'instagramUrl', label: 'Instagram link', type: 'text', validate: validateHttpsUrl },
         { name: 'youtubeUrl', label: 'YouTube link', type: 'text', validate: validateHttpsUrl },
         {
