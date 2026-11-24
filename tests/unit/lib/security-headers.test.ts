@@ -43,6 +43,14 @@ describe('security headers', () => {
     expect(csp).not.toContain('*.razorpay.com')
   })
 
+  it('allows Cloudflare Turnstile on the contact form: its script and its challenge frame, nothing wider', () => {
+    const csp = get('Content-Security-Policy-Report-Only') ?? ''
+    const directive = (name: string) => csp.split('; ').find((d) => d.startsWith(`${name} `)) ?? ''
+    expect(directive('script-src')).toContain('https://challenges.cloudflare.com')
+    expect(directive('frame-src')).toContain('https://challenges.cloudflare.com')
+    expect(csp).not.toContain('*.cloudflare.com')
+  })
+
   it('never allows eval outside local development', () => {
     expect(get('Content-Security-Policy-Report-Only')).not.toContain('unsafe-eval')
   })

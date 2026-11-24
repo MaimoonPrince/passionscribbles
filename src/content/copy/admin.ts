@@ -44,5 +44,8 @@ export const adminCopy = {
     paidIntro: 'This order was paid online through Razorpay.',
     choices: { online: 'Pay online', whatsapp: 'Pay on WhatsApp' },
     openInAdmin: 'Open it in admin:',
+    enquirySubject: 'New enquiry · {kind}',
+    enquiryIntro: 'A new message arrived through the contact form. Read and answer it in admin:',
+    enquiryKinds: { general: 'General', course: 'A course', workbook: 'A workbook', school: 'For a school', other: 'Something else' } as Record<string, string>,
   },
 }
