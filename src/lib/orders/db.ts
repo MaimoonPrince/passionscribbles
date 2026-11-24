@@ -126,6 +126,7 @@ export async function findOrderByTokenHash(payload: Payload, hash: string): Prom
     subtotalPaise: o.subtotalPaise ?? 0,
     shippingPaise: o.shippingPaise ?? 0,
     totalPaise: o.totalPaise ?? 0,
+    hasInvoice: Boolean(o.invoiceNumber),
   }
 }
 

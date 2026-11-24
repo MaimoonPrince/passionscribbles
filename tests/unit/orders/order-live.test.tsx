@@ -22,6 +22,7 @@ const pendingOnline: PublicOrder = {
   subtotalPaise: 180000,
   shippingPaise: 18000,
   totalPaise: 198000,
+  hasInvoice: false,
   payment,
 }
 const links = { upi: 'https://wa.me/919800000000?text=upi', paid: 'https://wa.me/919800000000?text=paid' }

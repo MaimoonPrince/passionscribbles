@@ -18,6 +18,7 @@ const order: PublicOrder = {
   subtotalPaise: 180000,
   shippingPaise: 18000,
   totalPaise: 198000,
+  hasInvoice: false,
   payment: null,
 }
 const links = { upi: 'https://wa.me/919800000000?text=upi', paid: 'https://wa.me/919800000000?text=paid' }
@@ -67,5 +68,15 @@ describe('OrderView (docs/05 8.1, 8.2)', () => {
   it('reminds the buyer the link is private', () => {
     render(<OrderView order={order} words={words} whatsapp={links} />)
     expect(screen.getByText(w.privateLink)).toBeTruthy()
+  })
+})
+
+describe('OrderView: the invoice link', () => {
+  it('shows "View invoice" only once the order has an invoice', () => {
+    const href = '/en/order/tok/invoice'
+    const { rerender } = render(<OrderView order={order} words={words} whatsapp={links} invoiceHref={href} />)
+    expect(screen.queryByRole('link', { name: w.viewInvoice })).toBeNull()
+    rerender(<OrderView order={{ ...order, status: 'paid', hasInvoice: true }} words={words} whatsapp={links} invoiceHref={href} />)
+    expect(screen.getByRole('link', { name: w.viewInvoice }).getAttribute('href')).toBe(href)
   })
 })

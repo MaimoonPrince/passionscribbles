@@ -22,6 +22,7 @@ export type StatusOrder = {
   subtotalPaise: number
   shippingPaise: number
   totalPaise: number
+  hasInvoice: boolean // the order page shows "View invoice"; the number itself stays on the invoice
 }
 type Payment = { keyId: string; razorpayOrderId: string; amount: number; currency: string }
 export type PublicOrder = Omit<StatusOrder, 'id' | 'providerOrderId'> & { payment: Payment | null }
@@ -49,6 +50,7 @@ export function toPublicOrder(o: StatusOrder, keyId: string | null): PublicOrder
     subtotalPaise: o.subtotalPaise,
     shippingPaise: o.shippingPaise,
     totalPaise: o.totalPaise,
+    hasInvoice: o.hasInvoice,
     payment: payable ? { keyId, razorpayOrderId: o.providerOrderId!, amount: o.totalPaise, currency: o.currency } : null,
   }
 }

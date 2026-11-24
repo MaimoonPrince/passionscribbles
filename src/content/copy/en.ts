@@ -214,6 +214,10 @@ export const en = {
     slow: 'Still confirming. This page updates by itself, or refresh it in a minute.',
     payFailed: "We couldn't open the payment. Please try again.",
     privateLink: "Bookmark this page to come back to your order. Its link is private to you, so please don't share it.",
+    viewInvoice: 'View and print your invoice',
+    invoicePrint: 'Print or save as PDF',
+    invoiceHint: 'For a paper copy, print on A4 at 100% (Actual size).',
+    invoiceTooMany: 'Too many requests. Please try again in a few minutes.',
   },
   email: {
     savedSubject: 'Your order {code}',

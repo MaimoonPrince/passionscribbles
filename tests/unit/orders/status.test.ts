@@ -15,6 +15,7 @@ const base: StatusOrder = {
   subtotalPaise: 180000,
   shippingPaise: 18000,
   totalPaise: 198000,
+  hasInvoice: false,
 }
 // What the database row also holds, which the page must never get.
 const privateFields = { name: 'Priya Raman', phone: '919876543210', email: 'priya@example.com', address: { line1: 'No. 12', city: 'Chennai', pin: '600037' }, accessTokenHash: hashToken(TOKEN) }
@@ -49,6 +50,7 @@ describe('POST /api/orders/status (the order page asks with its token)', () => {
         subtotalPaise: 180000,
         shippingPaise: 18000,
         totalPaise: 198000,
+        hasInvoice: false,
         payment: null,
       },
     })
@@ -110,5 +112,13 @@ describe('POST /api/orders/status (the order page asks with its token)', () => {
     const d = deps(base, { rateLimit: vi.fn(async () => ({ ok: false as const, retryAfterSeconds: 30 })) })
     expect((await handleOrderStatus({ token: TOKEN }, d)).status).toBe(429)
     expect(d.findByTokenHash).not.toHaveBeenCalled()
+  })
+})
+
+describe('the order page learns whether an invoice exists, and nothing more about it', () => {
+  it('says hasInvoice once the order is paid and invoiced', async () => {
+    const res = await json(await handleOrderStatus({ token: TOKEN }, deps({ ...base, status: 'paid', hasInvoice: true })))
+    expect(res.body.hasInvoice).toBe(true)
+    expect(JSON.stringify(res.body)).not.toMatch(/PS\/\d\d-\d\d/)
   })
 })
