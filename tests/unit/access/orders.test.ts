@@ -54,3 +54,30 @@ describe('orders access', () => {
     for (const user of everyone) expect(field.access?.read?.(req(user))).toBe(false)
   })
 })
+
+// Invoice fields (plan R6 step 4): set only inside the paid transaction, never through the API.
+type AnyField = { name?: string; fields?: AnyField[]; access?: { create?: FieldAccess; update?: FieldAccess; read?: FieldAccess } }
+const allFields = (fields: AnyField[]): AnyField[] => fields.flatMap((f) => (f.name ? [f] : allFields(f.fields ?? [])))
+
+describe('invoice fields on orders', () => {
+  const fields = allFields(Orders.fields as AnyField[])
+  const field = (name: string) => fields.find((f) => f.name === name)
+
+  it.each(['invoiceNumber', 'invoicedAt', 'invoiceSeller', 'invoiceTokenHash'])('%s cannot be written by anyone, even if collection access changed', (name) => {
+    const access = field(name)?.access
+    expect(access, name).toBeDefined()
+    for (const user of everyone) {
+      expect(access?.create?.(req(user))).toBe(false)
+      expect(access?.update?.(req(user))).toBe(false)
+    }
+  })
+
+  it('the invoice link hash is never readable through the API, not even by the owner', () => {
+    for (const user of everyone) expect(field('invoiceTokenHash')?.access?.read?.(req(user))).toBe(false)
+  })
+
+  it('an invoice number can belong to one order only', () => {
+    expect((field('invoiceNumber') as { unique?: boolean }).unique).toBe(true)
+    expect((field('invoiceTokenHash') as { unique?: boolean }).unique).toBe(true)
+  })
+})

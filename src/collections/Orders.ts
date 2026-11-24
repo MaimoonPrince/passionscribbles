@@ -86,6 +86,24 @@ export const Orders: CollectionConfig = {
       ],
     },
     {
+      type: 'collapsible',
+      label: 'Invoice',
+      // Set once, inside the transaction that marks the order paid (src/lib/orders/db.ts; plan R6).
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'invoiceNumber', label: 'Invoice number', type: 'text', unique: true, index: true, access: locked, admin: { description: 'e.g. PS/26-27/0001. Given when the order is paid.' } },
+            { name: 'invoicedAt', label: 'Invoice date', type: 'date', access: locked, admin: { date: { pickerAppearance: 'dayAndTime' } } },
+          ],
+        },
+        // The seller details printed on this invoice, copied from Settings at payment so later edits never change it.
+        { name: 'invoiceSeller', label: 'Seller on this invoice', type: 'json', access: locked },
+      ],
+    },
+    // SHA-256 of the private invoice-link token (emailed at payment, renewed by "Send invoice on WhatsApp").
+    { name: 'invoiceTokenHash', type: 'text', unique: true, index: true, hidden: true, access: { read: noOne, ...locked } },
+    {
       name: 'statusHistory',
       label: 'Status history',
       type: 'array',

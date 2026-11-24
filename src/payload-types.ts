@@ -440,6 +440,21 @@ export interface Order {
   trackingNumber?: string | null;
   shippedAt?: string | null;
   deliveredAt?: string | null;
+  /**
+   * e.g. PS/26-27/0001. Given when the order is paid.
+   */
+  invoiceNumber?: string | null;
+  invoicedAt?: string | null;
+  invoiceSeller?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  invoiceTokenHash?: string | null;
   statusHistory?:
     | {
         from?: string | null;
@@ -811,6 +826,10 @@ export interface OrdersSelect<T extends boolean = true> {
   trackingNumber?: T;
   shippedAt?: T;
   deliveredAt?: T;
+  invoiceNumber?: T;
+  invoicedAt?: T;
+  invoiceSeller?: T;
+  invoiceTokenHash?: T;
   statusHistory?:
     | T
     | {

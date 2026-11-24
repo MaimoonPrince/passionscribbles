@@ -6,6 +6,7 @@ import * as migration_20261121_165909_rate_limits from './20261121_165909_rate_l
 import * as migration_20261123_161722_enable_rls from './20261123_161722_enable_rls';
 import * as migration_20261124_155203_invoice_counters from './20261124_155203_invoice_counters';
 import * as migration_20261124_155335_settings_products_gst from './20261124_155335_settings_products_gst';
+import * as migration_20261124_155449_orders_invoice from './20261124_155449_orders_invoice';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261124_155335_settings_products_gst.up,
     down: migration_20261124_155335_settings_products_gst.down,
-    name: '20261124_155335_settings_products_gst'
+    name: '20261124_155335_settings_products_gst',
+  },
+  {
+    up: migration_20261124_155449_orders_invoice.up,
+    down: migration_20261124_155449_orders_invoice.down,
+    name: '20261124_155449_orders_invoice'
   },
 ];
