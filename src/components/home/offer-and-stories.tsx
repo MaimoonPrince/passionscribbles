@@ -1,8 +1,11 @@
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
+import { StoryCard } from '@/components/content/testimonial-views'
 import { primaryButton } from '@/components/ui/button-styles'
 import type { Copy } from '@/content/copy'
+import type { PublicTestimonial } from '@/lib/content/testimonials'
+import type { Locale } from '@/lib/i18n'
 
 import { h2, wrap } from './styles'
 
@@ -44,14 +47,19 @@ export function FeaturedOffer({ lang, offer }: { lang: string; offer: Offer | nu
 }
 
 // Student stories (6.2 item 6): the one dark slab, pulled 32px over the section above. Only
-// testimonials with a consent record may render (R7); until then, clearly marked placeholders.
-export function StoriesSlab({ copy }: { copy: Copy }) {
+// testimonials that passed the consent check render (src/lib/content/testimonials.ts); until there
+// are any, clearly marked placeholders.
+export function StoriesSlab({ copy, lang, stories }: { copy: Copy; lang: Locale; stories: PublicTestimonial[] }) {
+  const real = stories.filter((s) => s.quote)
   return (
     <section data-section className="relative -mt-8 rounded-t-card bg-slate pb-[88px] pt-16 text-paper">
       <div className={wrap}>
         <h2 className={`${h2} mb-8 !text-paper`}>{copy.home.storiesHeading}</h2>
         <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-color:var(--color-mist)_var(--color-slate)] [scrollbar-width:thin]">
-          {[0, 1, 2, 3].map((i) => (
+          {real.map((t) => (
+            <StoryCard key={t.id} t={t} lang={lang} />
+          ))}
+          {!real.length && [0, 1, 2, 3].map((i) => (
             <figure key={i} className="flex w-[min(340px,82vw)] shrink-0 snap-start flex-col gap-4 rounded-card bg-paper-2 p-6 text-ink">
               <blockquote className="text-lg font-medium">
                 {copy.home.storyPlaceholder} <span className="text-[0.8125rem] font-semibold text-storm">{copy.card.toConfirm}</span>

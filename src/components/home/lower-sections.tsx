@@ -2,31 +2,29 @@ import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { PairSlider, PlaceholderPair } from '@/components/content/testimonial-views'
 import { Placeholder } from '@/components/placeholder'
 import { quietButton } from '@/components/ui/button-styles'
 import type { Copy } from '@/content/copy'
+import type { PublicTestimonial } from '@/lib/content/testimonials'
 
-import { BeforeAfter } from './before-after'
 import { h2, section, wrap } from './styles'
 
 // Items 7, 8, 9 and 11 of docs/05 section 6.2. Server components, still by default.
 
-// 7 · Before/after wall: 2 columns on phones, 3 from 1024px, each a slider. Real pairs (with consent)
-// arrive in R7; until then both sides are placeholders.
-export function BeforeAfterWall({ copy }: { copy: Copy }) {
+// 7 · Before/after wall: 2 columns on phones, 3 from 1024px, each a slider. Real pairs (with consent),
+// up to six; until there are any, both sides are placeholders.
+export function BeforeAfterWall({ copy, pairs }: { copy: Copy; pairs: PublicTestimonial[] }) {
+  const real = pairs.filter((t) => t.before && t.after).slice(0, 6)
   return (
     <section data-section className={section}>
       <div className={wrap}>
         <h2 className={`${h2} mb-8`}>{copy.home.wallHeading}</h2>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-5">
-          {Array.from({ length: 6 }, (_, i) => (
-            <BeforeAfter
-              key={i}
-              label={copy.home.compareLabel}
-              before={<Placeholder label={copy.home.before} ratio="4:3" className="size-full" />}
-              after={<Placeholder label={copy.home.after} ratio="4:3" className="size-full items-start justify-end" />}
-            />
+          {real.map((t) => (
+            <PairSlider key={t.id} t={t} copy={copy} />
           ))}
+          {!real.length && Array.from({ length: 6 }, (_, i) => <PlaceholderPair key={i} copy={copy} />)}
         </div>
       </div>
     </section>

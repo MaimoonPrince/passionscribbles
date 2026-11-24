@@ -57,6 +57,13 @@ export const en = {
     updated: 'Updated {date}',
     version: 'Version {version}',
   },
+  results: {
+    title: 'Student results',
+    intro: 'Handwriting from our students, before and after, shared with their families’ permission.',
+    all: 'All',
+    filterLabel: 'Filter by course',
+    storiesHeading: 'In their words',
+  },
   placeholder: {
     workbookCover: 'Workbook cover',
     portrait: 'Portrait of Maimoon',

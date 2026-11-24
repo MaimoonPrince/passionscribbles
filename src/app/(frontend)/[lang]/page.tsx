@@ -10,6 +10,7 @@ import { ProofReel, type ReelTile } from '@/components/home/proof-reel'
 import { Listing } from '@/components/listing/listing'
 import { getCopy } from '@/content/copy'
 import { toImage } from '@/lib/catalogue/load-product'
+import { getPublicTestimonials } from '@/lib/content/testimonials'
 import { getHome } from '@/lib/get-home'
 import { getPublicSettings } from '@/lib/get-public-settings'
 import { isLocale } from '@/lib/i18n'
@@ -21,7 +22,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   const { lang } = await params
   if (!isLocale(lang)) notFound()
   const copy = getCopy(lang)
-  const [home, settings] = await Promise.all([getHome(lang), getPublicSettings()])
+  const [home, settings, testimonials] = await Promise.all([getHome(lang), getPublicSettings(), getPublicTestimonials(lang)])
 
   const tiles: ReelTile[] = (home.proofReel ?? []).flatMap((t) => {
     const img = toImage(t.image)
@@ -38,8 +39,8 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <HomePromise copy={copy} paragraph={home.promise ?? null} reasons={(home.reasons ?? []).map((r) => r.text)} />
       <Listing lang={lang} initial="workbooks" navigate={false} />
       <FeaturedOffer lang={lang} offer={home.offer} />
-      <StoriesSlab copy={copy} />
-      <BeforeAfterWall copy={copy} />
+      <StoriesSlab copy={copy} lang={lang} stories={testimonials} />
+      <BeforeAfterWall copy={copy} pairs={testimonials} />
       <TeacherSection lang={lang} copy={copy} portrait={toImage(home.portrait)} story={home.story ?? null} />
       <PerfectFor lang={lang} copy={copy} columns={columns} />
       <FreeSheet copy={copy} hasSheet={Boolean(home.freeSheet)} />

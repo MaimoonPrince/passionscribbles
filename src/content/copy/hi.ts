@@ -58,6 +58,13 @@ export const hi: Copy = {
     updated: 'अपडेट: {date}',
     version: 'संस्करण {version}',
   },
+  results: {
+    title: 'छात्रों के नतीजे',
+    intro: 'हमारे छात्रों की लिखावट, पहले और बाद में, उनके परिवारों की अनुमति से साझा की गई।',
+    all: 'सभी',
+    filterLabel: 'कोर्स के अनुसार देखें',
+    storiesHeading: 'उनके अपने शब्दों में',
+  },
   placeholder: {
     workbookCover: 'वर्कबुक का कवर',
     portrait: 'मैमून की तस्वीर',
