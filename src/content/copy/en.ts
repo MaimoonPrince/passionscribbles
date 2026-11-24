@@ -185,6 +185,8 @@ export const en = {
     total: 'Total: {total}',
     payUpi: "Payment: I'd like to pay by UPI here.",
     paidOnline: 'Payment: Paid online (Razorpay)',
+    invoiceMessage: 'Hello from Passion Scribbles! Thank you for your order {code}. Here is your invoice (private, please keep it to yourself): {link}',
+    trackingMessage: 'Hello from Passion Scribbles! Your order {code} is on its way. Courier: {courier}. Tracking number: {tracking}.',
   },
   order: {
     title: 'Order {code}',

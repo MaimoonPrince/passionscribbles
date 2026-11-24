@@ -186,6 +186,8 @@ export const ta: Copy = {
     total: 'மொத்தம்: {total}',
     payUpi: 'பணம்: இங்கேயே UPI மூலம் செலுத்த விரும்புகிறேன்.',
     paidOnline: 'பணம்: ஆன்லைனில் செலுத்திவிட்டேன் (Razorpay)',
+    invoiceMessage: 'Passion Scribbles-இலிருந்து வணக்கம்! உங்கள் ஆர்டர் {code}-க்கு நன்றி. உங்கள் விலைப்பட்டியல் (தனிப்பட்டது; யாருடனும் பகிர வேண்டாம்): {link}',
+    trackingMessage: 'Passion Scribbles-இலிருந்து வணக்கம்! உங்கள் ஆர்டர் {code} அனுப்பப்பட்டது. கூரியர்: {courier}. டிராக்கிங் எண்: {tracking}.',
   },
   order: {
     title: 'ஆர்டர் {code}',

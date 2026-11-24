@@ -186,6 +186,8 @@ export const hi: Copy = {
     total: 'कुल: {total}',
     payUpi: 'भुगतान: यहीं UPI से करना है।',
     paidOnline: 'भुगतान: ऑनलाइन हो गया (Razorpay)',
+    invoiceMessage: 'Passion Scribbles की ओर से नमस्ते! आपके ऑर्डर {code} के लिए धन्यवाद। यह रहा आपका इनवॉइस (निजी है, कृपया किसी से साझा न करें): {link}',
+    trackingMessage: 'Passion Scribbles की ओर से नमस्ते! आपका ऑर्डर {code} रास्ते में है। कूरियर: {courier}। ट्रैकिंग नंबर: {tracking}।',
   },
   order: {
     title: 'ऑर्डर {code}',
