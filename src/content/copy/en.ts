@@ -52,6 +52,11 @@ export const en = {
     whatsapp: 'Message us on WhatsApp',
     back: 'Back to Passion Scribbles',
   },
+  policy: {
+    pending: 'This page is being written. [to confirm]',
+    updated: 'Updated {date}',
+    version: 'Version {version}',
+  },
   placeholder: {
     workbookCover: 'Workbook cover',
     portrait: 'Portrait of Maimoon',

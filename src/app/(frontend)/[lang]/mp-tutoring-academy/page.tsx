@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { ComingSoon } from '@/components/shell/coming-soon'
 import { getCopy } from '@/content/copy'
+import { getPage } from '@/lib/content/pages'
 import { getPublicSettings } from '@/lib/get-public-settings'
 import { isLocale } from '@/lib/i18n'
 
@@ -16,13 +17,14 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   if (!isLocale(lang)) notFound()
   const copy = getCopy(lang)
   const { whatsappNumber } = await getPublicSettings()
+  const sentence = (await getPage(lang, 'mp-tutoring-academy'))?.sentence ?? { value: copy.comingSoon.mpTutoringAcademy, lang }
 
   return (
     <ComingSoon
       lang={lang}
       copy={copy}
       name={copy.brands.mpTutoringAcademy}
-      sentence={copy.comingSoon.mpTutoringAcademy}
+      sentence={sentence}
       whatsappNumber={whatsappNumber}
     />
   )

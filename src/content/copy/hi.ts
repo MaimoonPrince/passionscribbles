@@ -53,6 +53,11 @@ export const hi: Copy = {
     whatsapp: 'WhatsApp पर संदेश भेजें',
     back: 'Passion Scribbles पर वापस जाएँ',
   },
+  policy: {
+    pending: 'यह पेज लिखा जा रहा है। [to confirm]',
+    updated: 'अपडेट: {date}',
+    version: 'संस्करण {version}',
+  },
   placeholder: {
     workbookCover: 'वर्कबुक का कवर',
     portrait: 'मैमून की तस्वीर',

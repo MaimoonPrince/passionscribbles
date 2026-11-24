@@ -53,6 +53,11 @@ export const ta: Copy = {
     whatsapp: 'WhatsApp-இல் எங்களுக்குச் செய்தி அனுப்புங்கள்',
     back: 'Passion Scribbles-க்குத் திரும்ப',
   },
+  policy: {
+    pending: 'இந்தப் பக்கம் எழுதப்பட்டு வருகிறது. [to confirm]',
+    updated: 'புதுப்பிக்கப்பட்டது: {date}',
+    version: 'பதிப்பு {version}',
+  },
   placeholder: {
     workbookCover: 'பயிற்சி நூல் அட்டை',
     portrait: 'மைமூனின் படம்',
