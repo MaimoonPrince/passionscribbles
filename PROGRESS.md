@@ -4,7 +4,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Current phase
 
-**Redesign phase R5 (bag, checkout, Razorpay and Pay on WhatsApp 🔴) built, 21–22 Nov 2026: 28 commits, ccc0b22…(this commit). Not yet run on GitHub CI (integration and Playwright tests run only there) and not yet tried with real Razorpay test keys: both wait on the human (see Next step).** R4 still waits on the human's phone scroll test. R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
+**Redesign phase R6 (invoice and parcel labels 🔴) built, 24 Nov 2026: 15 commits, 90b069d…(this commit). Not yet run on GitHub CI (its integration and Playwright tests run only there) and not yet printed on paper: both wait on the human (see Next step).** R5 is pushed and green on CI; its Razorpay test-mode check is postponed to a later combined test. R4 still waits on the human's phone scroll test. R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
 
 `docs/05` replaces the customer-facing design in phases 3, 8 and 9 of `docs/03` and changes the order flow in phase 4. Decisions D-014 to D-021 record what changed.
 
@@ -16,7 +16,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - [x] R3. The listing and product pages (20 Nov 2026): content in en/ta/hi; workbook fields, Courses and Batches with published-only access (reviewed); sample catalogue (`pnpm seed`); card, tabs, /workbooks, /courses; workbook and course pages with sticky buy box, pickers, batch picker, phone bottom bar; 308 from /shop. Keyboard tabs, Tamil at 360px (strings doubled), Lighthouse accessibility 100 on five pages.
 - [~] R4. Home sections and scroll motion (20 Nov 2026): Home global in admin (staff-only); the eleven home sections, still, in the 6.2 order with placeholders and `[to confirm]` where content is missing; Lite mode before first paint; scroll motion (reel by scroll, promise word by word, stacking reasons, section entrances, Lenis, sliding tab pill); before/after slider. Section 14 items 4, 5, 6 checked; item 11 by `?lite=1` and the lite unit tests (the browser can't emulate reduced motion). First-load JS ~145 KB on /en (budget 170). Lighthouse mobile: /en perf 96 a11y 100, /ta perf 90–98 a11y 100, /en/workbooks perf 100 a11y 100. Left: the human scrolls it on a real Android phone.
 - [~] R5. Bag, checkout and the two payment paths 🔴 (21–22 Nov 2026, ccc0b22…this commit). Built: migrations from now on (D-031); the order state machine with compare-and-set and history (D-035); Settings shipping charge (₹180, unconfirmed) and order-alert email; server price and shipping recompute; Orders, PaymentEvents and RateLimits collections with access tests; a Postgres rate limiter (D-033); the bag cookie, drawer, header count and /bag; checkout page and form (English-only name and address, D-034); POST /api/checkout (guest only, no login ever); Razorpay client through fetch with a CI-only fake (D-032); checkout and webhook signatures; verify route; webhook with event-ID dedupe and amount checks; Razorpay popup; the WhatsApp message builder; the order page with status, Pay now and "Confirming…"; staff actions and admin buttons (Mark as paid (UPI), Mark shipped, Mark delivered, Cancel); order emails after commit (Resend through fetch); daily reconcile job; "Find my order" (D-037); Playwright for both paths. `pnpm check`: 652 unit tests. Not yet verified: the CI run (integration tests, Playwright, migrations on an empty database) and the human's test-mode and phone checks below.
-- [ ] R6. Invoice and labels 🔴
+- [~] R6. Invoice and labels 🔴 (24 Nov 2026, 90b069d…this commit). Built: gap-free invoice numbers `PS/26-27/0001` taken in the paid transaction (D-040); seller details frozen at payment; Settings seller state and hidden GST fields, with GST refusing to switch on (D-039); the invoice model (only stored amounts, refuses sums that don't add up); the A4 sheet from the mockup (cut line 197 mm, labels 88 × 76 mm, long addresses step down); the customer invoice page by order or invoice link, rate-limited, "View invoice" on the order page; the invoice email on payment (both paths); the staff print page (Owner, Fulfilment); "Send invoice on WhatsApp" (fresh link, then a real link to tap) and "Send tracking on WhatsApp" in admin (D-041). Checked here: `pnpm check` (825 unit tests) every commit; three migrations read; `pnpm dev` probes (unknown tokens and anonymous staff → 404 with no-referrer and noindex; anonymous or cross-site invoice-link POST → 403); the sheet measured in the browser with sample data (210 × 297 mm, cut line 197.00 mm, boxes 88.00 × 76.00 mm, a usual 5-line address fits at full size). Not yet verified: CI (integration tests for numbering, races, rollback, April boundary, frozen seller, link rotation; Playwright for the measurements and access) and the paper test.
 - [ ] R7. Content pages
 - [ ] R8. Quality gate
 
@@ -37,7 +37,8 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Done recently
 
-- R5 (21–22 Nov 2026), commits ccc0b22…(this commit). CI run and test-mode checks still to do.
+- R6 (24 Nov 2026), commits 90b069d…(this commit). CI run and the paper test still to do.
+- R5 (21–22 Nov 2026), commits ccc0b22…90b2731. Pushed, CI green; Razorpay test-mode checks postponed.
 - R4 (20 Nov 2026), commits 3bd7dda…7cc7eb2 (phone check by the human still to do).
 - R3 (20 Nov 2026), commits 81bd975…35f29a2.
 - R1 (14 Nov 2026), commits 696eefb…eab5561. See the session log.
@@ -47,10 +48,12 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Next step
 
+- Human: push R6 and report CI (check, migrations on an empty database, RLS count, `pnpm test:int`, `pnpm test:e2e`).
+- Human: once CI is green, on the preview (as Fulfilment), print one hard-copy order's sheet on A4 at 100% / Actual size; check the cut line is at 197 mm and each label is 88 × 76 mm with a ruler; cut it; read the TO label at arm's length. Note: every test order paid on the shared database uses up a real invoice number in FY 26-27 (see Follow-ups).
 - Done 23 Nov 2026: R5 pushed, GitHub CI green (check and e2e), Vercel deployed 90b2731.
 - Human: Razorpay test mode (see Waiting on the human), then place a test order on the preview with Razorpay's test card or UPI and check it ends "Paid"; open the WhatsApp button on an Android phone and check the message.
 - Human: scroll the home page on an Android phone (R4 check, unchanged).
-- AI: fix whatever CI finds; then R6 (invoice and labels 🔴) or R2 once the recording arrives.
+- AI: fix whatever CI finds in R6; then R7 (content pages) or R2 once the recording arrives.
 
 ## Waiting on the human
 
@@ -65,7 +68,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - The handwriting recording (send the copied text from the shared recorder); then R2 resumes.
 - Review of the parked recorder code (src/app/(tools), src/app/api/handwriting/save, src/components/handwriting, src/lib/handwriting/save.ts, its test, src/content/copy/tools.ts).
 - A native Tamil reader and a native Hindi reader for `src/content/copy/ta.ts` and `hi.ts` (AI drafts).
-- Fill admin → Settings (WhatsApp number, email, social links, seller name and FROM address) when the founder form comes back.
+- Fill admin → Settings (WhatsApp number, email, social links, seller name, FROM address and its new State field, label phone) when the founder form comes back, and before any real order is paid: invoices freeze the seller details at payment (D-040).
 - Review and commit (or drop) the Sentry step from phase 1: `src/instrumentation.ts`, `src/lib/sentry-scrub.ts`, `tests/unit/lib/sentry-scrub.test.ts`.
 - `git push` for new commits (the AI does not push). The repo is now https://github.com/MaimoonPrince/passionscribbles (D-027); main was pushed up to d5b2e74 on 20 Nov 2026. In this terminal, git may still offer the saved Techmyst login: if a push is refused, run `gh auth setup-git` once while MaimoonPrince is the active `gh` account.
 - Create the first Owner account at http://localhost:3000/admin.
@@ -73,6 +76,9 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - Hosting choice before launch (D-019, to confirm).
 
 ## Waiting on the founder
+
+- R6, for the invoice: the seller name (her own name or "Passion Scribbles"), the FROM address, the label phone and the invoice email (form Q1–Q5); the invoice prefix `PS` and numbering from 0001 in FY 26-27; the thank-you line "Thank you for learning with Passion Scribbles."; whether an English-only invoice is fine. [all to confirm]
+- R6, ask her chartered accountant: how long invoices must be kept, and whether a refund needs a credit note while she is not GST-registered.
 
 - The details form: `docs/07-founder-form.md` (business details, numbers, workbooks, courses, shipping, her words, testimonials with consent, decisions).
 - The handwriting recording (`docs/06`, step 2) and her logo files.
@@ -82,6 +88,14 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - (none)
 
 ## Follow-ups noticed (not done)
+
+- R6: test orders paid on the shared database (local dev and the Vercel preview) take real invoice numbers in FY 26-27. Before launch, production needs its own database (already listed below); otherwise resetting the counter means deleting data, which needs the human's yes.
+- R6: the plan's integration test "a product price change leaves the invoice unchanged" became a unit test: the invoice model takes no product or price input at all (tests/unit/invoice/model.test.ts).
+- R6: eight parallel payments (not ten) in the integration race test, to stay inside the database pool of ten connections.
+- R6: the invoice page sends Next.js's own no-store header for dynamic pages; no extra Cache-Control rule was added (Next.js overrides it on pages). Check the header on the preview.
+- R6: test orders already paid before R6 have no invoice number and are not backfilled; their invoice pages answer 404.
+- R6: the admin buttons were checked by component tests only; nobody has clicked them in a signed-in admin yet (the human, with the Owner or Fulfilment account).
+- R6: the Tamil and Hindi invoice email, "View invoice" and WhatsApp invoice/tracking messages are AI drafts for the native readers.
 
 - Optional, human: Supabase → Project Settings → Data API, switch it off (or remove `public` from exposed schemas). The site never uses it; RLS already blocks it (D-038).
 - docs/06 step 6 used to name a free-shipping amount and a dispatch time in Settings; neither exists yet. Build them (or drop them from docs/06) by R7.
@@ -126,6 +140,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 | Date | Phase / step | What happened | Checks run | Commit |
 |---|---|---|---|---|
+| 2026-11-24 | R6 | Invoice numbers in the paid transaction, frozen seller, hidden GST fields, invoice model, A4 sheet and labels, customer invoice page, invoice email, staff print page, WhatsApp invoice and tracking buttons, Playwright checks | `pnpm check` (825 tests) every commit; migrations read; `pnpm dev` probes; sheet measured in the browser with sample data; clean-worktree `pnpm build`; CI not yet run | 90b069d…(this commit) |
 | 2026-11-23 | Security | R5 pushed (CI green, Vercel deployed); row level security on all 48 tables (D-038) | `pnpm check` (653 tests), migration reviewed (48 ENABLE only), live SQL count 48/48, anon REST reads empty, live and local pages 200 | 99785c3…(this commit) |
 | 2026-11-22 | R5 | Bag, checkout, Razorpay India, Pay on WhatsApp, order page, staff actions, emails, reconcile job, find my order, Playwright for both paths | `pnpm check` (652 tests) every commit; live route probes on `pnpm dev`; 360 px Tamil for drawer, checkout, find page; CI not yet run | ccc0b22…(this commit) |
 | 2026-11-21 | Phase 1 step 10 | Vercel preview live; noindex on *.vercel.app; commits authored as MaimoonPrince; database connection limit fixed by the transaction pooler | `pnpm check`, live page/health/header/403 probes, Supabase pooler logs | 6eaac84…(this commit) |
