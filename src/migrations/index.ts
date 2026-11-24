@@ -4,6 +4,7 @@ import * as migration_20261121_165428_orders from './20261121_165428_orders';
 import * as migration_20261121_165707_payment_events from './20261121_165707_payment_events';
 import * as migration_20261121_165909_rate_limits from './20261121_165909_rate_limits';
 import * as migration_20261123_161722_enable_rls from './20261123_161722_enable_rls';
+import * as migration_20261124_155203_invoice_counters from './20261124_155203_invoice_counters';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261123_161722_enable_rls.up,
     down: migration_20261123_161722_enable_rls.down,
-    name: '20261123_161722_enable_rls'
+    name: '20261123_161722_enable_rls',
+  },
+  {
+    up: migration_20261124_155203_invoice_counters.up,
+    down: migration_20261124_155203_invoice_counters.down,
+    name: '20261124_155203_invoice_counters'
   },
 ];
