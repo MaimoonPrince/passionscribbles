@@ -25,3 +25,7 @@ export function pickLocalized<T>(lang: Locale, own: T | null | undefined, englis
   if (!isBlank(english)) return { value: english as T, lang: 'en' }
   return null
 }
+
+// "24 November 2026" in the page's language, in India's time zone.
+export const formatDateIn = (lang: Locale, iso: string): string =>
+  new Intl.DateTimeFormat(`${lang}-IN`, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(iso))

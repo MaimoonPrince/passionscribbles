@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 
 import type { PageSlug } from '@/collections/Pages'
 import { getCopy } from '@/content/copy'
+import { formatDateIn } from '@/lib/content/localize'
 import { getPage } from '@/lib/content/pages'
 import { isLocale, type Locale } from '@/lib/i18n'
 
@@ -15,9 +16,6 @@ type Props = { params: Promise<{ lang: string }> }
 // Fallback English text carries lang="en" on a Tamil or Hindi page.
 
 const otherLang = (text: { lang: Locale }, page: Locale) => (text.lang === page ? undefined : text.lang)
-
-const dateIn = (lang: Locale, iso: string) =>
-  new Intl.DateTimeFormat(`${lang}-IN`, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(iso))
 
 export function policyMetadata(slug: PolicySlug) {
   return async ({ params }: Props): Promise<Metadata> => {
@@ -42,7 +40,7 @@ export function policyPage(slug: PolicySlug) {
         </h1>
         {(page?.updatedOn || page?.version) && (
           <p className="mb-8 text-sm text-storm">
-            {[page.updatedOn && copy.policy.updated.replace('{date}', dateIn(lang, page.updatedOn)), page.version && copy.policy.version.replace('{version}', page.version)]
+            {[page.updatedOn && copy.policy.updated.replace('{date}', formatDateIn(lang, page.updatedOn)), page.version && copy.policy.version.replace('{version}', page.version)]
               .filter(Boolean)
               .join(' · ')}
           </p>

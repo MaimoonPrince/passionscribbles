@@ -68,6 +68,11 @@ export const en = {
     title: 'About',
     brandsHeading: 'Passion Scribbles and its sister brands',
   },
+  blog: {
+    title: 'Blog',
+    empty: 'The first posts are on their way.',
+    back: 'All posts',
+  },
   placeholder: {
     workbookCover: 'Workbook cover',
     portrait: 'Portrait of Maimoon',

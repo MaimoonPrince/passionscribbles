@@ -69,6 +69,11 @@ export const hi: Copy = {
     title: 'हमारे बारे में',
     brandsHeading: 'Passion Scribbles और उसके साथी ब्रांड',
   },
+  blog: {
+    title: 'ब्लॉग',
+    empty: 'पहली पोस्ट जल्द आ रही हैं।',
+    back: 'सभी पोस्ट',
+  },
   placeholder: {
     workbookCover: 'वर्कबुक का कवर',
     portrait: 'मैमून की तस्वीर',

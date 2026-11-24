@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { isBlank, pickLocalized } from '@/lib/content/localize'
+import { formatDateIn, isBlank, pickLocalized } from '@/lib/content/localize'
 
 // Content in the visitor's language, falling back to English, and saying which one it is, so the page
 // can mark English text with lang="en" on a Tamil or Hindi page (docs/05 R7; plan R7 step 2).
@@ -44,5 +44,12 @@ describe('isBlank', () => {
     [0, false],
   ])('%j → %s', (value, blank) => {
     expect(isBlank(value)).toBe(blank)
+  })
+})
+
+describe('formatDateIn', () => {
+  it('shows the date in India, in the page language', () => {
+    expect(formatDateIn('en', '2026-11-23T20:00:00Z')).toBe('24 November 2026')
+    expect(formatDateIn('ta', '2026-11-24T06:00:00Z')).toContain('2026')
   })
 })

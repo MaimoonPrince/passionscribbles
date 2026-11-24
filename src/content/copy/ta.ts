@@ -69,6 +69,11 @@ export const ta: Copy = {
     title: 'எங்களைப் பற்றி',
     brandsHeading: 'Passion Scribbles மற்றும் அதன் சகோதர நிறுவனங்கள்',
   },
+  blog: {
+    title: 'வலைப்பதிவு',
+    empty: 'முதல் பதிவுகள் விரைவில் வருகின்றன.',
+    back: 'எல்லாப் பதிவுகளும்',
+  },
   placeholder: {
     workbookCover: 'பயிற்சி நூல் அட்டை',
     portrait: 'மைமூனின் படம்',
