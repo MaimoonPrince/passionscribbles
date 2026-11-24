@@ -280,6 +280,9 @@ export interface Product {
  */
 export interface Media {
   id: number;
+  /**
+   * What the photo shows, e.g. "Maimoon Prince at her writing desk". No children’s full names.
+   */
   alt: string;
   updatedAt: string;
   createdAt: string;
@@ -1243,7 +1246,13 @@ export interface Setting {
    * Every new order is emailed here, in case a customer never presses send on WhatsApp. Never shown on the website.
    */
   orderAlertEmail?: string | null;
+  /**
+   * Your name or the business name (form Q1).
+   */
   sellerName?: string | null;
+  /**
+   * Exactly as a courier should read it (form Q2). Printed on invoices and parcel labels only.
+   */
   addressLine1?: string | null;
   addressLine2?: string | null;
   city?: string | null;
@@ -1288,6 +1297,9 @@ export interface Setting {
       )
     | null;
   pinCode?: string | null;
+  /**
+   * Digits with the country code (form Q3).
+   */
   labelPhone?: string | null;
   /**
    * Leave off. Turn on only after GST registration, with your accountant (D-018).

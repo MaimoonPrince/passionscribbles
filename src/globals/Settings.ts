@@ -81,13 +81,13 @@ export const Settings: GlobalConfig = {
       type: 'collapsible',
       label: 'Invoices and parcel labels (never shown on the website)',
       fields: [
-        { name: 'sellerName', label: 'Seller name on invoices', type: 'text' },
-        { name: 'addressLine1', label: 'FROM address: line 1', type: 'text' },
+        { name: 'sellerName', label: 'Seller name on invoices', type: 'text', admin: { description: 'Your name or the business name (form Q1).' } },
+        { name: 'addressLine1', label: 'FROM address: line 1', type: 'text', admin: { description: 'Exactly as a courier should read it (form Q2). Printed on invoices and parcel labels only.' } },
         { name: 'addressLine2', label: 'FROM address: line 2', type: 'text' },
         { name: 'city', label: 'City', type: 'text' },
         { name: 'sellerState', label: 'State', type: 'select', options: [...INDIAN_STATES] },
         { name: 'pinCode', label: 'PIN code', type: 'text', validate: validatePinCode },
-        { name: 'labelPhone', label: 'Phone printed on parcel labels', type: 'text' },
+        { name: 'labelPhone', label: 'Phone printed on parcel labels', type: 'text', admin: { description: 'Digits with the country code (form Q3).' } },
         {
           name: 'gstEnabled',
           label: 'GST invoices',

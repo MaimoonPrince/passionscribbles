@@ -20,9 +20,10 @@ Before launch, run `pnpm launch:check`. It lists every placeholder still live an
 The site resizes and compresses images itself. Don't upload photos with location data switched on; the site strips it, but it's better not to send it.
 
 ## Step 1 · Business details (5 minutes)
-Admin → **Settings**. Fill in the seller name, "From" address, phone for labels, WhatsApp order number (with country code, digits only), email and social links. Under **Orders and shipping**, add the **Email for new-order alerts** (every new order is emailed there). Save.
+Admin → **Settings**. Fill in the seller name, "From" address (with its State), phone for labels, WhatsApp order number (with country code, digits only), email, the **Area shown on the Contact page** (e.g. "Mogappair, Chennai", never the street) and social links. Under **Orders and shipping**, add the **Email for new-order alerts** (every new order is emailed there). Save.
 The WhatsApp number also switches on "Pay on WhatsApp" at checkout.
-*Check:* the footer shows your links, and a test invoice shows your name and address in the FROM box.
+*Check:* the footer shows your links, the Contact page shows your area, and a test invoice shows your name and address in the FROM box. Fill these in before any real order is paid: each invoice keeps the seller details it was issued with.
+The contact form appears on the Contact page once your developer adds the free Cloudflare Turnstile keys; until then the page shows WhatsApp and email.
 
 ## Step 2 · Record the handwriting (10 minutes)
 1. On an iPad or phone, log in to `/admin`, then open `/tools/handwriting`.
@@ -33,16 +34,17 @@ The WhatsApp number also switches on "Pay on WhatsApp" at checkout.
 *Check:* open the home page and scroll. The name is now written in your hand, at your rhythm.
 
 ## Step 3 · Logo and portrait
-Admin → **Settings → Logo**: upload. Admin → **About → Portrait**: upload, and add a short description of the photo for screen readers ("Maimoon Prince at her writing desk").
+Admin → **Settings → Logo**: upload. Admin → **Home page → You'll learn from → Portrait**: upload, and add a short description of the photo for screen readers ("Maimoon Prince at her writing desk"). The About page uses the same portrait.
+Admin → **About page**: paste your longer story and one line for each of the three brands.
 
 ## Step 4 · Workbooks
 Admin → **Products** → open each workbook:
 1. Upload the cover and the sample pages; write a short description for each image.
 2. Fill in pages, language, style and age range from the form (`docs/07`, section C).
 3. Enter the prices and tick **Price confirmed**.
-4. Fill **Copies sold** and **Rating** only if you have real numbers. Leave them empty otherwise; the site hides them.
+4. Fill **Students so far** and **Rating (%)** only if you have real numbers. Leave them empty otherwise; the site hides them.
 5. Choose a badge or leave it as "none".
-6. For PDF editions: upload the PDF under **Private file**.
+6. For PDF editions: the **Private file** upload comes with private storage (a later step by your developer). Until then, keep the PDFs with you.
 7. Press **Publish**.
 
 *Check:* the card on the home page shows the real cover, and the count on the "Workbooks" tab matches the number you published.
@@ -56,9 +58,10 @@ Admin → **Settings → Orders and shipping**: enter the shipping charge for In
 
 ## Step 7 · Student results and stories
 For each testimonial (section G of the form):
-1. Admin → **Consent records** → **Create**: who agreed, what they agreed to show, how and when. Attach a screenshot of their message if you have one.
-2. Admin → **Testimonials** → **Create**: the words, first name and area, grade, course, the before and after photos, and **link the consent record**.
-3. Press **Publish**. The site refuses to publish a testimonial with no consent record, or with a photo that shows more than the consent allows.
+1. Admin → **Consent records** → **Create** (owner only): who agreed, what they agreed to show, where, how and when. Under **Where the evidence is kept**, note where their message or form is (uploading a copy comes with private storage).
+2. Admin → **Testimonials** → **Create**: the words, first name and area, grade, course, the before and after photos, and tick **A photo shows a face** if one does. Editors can prepare these as drafts.
+3. The owner links the **Consent record** and ticks **Published**. The site refuses to publish a testimonial with no consent record, a withdrawn one, one not covering the website, or one showing more (a name, a face) than the consent allows.
+4. If someone changes their mind, fill **Withdrawn on** in their consent record: every testimonial using it comes off the site at once.
 
 *Check:* the story appears on the home page and on Student Results; the slider lines up.
 
@@ -72,7 +75,8 @@ Admin → **Home**: paste the line under your name, the 45-word paragraph, the t
 Every text field has a language switch at the top of the admin screen. Switch to **Tamil**, then **Hindi**, and fill in the same fields. Anything left empty falls back to English. Have a native reader check the Tamil and Hindi before launch; don't rely on machine translation for the home page.
 
 ## Step 11 · Policies and coming-soon pages
-Admin → **Pages**: Shipping, Refunds, Privacy, Terms, and one sentence each for MP Tutoring Academy and Modern Kannamma.
+Admin → **Pages**: create Shipping, Refunds, Privacy and Terms (choose the page under **Which page**, write the text, the version and the date), and one sentence each for MP Tutoring Academy and Modern Kannamma. Tick **Published**. Until a page is published, it shows "This page is being written. [to confirm]".
+Admin → **Blog**: write posts the same way; only published posts appear.
 
 ## Step 12 · Final check
 1. Run `pnpm launch:check` (or ask your developer to). Fix whatever it lists.
