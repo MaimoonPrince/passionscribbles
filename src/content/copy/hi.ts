@@ -65,6 +65,10 @@ export const hi: Copy = {
     filterLabel: 'कोर्स के अनुसार देखें',
     storiesHeading: 'उनके अपने शब्दों में',
   },
+  about: {
+    title: 'हमारे बारे में',
+    brandsHeading: 'Passion Scribbles और उसके साथी ब्रांड',
+  },
   placeholder: {
     workbookCover: 'वर्कबुक का कवर',
     portrait: 'मैमून की तस्वीर',

@@ -65,6 +65,10 @@ export const ta: Copy = {
     filterLabel: 'வகுப்பு வாரியாகப் பார்க்க',
     storiesHeading: 'அவர்கள் சொல்வது',
   },
+  about: {
+    title: 'எங்களைப் பற்றி',
+    brandsHeading: 'Passion Scribbles மற்றும் அதன் சகோதர நிறுவனங்கள்',
+  },
   placeholder: {
     workbookCover: 'பயிற்சி நூல் அட்டை',
     portrait: 'மைமூனின் படம்',

@@ -64,6 +64,10 @@ export const en = {
     filterLabel: 'Filter by course',
     storiesHeading: 'In their words',
   },
+  about: {
+    title: 'About',
+    brandsHeading: 'Passion Scribbles and its sister brands',
+  },
   placeholder: {
     workbookCover: 'Workbook cover',
     portrait: 'Portrait of Maimoon',
