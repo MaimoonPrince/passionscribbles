@@ -111,11 +111,13 @@ export interface Config {
     settings: Setting;
     home: Home;
     handwriting: Handwriting;
+    about: About;
   };
   globalsSelect: {
     settings: SettingsSelect<false> | SettingsSelect<true>;
     home: HomeSelect<false> | HomeSelect<true>;
     handwriting: HandwritingSelect<false> | HandwritingSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
   };
   locale: 'en' | 'ta' | 'hi';
   widgets: {
@@ -1304,6 +1306,38 @@ export interface Handwriting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  /**
+   * The longer story, in her words (form Q50). The portrait and the short version are in Home page → You’ll learn from.
+   */
+  story?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  brands?: {
+    passionScribbles?: string | null;
+    mpTutoringAcademy?: string | null;
+    modernKannamma?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings_select".
  */
 export interface SettingsSelect<T extends boolean = true> {
@@ -1391,6 +1425,23 @@ export interface HomeSelect<T extends boolean = true> {
  */
 export interface HandwritingSelect<T extends boolean = true> {
   recording?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  story?: T;
+  brands?:
+    | T
+    | {
+        passionScribbles?: T;
+        mpTutoringAcademy?: T;
+        modernKannamma?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

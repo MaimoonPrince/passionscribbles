@@ -20,6 +20,7 @@ import { Products } from './collections/Products'
 import { Handwriting } from './globals/Handwriting'
 import { Home } from './globals/Home'
 import { Settings } from './globals/Settings'
+import { About } from './globals/About'
 import { enableRowLevelSecurity } from './lib/db-rls'
 
 const filename = fileURLToPath(import.meta.url)
@@ -33,7 +34,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Products, Courses, Batches, Media, Orders, PaymentEvents, RateLimits, InvoiceCounters, Pages, ConsentRecords, Testimonials],
-  globals: [Settings, Home, Handwriting],
+  globals: [Settings, Home, Handwriting, About],
   // Content in English, Tamil and Hindi (docs/05 section 6; docs/06 step 10). Empty Tamil or Hindi
   // falls back to English. Only fields marked `localized: true` have a version per language.
   localization: {
