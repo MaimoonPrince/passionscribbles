@@ -1,6 +1,7 @@
-import type { Access, CollectionConfig } from 'payload'
+import type { Access, CollectionAfterChangeHook, CollectionBeforeDeleteHook, CollectionConfig, PayloadRequest } from 'payload'
 
 import { hasRole } from '@/access/users'
+import { publishProblem, type ConsentLike } from '@/lib/content/consent'
 
 type Staff = Parameters<typeof hasRole>[0]
 
@@ -13,6 +14,26 @@ export const MAY_SHOW = ['work', 'work-first-name', 'face'] as const
 export type MayShow = (typeof MAY_SHOW)[number]
 export const WHERE = ['website', 'social', 'both'] as const
 
+// Published testimonials that use this consent record.
+const linked = async (req: PayloadRequest, id: number | string) =>
+  (await req.payload.find({ collection: 'testimonials', where: { and: [{ consent: { equals: id } }, { published: { equals: true } }] }, depth: 0, limit: 1000, overrideAccess: true, req })).docs
+
+const unpublish = (req: PayloadRequest, id: number | string) =>
+  req.payload.update({ collection: 'testimonials', id, data: { published: false }, depth: 0, overrideAccess: true, req })
+
+// Withdrawn, or narrowed (social only, work only): every testimonial that now shows more than the
+// record allows comes off the site in the same save (docs/02 section 14).
+export const recheckTestimonials: CollectionAfterChangeHook = async ({ doc, req, operation }) => {
+  if (operation !== 'update') return doc
+  for (const t of await linked(req, doc.id)) if (publishProblem(t, doc as ConsentLike)) await unpublish(req, t.id)
+  return doc
+}
+
+// A deleted record leaves its testimonials without consent: take them all off first.
+export const unpublishBeforeDelete: CollectionBeforeDeleteHook = async ({ id, req }) => {
+  for (const t of await linked(req, id)) await unpublish(req, t.id)
+}
+
 export const ConsentRecords: CollectionConfig = {
   slug: 'consent-records',
   labels: { singular: 'Consent record', plural: 'Consent records' },
@@ -23,6 +44,7 @@ export const ConsentRecords: CollectionConfig = {
     hidden: ({ user }) => !hasRole(user as Staff, 'owner'),
   },
   access: { read: consentOwnerOnly, create: consentOwnerOnly, update: consentOwnerOnly, delete: consentOwnerOnly },
+  hooks: { afterChange: [recheckTestimonials], beforeDelete: [unpublishBeforeDelete] },
   fields: [
     {
       type: 'row',

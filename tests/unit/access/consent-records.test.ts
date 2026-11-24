@@ -1,7 +1,7 @@
 import type { Access } from 'payload'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
-import { ConsentRecords } from '@/collections/ConsentRecords'
+import { ConsentRecords, recheckTestimonials, unpublishBeforeDelete } from '@/collections/ConsentRecords'
 
 type Role = 'owner' | 'editor' | 'fulfilment'
 const req = (user: { id: number; role: Role } | null) => ({ req: { user } }) as never
@@ -30,5 +30,45 @@ describe('consent records access', () => {
     for (const name of ['parentOrAdultName', 'subjectChildFirstName', 'mayShow', 'where', 'givenOn', 'howGiven', 'evidenceNote', 'withdrawnOn']) {
       expect(names).toContain(`"name":"${name}"`)
     }
+  })
+})
+
+// Withdrawing or narrowing a consent takes its testimonials off the site in the same save.
+describe('consent changes reach the testimonials', () => {
+  const published = [
+    { id: 11, published: true, firstName: 'Aadhya', showsFace: false },
+    { id: 12, published: true, firstName: '', showsFace: false },
+  ]
+  const fakeReq = () => {
+    const update = vi.fn(async (_args: unknown) => ({}))
+    const find = vi.fn(async (_args: unknown) => ({ docs: published }))
+    return { req: { payload: { find, update } }, update, find }
+  }
+  const updated = (update: ReturnType<typeof vi.fn>) => update.mock.calls.map((c) => (c[0] as { id: number }).id)
+
+  it('withdrawn: every linked testimonial is unpublished', async () => {
+    const { req, update } = fakeReq()
+    await recheckTestimonials({ doc: { id: 5, mayShow: 'face', where: 'website', withdrawnOn: '2026-11-24' }, req, operation: 'update' } as never)
+    expect(updated(update)).toEqual([11, 12])
+    expect(update.mock.calls[0][0]).toMatchObject({ collection: 'testimonials', data: { published: false } })
+  })
+
+  it('narrowed to the work only: only the one showing a name comes off', async () => {
+    const { req, update } = fakeReq()
+    await recheckTestimonials({ doc: { id: 5, mayShow: 'work', where: 'website', withdrawnOn: null }, req, operation: 'update' } as never)
+    expect(updated(update)).toEqual([11])
+  })
+
+  it('still valid: nothing changes', async () => {
+    const { req, update } = fakeReq()
+    await recheckTestimonials({ doc: { id: 5, mayShow: 'work-first-name', where: 'both', withdrawnOn: null }, req, operation: 'update' } as never)
+    expect(update).not.toHaveBeenCalled()
+  })
+
+  it('deleted: every linked testimonial is unpublished first', async () => {
+    const { req, update, find } = fakeReq()
+    await unpublishBeforeDelete({ id: 5, req } as never)
+    expect(find.mock.calls[0][0]).toMatchObject({ where: { and: [{ consent: { equals: 5 } }, { published: { equals: true } }] } })
+    expect(updated(update)).toEqual([11, 12])
   })
 })
