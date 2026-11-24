@@ -4,7 +4,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Current phase
 
-**Redesign phase R6 (invoice and parcel labels 🔴) built, 24 Nov 2026: 15 commits, 90b069d…2ed2ce8. Pushed; GitHub CI green (check and e2e, run 45437353490). Not yet printed on paper: waits on the human (see Next step).** R5 is pushed and green on CI; its Razorpay test-mode check is postponed to a later combined test. R4 still waits on the human's phone scroll test. R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
+**Redesign phase R7 (content pages) built, 24 Nov 2026: 19 commits, 4a69757…(this commit). Not yet pushed or run on GitHub CI (its integration and Playwright tests run only there).** R6 is pushed and green on CI; its paper test still waits on the human. R5 is pushed and green on CI; its Razorpay test-mode check is postponed to a later combined test. R4 still waits on the human's phone scroll test. R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
 
 `docs/05` replaces the customer-facing design in phases 3, 8 and 9 of `docs/03` and changes the order flow in phase 4. Decisions D-014 to D-021 record what changed.
 
@@ -17,7 +17,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - [~] R4. Home sections and scroll motion (20 Nov 2026): Home global in admin (staff-only); the eleven home sections, still, in the 6.2 order with placeholders and `[to confirm]` where content is missing; Lite mode before first paint; scroll motion (reel by scroll, promise word by word, stacking reasons, section entrances, Lenis, sliding tab pill); before/after slider. Section 14 items 4, 5, 6 checked; item 11 by `?lite=1` and the lite unit tests (the browser can't emulate reduced motion). First-load JS ~145 KB on /en (budget 170). Lighthouse mobile: /en perf 96 a11y 100, /ta perf 90–98 a11y 100, /en/workbooks perf 100 a11y 100. Left: the human scrolls it on a real Android phone.
 - [~] R5. Bag, checkout and the two payment paths 🔴 (21–22 Nov 2026, ccc0b22…this commit). Built: migrations from now on (D-031); the order state machine with compare-and-set and history (D-035); Settings shipping charge (₹180, unconfirmed) and order-alert email; server price and shipping recompute; Orders, PaymentEvents and RateLimits collections with access tests; a Postgres rate limiter (D-033); the bag cookie, drawer, header count and /bag; checkout page and form (English-only name and address, D-034); POST /api/checkout (guest only, no login ever); Razorpay client through fetch with a CI-only fake (D-032); checkout and webhook signatures; verify route; webhook with event-ID dedupe and amount checks; Razorpay popup; the WhatsApp message builder; the order page with status, Pay now and "Confirming…"; staff actions and admin buttons (Mark as paid (UPI), Mark shipped, Mark delivered, Cancel); order emails after commit (Resend through fetch); daily reconcile job; "Find my order" (D-037); Playwright for both paths. `pnpm check`: 652 unit tests. Not yet verified: the CI run (integration tests, Playwright, migrations on an empty database) and the human's test-mode and phone checks below.
 - [~] R6. Invoice and labels 🔴 (24 Nov 2026, 90b069d…2ed2ce8). Built: gap-free invoice numbers `PS/26-27/0001` taken in the paid transaction (D-040); seller details frozen at payment; Settings seller state and hidden GST fields, with GST refusing to switch on (D-039); the invoice model (only stored amounts, refuses sums that don't add up); the A4 sheet from the mockup (cut line 197 mm, labels 88 × 76 mm, long addresses step down); the customer invoice page by order or invoice link, rate-limited, "View invoice" on the order page; the invoice email on payment (both paths); the staff print page (Owner, Fulfilment); "Send invoice on WhatsApp" (fresh link, then a real link to tap) and "Send tracking on WhatsApp" in admin (D-041). Checked here: `pnpm check` (825 unit tests) every commit; three migrations read; `pnpm dev` probes (unknown tokens and anonymous staff → 404 with no-referrer and noindex; anonymous or cross-site invoice-link POST → 403); the sheet measured in the browser with sample data (210 × 297 mm, cut line 197.00 mm, boxes 88.00 × 76.00 mm, a usual 5-line address fits at full size). GitHub CI green on 2ed2ce8: 808 unit tests; migrations on an empty database, 49 of 49 tables with RLS; 9 invoice integration tests (numbering, races, rollback, April boundary, frozen seller, link rotation); 4 invoice Playwright flows (cut line 197 mm and 88 × 76 mm labels measured in Chromium, long address fits, customer copy without labels or phone, old invoice link stops working, anonymous 404/403, PDF-only without labels). Left: the paper test and a signed-in click on the admin buttons.
-- [ ] R7. Content pages
+- [~] R7. Content pages (24 Nov 2026, 4a69757…this commit). Built: admin → Pages (Shipping, Refunds, Privacy, Terms and the two brand sentences) and the four policy pages; per-language reading with `lang="en"` on English fallback text (D-043); Consent records (Owner only) and Testimonials with the publish rule, withdrawal unpublishing and a second consent check at read time (D-042); /student-results with a course filter, and real stories and pairs on the home page (placeholders until any exist); the About global and /about; Blog (Posts) with /blog and /blog/[slug]; Enquiries (Owner, Fulfilment) and POST /api/contact behind a rate limit, a bot trap and Turnstile; /contact with WhatsApp, email and the new Settings **Area**, the form only once the Turnstile keys exist (D-044); docs/06 guidance on the admin fields; the rich-text editor's admin import map. Checked here: `pnpm check` (910 unit tests) every commit; seven migrations read (RLS on every new table); `pnpm dev` probes of every new page in en/ta/hi; 375 px Tamil screenshots of Privacy, Student Results and Contact; /api/contact answers 503 without keys and 400 on bad input; clean-worktree `pnpm build`. Not yet verified: CI (integration tests for the consent rule, withdrawal and deletion; Playwright for every page in three languages, the `lang="en"` fallback and the contact form switch); real content (no testimonials, posts or pages exist yet); the form with real Turnstile keys; Lighthouse on the new pages (R8).
 - [ ] R8. Quality gate
 
 ## Build checklist (docs/03; phases 3, 8 and 9 are replaced by the redesign)
@@ -37,6 +37,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Done recently
 
+- R7 (24 Nov 2026), commits 4a69757…(this commit). CI run still to do.
 - R6 (24 Nov 2026), commits 90b069d…2ed2ce8. Pushed, CI green; the paper test still to do.
 - R5 (21–22 Nov 2026), commits ccc0b22…90b2731. Pushed, CI green; Razorpay test-mode checks postponed.
 - R4 (20 Nov 2026), commits 3bd7dda…7cc7eb2 (phone check by the human still to do).
@@ -53,9 +54,13 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - Done 23 Nov 2026: R5 pushed, GitHub CI green (check and e2e), Vercel deployed 90b2731.
 - Human: Razorpay test mode (see Waiting on the human), then place a test order on the preview with Razorpay's test card or UPI and check it ends "Paid"; open the WhatsApp button on an Android phone and check the message.
 - Human: scroll the home page on an Android phone (R4 check, unchanged).
-- AI: R7 (content pages), or R2 once the recording arrives.
+- Human: push R7 and report CI.
+- AI: fix whatever CI finds in R7; then the storage phase (Payload's S3 adapter for public images and the private bucket, before content goes in on the live site), R8 (quality gate), or R2 once the recording arrives.
 
 ## Waiting on the human
+
+- R7: a free Cloudflare account → Turnstile → add the site; put `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in `.env.local` and in Vercel. Until then /contact shows WhatsApp and email only.
+- R7: once storage exists (next phase), the founder can add consent records, testimonials, posts, the About story, the four policies and the brand sentences (docs/06 steps 3, 7, 11).
 
 - R5, Razorpay dashboard in **Test mode**: generate the test key ID and secret; add a webhook to `https://passionscribbles-32f9.vercel.app/api/webhooks/razorpay` with a secret you generate, events `payment.captured`, `payment.failed`, `refund.processed`; set payment capture to automatic.
 - R5, settings: put `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` and `SITE_URL` in `.env.local` and in Vercel; `CRON_SECRET` in Vercel only. Check Vercel Deployment Protection lets Razorpay reach the webhook URL.
@@ -77,6 +82,8 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Waiting on the founder
 
+- R7: the four policy texts (Shipping, Refunds, Privacy, Terms), ideally checked by someone qualified; her longer About story and one line for each brand; the area line for Contact (e.g. "Mogappair, Chennai"); testimonials, each with a real consent record. [all to confirm]
+
 - R6, for the invoice: the seller name (her own name or "Passion Scribbles"), the FROM address, the label phone and the invoice email (form Q1–Q5); the invoice prefix `PS` and numbering from 0001 in FY 26-27; the thank-you line "Thank you for learning with Passion Scribbles."; whether an English-only invoice is fine. [all to confirm]
 - R6, ask her chartered accountant: how long invoices must be kept, and whether a refund needs a credit note while she is not GST-registered.
 
@@ -89,6 +96,14 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Follow-ups noticed (not done)
 
+- R7: uploaded images (blog covers, testimonial photos, portrait) don't persist on Vercel until the storage phase (D-023); content should go into admin only after it.
+- R7: the private PDF field and the consent evidence upload wait for the private bucket (same phase).
+- R7: on the before/after placeholders the Tamil "Before" label is cut by the slider at two columns (seen at 375 px; the same on the home page since R4).
+- R7: a seventh migration (Settings **Area**) was added beyond the six planned, so the Contact page never shows the seller's street.
+- R7: the first rich-text fields needed the admin import map regenerated (d6963ab); without it, admin couldn't edit those fields on Vercel.
+- R7: the Tamil and Hindi wording for policies, About, Student Results, Blog and Contact are AI drafts for the native readers.
+- R7: not checked in a signed-in admin: the consent and testimonial screens, the Owner-only Published tick, the Pages, About and Blog editors (component and access tests only).
+
 - R6: test orders paid on the shared database (local dev and the Vercel preview) take real invoice numbers in FY 26-27. Before launch, production needs its own database (already listed below); otherwise resetting the counter means deleting data, which needs the human's yes.
 - R6: the plan's integration test "a product price change leaves the invoice unchanged" became a unit test: the invoice model takes no product or price input at all (tests/unit/invoice/model.test.ts).
 - R6: eight parallel payments (not ten) in the integration race test, to stay inside the database pool of ten connections.
@@ -100,7 +115,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - Optional, human: Supabase → Project Settings → Data API, switch it off (or remove `public` from exposed schemas). The site never uses it; RLS already blocks it (D-038).
 - docs/06 step 6 used to name a free-shipping amount and a dispatch time in Settings; neither exists yet. Build them (or drop them from docs/06) by R7.
 - `checkout-form.tsx` is 166 lines (guideline ~150); the payment cards could move to their own component.
-- Turnstile on checkout and on "Find my order" (R7, once the Cloudflare account exists): Pay on WhatsApp orders could be spammed and each emails the founder.
+- Turnstile on checkout and on "Find my order": the contact form has it now (D-044); checkout and find-my-order still rely on rate limits only. Add it there once the keys exist.
 - Course "Add to bag" stays disabled until phase 6; there is no Playwright check for it because CI has no course.
 - First-load JS was not re-measured after the bag drawer joined every page (R8 bundle check).
 - The order list in admin shows totals in paise; a rupee column would read better.
@@ -140,6 +155,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 | Date | Phase / step | What happened | Checks run | Commit |
 |---|---|---|---|---|
+| 2026-11-24 | R7 | Pages and policy pages, language fallback with lang, consent records, testimonials with the publish rule, Student Results, About, Blog, Enquiries and the contact endpoint, Contact page, field help, docs/06 | `pnpm check` (910 tests) every commit; migrations read; `pnpm dev` probes in en/ta/hi; 375 px Tamil screenshots; clean-worktree `pnpm build`; CI not yet run | 4a69757…(this commit) |
 | 2026-11-24 | R6 CI | R6 pushed at the human's request; CI green | GitHub CI run 45437353490: check (808 unit tests, build) and e2e (migrations, RLS 49/49, 19 integration tests, 11 Playwright tests) | (this commit) |
 | 2026-11-24 | R6 | Invoice numbers in the paid transaction, frozen seller, hidden GST fields, invoice model, A4 sheet and labels, customer invoice page, invoice email, staff print page, WhatsApp invoice and tracking buttons, Playwright checks | `pnpm check` (825 tests) every commit; migrations read; `pnpm dev` probes; sheet measured in the browser with sample data; clean-worktree `pnpm build`; CI green after the push | 90b069d…2ed2ce8 |
 | 2026-11-23 | Security | R5 pushed (CI green, Vercel deployed); row level security on all 48 tables (D-038) | `pnpm check` (653 tests), migration reviewed (48 ENABLE only), live SQL count 48/48, anon REST reads empty, live and local pages 200 | 99785c3…(this commit) |
