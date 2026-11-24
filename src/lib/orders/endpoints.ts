@@ -39,7 +39,8 @@ export const orderEndpoints: Endpoint[] = ACTIONS.map((action) => ({
       now: () => new Date(),
       findOrder: (id) => findActionOrder(req.payload, id),
       apply: applyOrderAction(req.payload),
-      onPaid: async () => {}, // a UPI payment the founder marked herself: nobody to tell (the invoice email is R6)
+      // A UPI payment the founder marked herself: the customer gets their invoice link (after the commit).
+      onPaid: (orderId) => dbNotifier(req.payload, resendMailer(), process.env.SITE_URL ?? '').paid(orderId),
     })
     // Tell the customer their parcel is on its way (after the change is committed).
     if (action === 'mark-shipped' && res.status === 200) await dbNotifier(req.payload, resendMailer(), process.env.SITE_URL ?? '').shipped(String(req.routeParams?.id))

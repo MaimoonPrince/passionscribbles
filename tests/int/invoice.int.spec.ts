@@ -2,8 +2,10 @@ import config from '@/payload.config'
 import { getPayload, type Payload } from 'payload'
 import { beforeAll, describe, expect, it } from 'vitest'
 
-import { markPaidOnline, withOrderTransaction } from '@/lib/orders/db'
+import { findInvoiceByTokenHash } from '@/lib/invoice/load'
+import { markPaidOnline, rotateInvoiceToken, withOrderTransaction } from '@/lib/orders/db'
 import { transition } from '@/lib/orders/state'
+import type { NewOrder } from '@/lib/orders/create'
 import { insertOrder } from '@/lib/orders/store'
 import { hashToken, newToken } from '@/lib/orders/token'
 
@@ -12,8 +14,7 @@ import { hashToken, newToken } from '@/lib/orders/token'
 // never collide with other tests running at the same time.
 let payload: Payload
 
-const newOrder = () =>
-  insertOrder(payload)({
+const orderData = async (): Promise<NewOrder> => ({
     status: 'pending',
     paymentChoice: 'whatsapp',
     currency: 'INR',
@@ -31,6 +32,7 @@ const newOrder = () =>
     consentTextVersion: 'test',
     accessTokenHash: hashToken(newToken()),
   })
+const newOrder = async () => insertOrder(payload)(await orderData())
 
 // Marks an order paid as if at `when` (the financial year comes from the payment time).
 const payAt = (id: number | string, when: string) =>
@@ -110,5 +112,32 @@ describe('invoice numbers in Postgres', () => {
     await payload.updateGlobal({ slug: 'settings', data: { sellerName: 'Seller After', city: 'Madurai' }, overrideAccess: true })
     expect((await invoiceOf(id)).seller).toMatchObject({ name: 'Seller Before', city: 'Chennai' })
     await payload.updateGlobal({ slug: 'settings', data: { sellerName: old.sellerName ?? null, city: old.city ?? null }, overrideAccess: true })
+  })
+})
+
+describe('the private invoice link', () => {
+  beforeAll(async () => {
+    payload = payload ?? (await getPayload({ config: await config }))
+  })
+
+  it('a new invoice link replaces the old one; the order link keeps opening the invoice', async () => {
+    const orderToken = newToken()
+    const { id } = await insertOrder(payload)({ ...(await orderData()), accessTokenHash: hashToken(orderToken) })
+    await payAt(id, '2047-06-01T06:00:00Z')
+    const first = await rotateInvoiceToken(payload, id)
+    expect((await findInvoiceByTokenHash(payload, hashToken(first)))?.code).toBeDefined()
+    const second = await rotateInvoiceToken(payload, id)
+    expect(await findInvoiceByTokenHash(payload, hashToken(first))).toBeNull()
+    expect((await findInvoiceByTokenHash(payload, hashToken(second)))?.invoiceNumber).toBe('PS/47-48/0001')
+    expect((await findInvoiceByTokenHash(payload, hashToken(orderToken)))?.invoiceNumber).toBe('PS/47-48/0001')
+  })
+
+  it("one order's links never open another order's invoice", async () => {
+    const a = await newOrder()
+    const b = await newOrder()
+    await payAt(a.id, '2048-06-01T06:00:00Z')
+    await payAt(b.id, '2048-06-01T06:00:00Z')
+    const tokenA = await rotateInvoiceToken(payload, a.id)
+    expect((await findInvoiceByTokenHash(payload, hashToken(tokenA)))?.code).toBe(a.code)
   })
 })

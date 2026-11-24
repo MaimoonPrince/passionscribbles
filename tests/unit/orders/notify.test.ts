@@ -14,6 +14,7 @@ const order: EmailOrder = {
   email: 'priya@example.com',
   courier: 'India Post',
   trackingNumber: 'EM123456789IN',
+  invoiceNumber: 'PS/26-27/0007',
 }
 
 function deps(o: EmailOrder | null = order, overrides: Partial<NotifyDeps> = {}) {
@@ -25,6 +26,7 @@ function deps(o: EmailOrder | null = order, overrides: Partial<NotifyDeps> = {})
       sent.push(e)
     }),
     siteUrl: 'https://passionscribbles.com',
+    issueInvoiceLink: vi.fn(async () => 'inv_private'),
     log: vi.fn(),
     ...overrides,
   }
@@ -45,14 +47,42 @@ describe('orderNotifier: who is told what, and when', () => {
     expect(sent.map((e) => e.to)).toEqual(['priya@example.com'])
   })
 
-  it('paid online: the founder is told; a UPI payment she marked herself sends nothing', async () => {
-    const online = deps({ ...order, paymentChoice: 'online' })
+  it('paid online: the founder is told, and the customer gets their invoice link', async () => {
+    const online = deps({ ...order, paymentChoice: 'online', language: 'en' })
     await orderNotifier(online.d).paid(42)
-    expect(online.sent.map((e) => e.subject)).toEqual(['Paid: PS-1042 · ₹1,980 · Razorpay'])
+    expect(online.sent.map((e) => [e.to, e.subject])).toEqual([
+      ['founder@example.com', 'Paid: PS-1042 · ₹1,980 · Razorpay'],
+      ['priya@example.com', 'Your invoice for order PS-1042'],
+    ])
+  })
 
-    const upi = deps()
-    await orderNotifier(upi.d).paid(42)
-    expect(upi.sent).toEqual([])
+  it('paid by UPI (marked by the founder herself): only the customer is emailed, with their invoice link', async () => {
+    const { d, sent } = deps()
+    await orderNotifier(d).paid(42)
+    expect(sent.map((e) => e.to)).toEqual(['priya@example.com'])
+  })
+
+  it('the invoice email carries a fresh private invoice link, made once per payment', async () => {
+    const { d, sent } = deps()
+    await orderNotifier(d).paid(42)
+    expect(d.issueInvoiceLink).toHaveBeenCalledTimes(1)
+    expect(d.issueInvoiceLink).toHaveBeenCalledWith(42)
+    expect(sent[0].text).toContain('https://passionscribbles.com/ta/order/inv_private/invoice')
+    expect(sent[0].text).toContain('PS/26-27/0007')
+  })
+
+  it('an order with no invoice number (paid before invoices existed) gets no invoice email and no link', async () => {
+    const { d, sent } = deps({ ...order, invoiceNumber: null })
+    await orderNotifier(d).paid(42)
+    expect(sent).toEqual([])
+    expect(d.issueInvoiceLink).not.toHaveBeenCalled()
+  })
+
+  it('if making the invoice link fails, nothing breaks: the order code is logged and staff can send it later', async () => {
+    const { d, sent } = deps(order, { issueInvoiceLink: vi.fn(async () => Promise.reject(new Error('db down'))) })
+    await expect(orderNotifier(d).paid(42)).resolves.toBeUndefined()
+    expect(sent).toEqual([])
+    expect(d.log).toHaveBeenCalledWith('[email] invoice link failed for PS-1042')
   })
 
   it('shipped: the customer gets the courier and tracking number', async () => {

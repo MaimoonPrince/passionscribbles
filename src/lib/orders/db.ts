@@ -192,3 +192,11 @@ export async function rotateOrderToken(payload: Payload, id: number | string): P
   await payload.update({ collection: 'orders', id, data: { accessTokenHash: hashToken(token) }, depth: 0, overrideAccess: true })
   return token
 }
+
+// A fresh private invoice link (plan R6 step 9). Only the new token's hash is stored, so the previous
+// invoice link stops working; the order link is untouched.
+export async function rotateInvoiceToken(payload: Payload, id: number | string): Promise<string> {
+  const token = newToken()
+  await payload.update({ collection: 'orders', id, data: { invoiceTokenHash: hashToken(token) }, depth: 0, overrideAccess: true })
+  return token
+}

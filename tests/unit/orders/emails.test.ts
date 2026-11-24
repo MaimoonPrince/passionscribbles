@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { getCopy } from '@/content/copy'
-import { customerOrderSaved, customerShipped, founderNewOrder, founderPaid, type EmailOrder } from '@/lib/orders/emails'
+import { customerInvoice, customerOrderSaved, customerShipped, founderNewOrder, founderPaid, type EmailOrder } from '@/lib/orders/emails'
 
 const order: EmailOrder = {
   id: 42,
@@ -16,6 +16,7 @@ const order: EmailOrder = {
   email: 'priya@example.com',
   courier: 'India Post',
   trackingNumber: 'EM123456789IN',
+  invoiceNumber: 'PS/26-27/0007',
 }
 // What else an order holds, which the founder's emails never need (she looks it up in admin).
 const personal = { name: 'Priya Raman', phone: '919876543210', address: { line1: 'No. 12, 3rd Street', city: 'Chennai', pin: '600037' } }
@@ -62,5 +63,23 @@ describe('emails to the customer, in their language', () => {
     expect(e.subject).toBe(getCopy(lang).email.shippedSubject.replace('{code}', 'PS-1042'))
     expect(e.text).toContain('India Post')
     expect(e.text).toContain('EM123456789IN')
+  })
+})
+
+describe('the invoice email (plan R6 step 9)', () => {
+  const link = `${SITE}/en/order/inv_private/invoice`
+
+  it('goes to the customer with the invoice number and the private invoice link, and nothing else personal', () => {
+    const e = customerInvoice(order, link)
+    expect(e.to).toBe('priya@example.com')
+    expect(e.subject).toBe('Your invoice for order PS-1042')
+    expect(e.text).toContain('PS/26-27/0007')
+    expect(e.text).toContain(link)
+    for (const secret of ['Priya', '9876543210', 'No. 12', '600037']) expect(e.subject + e.text).not.toContain(secret)
+  })
+
+  it.each(['ta', 'hi'] as const)('is written in the customer language (%s)', (language) => {
+    const e = customerInvoice({ ...order, language }, link)
+    expect(e.subject).toBe(getCopy(language).email.invoiceSubject.replace('{code}', 'PS-1042'))
   })
 })

@@ -19,6 +19,7 @@ export type EmailOrder = {
   email: string
   courier?: string | null
   trackingNumber?: string | null
+  invoiceNumber?: string | null
 }
 
 const fill = (t: string, v: Record<string, string>) => t.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? '')
@@ -86,5 +87,15 @@ export function customerShipped(o: EmailOrder): Email {
       '',
       w.signoff,
     ].join('\n'),
+  }
+}
+
+// The invoice, once the order is paid (plan R6 step 9): its number and the private invoice link.
+export function customerInvoice(o: EmailOrder, invoiceLink: string): Email {
+  const w = getCopy(o.language).email
+  return {
+    to: o.email,
+    subject: fill(w.invoiceSubject, { code: o.code }),
+    text: [fill(w.invoiceIntro, { code: o.code }), '', fill(w.invoiceNumber, { number: o.invoiceNumber ?? '' }), '', w.invoiceLink, invoiceLink, '', w.signoff].join('\n'),
   }
 }
