@@ -8,6 +8,7 @@ import * as migration_20261124_155203_invoice_counters from './20261124_155203_i
 import * as migration_20261124_155335_settings_products_gst from './20261124_155335_settings_products_gst';
 import * as migration_20261124_155449_orders_invoice from './20261124_155449_orders_invoice';
 import * as migration_20261124_164730_pages from './20261124_164730_pages';
+import * as migration_20261124_165438_consent_records from './20261124_165438_consent_records';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261124_164730_pages.up,
     down: migration_20261124_164730_pages.down,
-    name: '20261124_164730_pages'
+    name: '20261124_164730_pages',
+  },
+  {
+    up: migration_20261124_165438_consent_records.up,
+    down: migration_20261124_165438_consent_records.down,
+    name: '20261124_165438_consent_records'
   },
 ];

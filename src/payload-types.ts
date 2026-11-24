@@ -77,6 +77,7 @@ export interface Config {
     'rate-limits': RateLimit;
     'invoice-counters': InvoiceCounter;
     pages: Page;
+    'consent-records': ConsentRecord;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -94,6 +95,7 @@ export interface Config {
     'rate-limits': RateLimitsSelect<false> | RateLimitsSelect<true>;
     'invoice-counters': InvoiceCountersSelect<false> | InvoiceCountersSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    'consent-records': ConsentRecordsSelect<false> | ConsentRecordsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -557,6 +559,38 @@ export interface Page {
   createdAt: string;
 }
 /**
+ * Who agreed to what. Only the owner sees these. A testimonial can be published only with one.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "consent-records".
+ */
+export interface ConsentRecord {
+  id: number;
+  parentOrAdultName: string;
+  /**
+   * Only if the work is a child’s. First name only.
+   */
+  subjectChildFirstName?: string | null;
+  /**
+   * To reach them if they change their mind.
+   */
+  contact?: string | null;
+  mayShow: 'work' | 'work-first-name' | 'face';
+  where: 'website' | 'social' | 'both';
+  givenOn: string;
+  howGiven: 'signed-form' | 'whatsapp' | 'email' | 'online-form';
+  /**
+   * e.g. "WhatsApp chat with Priya, 12 Nov 2026" or "signed form in the green file". Uploading a copy comes once private storage is set up.
+   */
+  evidenceNote?: string | null;
+  /**
+   * Fill this the day they ask to stop. Every testimonial using this record is taken off the site at once.
+   */
+  withdrawnOn?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -619,6 +653,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'pages';
         value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'consent-records';
+        value: number | ConsentRecord;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -938,6 +976,23 @@ export interface PagesSelect<T extends boolean = true> {
   sentence?: T;
   version?: T;
   updatedOn?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "consent-records_select".
+ */
+export interface ConsentRecordsSelect<T extends boolean = true> {
+  parentOrAdultName?: T;
+  subjectChildFirstName?: T;
+  contact?: T;
+  mayShow?: T;
+  where?: T;
+  givenOn?: T;
+  howGiven?: T;
+  evidenceNote?: T;
+  withdrawnOn?: T;
   updatedAt?: T;
   createdAt?: T;
 }
