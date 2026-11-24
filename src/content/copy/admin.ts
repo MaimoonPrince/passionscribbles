@@ -22,8 +22,20 @@ export const adminCopy = {
     invalid_request: 'Please check what you typed.',
     forbidden: 'Your role cannot do this.',
     not_found: 'This order was not found.',
+    no_invoice: 'This order has no invoice yet. Invoices are made when an order is paid.',
+    no_whatsapp_number: "This customer's number can't be used on WhatsApp. Send the invoice by email instead.",
   } as Record<string, string>,
   generic: 'That did not work. Please try again.',
+  // The invoice buttons (plan R6 step 12).
+  invoice: {
+    title: 'Invoice',
+    print: 'Print invoice',
+    printWithLabels: 'Print invoice and labels',
+    sendInvoice: 'Send invoice on WhatsApp',
+    openWhatsapp: 'Open WhatsApp to send the invoice',
+    newLinkNote: 'A new invoice link was made; the one sent before no longer works.',
+    sendTracking: 'Send tracking on WhatsApp',
+  },
   // Emails to the founder. No customer details: she looks them up in admin by the code.
   email: {
     newSubject: 'New order {code} · {total} · {choice}',

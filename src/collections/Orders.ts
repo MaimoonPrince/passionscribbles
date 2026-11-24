@@ -29,6 +29,8 @@ export const Orders: CollectionConfig = {
   fields: [
     // The founder's buttons (Mark as paid (UPI), Mark shipped, Mark delivered, Cancel). Not stored.
     { name: 'actions', type: 'ui', admin: { position: 'sidebar', components: { Field: '/components/admin/order-actions#OrderActions' } } },
+    // Print invoice (and labels), Send invoice on WhatsApp, Send tracking on WhatsApp (plan R6). Not stored.
+    { name: 'invoiceActions', type: 'ui', admin: { position: 'sidebar', components: { Field: '/components/admin/invoice-actions#InvoiceActions' } } },
     { name: 'code', type: 'text', required: true, unique: true, index: true, admin: { description: 'e.g. PS-1042. Customers quote this on WhatsApp.' } },
     // SHA-256 of the private order-link token. The token itself is never stored.
     { name: 'accessTokenHash', type: 'text', required: true, unique: true, index: true, hidden: true, access: { read: noOne, ...locked } },

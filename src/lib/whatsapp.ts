@@ -1,5 +1,6 @@
-import type { Copy } from '@/content/copy'
+import { getCopy, type Copy } from '@/content/copy'
 import type { Format, Style } from '@/lib/catalogue/buy-box'
+import type { Locale } from '@/lib/i18n'
 import { formatInr } from '@/lib/money'
 
 // Click-to-chat (docs/05 8.2; D-017). The message carries the order code, the items, the total and
@@ -38,4 +39,10 @@ export function messageFromOrder(order: OrderLike, paid: boolean, w: Words): str
 export function whatsappLink(number: string | null | undefined, message: string): string | null {
   if (!number || !/^\d{11,15}$/.test(number)) return null
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`
+}
+
+// "Send tracking on WhatsApp" from admin (docs/05 8.3): a message to the customer with the order code,
+// courier and tracking number, in their language. The founder taps the link and presses send.
+export function trackingWhatsappLink(phone: string, t: { code: string; courier: string; tracking: string }, lang: Locale): string | null {
+  return whatsappLink(phone, fill(getCopy(lang).whatsapp.trackingMessage, t))
 }
