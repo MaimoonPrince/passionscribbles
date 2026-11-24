@@ -48,3 +48,9 @@ export async function findInvoiceByTokenHash(payload: Payload, hash: string): Pr
   })
   return docs.length === 1 ? invoiceSourceFrom(docs[0]) : null
 }
+
+// By the order's database id, for the staff print page (which checks the role first).
+export async function findInvoiceById(payload: Payload, id: string): Promise<InvoiceSource | null> {
+  const o = await payload.findByID({ collection: 'orders', id: Number(id), depth: 0, overrideAccess: true, disableErrors: true })
+  return o ? invoiceSourceFrom(o) : null
+}

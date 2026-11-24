@@ -26,6 +26,7 @@ export const invoiceCopy = {
   cashToCollect: 'Cash to collect: {amount}',
   print: 'Print',
   printHint: 'Print on A4 paper at 100% (Actual size). Turn off "Fit to page".',
-  sellerMissing: 'The seller name and address are empty in admin → Settings. Fill them in before printing real invoices.',
+  sellerMissing: 'The seller name and address were empty in admin → Settings when this order was paid. Fill them in before taking real orders.',
+  refused: "This invoice can't be printed because its stored amounts don't add up ({reason}). Please tell the developer the order code.",
 }
 export type InvoiceWords = typeof invoiceCopy

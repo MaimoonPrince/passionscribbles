@@ -38,3 +38,7 @@ export const orderPageHeaders = [
   { key: 'Referrer-Policy', value: 'no-referrer' },
   { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
 ]
+
+// The staff print page (/[lang]/staff/orders/<id>/print) carries customers' names and addresses:
+// the same rules as the private order page.
+export const staffPageHeaders = orderPageHeaders
