@@ -1,0 +1,59 @@
+/* The A4 invoice and parcel labels (docs/05 8.4), from the approved mockup docs/mockups/invoice-v1.html.
+   Zones from the sheet's top edge: invoice 12–197 mm, cut line at 197 mm, labels 209–285 mm (88 × 76 mm).
+   Colours only from the tokens in globals.css. */
+@page { size: A4 portrait; margin: 0; }
+
+.invoice-screen { overflow-x: auto; padding: 24px 16px; }
+.invoice-page {
+  position: relative; width: 210mm; height: 297mm; margin: 0 auto; padding: 12mm; overflow: hidden;
+  background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-card);
+  font-size: 10pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+
+.invoice-zone { position: absolute; left: 12mm; right: 12mm; top: 12mm; height: 185mm; padding-bottom: 6mm; display: flex; flex-direction: column; }
+.invoice-head { display: flex; justify-content: space-between; gap: 10mm; padding-bottom: 5mm; border-bottom: 1pt solid var(--color-mist); }
+.invoice-wordmark { font-weight: 800; font-size: 20pt; letter-spacing: -0.01em; line-height: 1.1; color: var(--color-slate); }
+.invoice-seller { margin-top: 2mm; font-size: 9.5pt; color: var(--color-storm); }
+.invoice-title { text-align: right; }
+.invoice-title h1 { margin: 0; font-size: 22pt; font-weight: 800; letter-spacing: 0.08em; color: var(--color-slate); }
+.invoice-title dl, .invoice-pay { margin: 2mm 0 0; display: grid; grid-template-columns: auto auto; gap: 0.6mm 4mm; justify-content: end; font-size: 9.5pt; }
+.invoice-title dt, .invoice-pay dt { color: var(--color-storm); }
+.invoice-title dd, .invoice-pay dd { margin: 0; }
+.invoice-title dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.invoice-billto { margin: 5mm 0 4mm; font-size: 10pt; }
+.invoice-cap { display: block; font-size: 8pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-storm); margin-bottom: 1mm; }
+.invoice-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.invoice-table th { text-align: left; font-size: 8pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-storm); border-bottom: 1pt solid var(--color-mist); padding: 0 0 2mm; }
+.invoice-table td { padding: 2.4mm 0; border-bottom: 0.5pt solid var(--color-mist); vertical-align: top; }
+.invoice-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.invoice-totals { margin-left: auto; width: 78mm; margin-top: 3mm; font-size: 10pt; }
+.invoice-totals div { display: flex; justify-content: space-between; padding: 1mm 0; font-variant-numeric: tabular-nums; }
+.invoice-totals .grand { border-top: 1pt solid var(--color-ink); margin-top: 1mm; padding-top: 2mm; font-size: 13pt; font-weight: 800; }
+.invoice-words { margin-top: 2mm; font-size: 9pt; color: var(--color-storm); text-align: right; }
+.invoice-pay { margin-top: 5mm; justify-content: start; }
+.invoice-thanks { margin-top: auto; padding-top: 4mm; border-top: 0.5pt solid var(--color-mist); display: flex; justify-content: space-between; font-size: 9pt; color: var(--color-storm); }
+.invoice-thanks strong { color: var(--color-ink); font-weight: 600; }
+
+.invoice-cut { position: absolute; left: 0; right: 0; top: 197mm; border-top: 1pt dashed var(--color-storm); }
+.invoice-cut span { position: absolute; left: 12mm; top: 1.2mm; display: inline-flex; align-items: center; gap: 1.5mm; font-size: 7.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-storm); }
+.invoice-cut svg { width: 4.4mm; height: 4.4mm; }
+
+.invoice-labels { position: absolute; left: 12mm; right: 12mm; top: 209mm; height: 76mm; display: flex; justify-content: space-between; }
+.invoice-box { width: 88mm; height: 76mm; border: 1pt solid var(--color-ink); padding: 6mm; display: flex; flex-direction: column; overflow: hidden; overflow-wrap: anywhere; }
+.invoice-box .invoice-cap { font-size: 9pt; margin-bottom: 2mm; }
+.invoice-from p { margin: 0; font-size: 11pt; line-height: 1.35; }
+.invoice-to .name { font-size: 16pt; font-weight: 800; line-height: 1.2; }
+.invoice-to .addr { font-size: 14pt; line-height: 1.22; }
+.invoice-to .pin { font-size: 18pt; font-weight: 800; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.invoice-to .phone { font-size: 12pt; }
+.invoice-to .foot { margin-top: auto; padding-top: 2mm; border-top: 0.5pt solid var(--color-mist); display: flex; justify-content: space-between; align-items: center; font-size: 10pt; font-weight: 600; }
+.invoice-tag { border: 1pt solid var(--color-ink); border-radius: var(--radius-pill); padding: 0.6mm 3mm; font-size: 9pt; font-weight: 800; letter-spacing: 0.08em; }
+
+/* Printing: only the sheet. The site header, footer, drawer and the buttons above the sheet stay off paper. */
+@media print {
+  body:has(.invoice-page) > :not(main) { display: none !important; }
+  body:has(.invoice-page) { background: none; min-height: 0; }
+  .invoice-screen { padding: 0; overflow: visible; }
+  .invoice-noprint { display: none !important; }
+  .invoice-page { margin: 0; box-shadow: none; background: none; }
+}

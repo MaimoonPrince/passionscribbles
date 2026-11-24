@@ -1,0 +1,31 @@
+// Words on the invoice and parcel labels (docs/05 8.4). English only: the address is in English
+// letters (D-034) and couriers read the labels. [to confirm with the founder: thank-you line]
+export const invoiceCopy = {
+  wordmark: 'Passion Scribbles',
+  title: 'INVOICE',
+  number: 'Invoice no.',
+  date: 'Date',
+  order: 'Order',
+  billTo: 'Bill to',
+  columns: { item: 'Item', format: 'Format', qty: 'Qty', rate: 'Rate', amount: 'Amount' },
+  formats: { hardcopy: 'Hard copy', pdf: 'PDF' },
+  styles: { straight: 'Straight', slanting: 'Slanting', both: 'Straight and slanting' },
+  subtotal: 'Subtotal',
+  shipping: 'Shipping',
+  total: 'Total',
+  payment: 'Payment',
+  reference: 'Reference',
+  methods: { online: 'Paid online (Razorpay)', upi: 'Paid by UPI' },
+  thanks: 'Thank you for learning with Passion Scribbles.',
+  gst: 'GST not applicable.',
+  cut: 'Cut here',
+  from: 'From',
+  to: 'To',
+  orderCode: 'Order {code}',
+  prepaid: 'PREPAID',
+  cashToCollect: 'Cash to collect: {amount}',
+  print: 'Print',
+  printHint: 'Print on A4 paper at 100% (Actual size). Turn off "Fit to page".',
+  sellerMissing: 'The seller name and address are empty in admin → Settings. Fill them in before printing real invoices.',
+}
+export type InvoiceWords = typeof invoiceCopy
