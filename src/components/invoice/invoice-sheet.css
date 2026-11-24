@@ -4,6 +4,7 @@
 @page { size: A4 portrait; margin: 0; }
 
 .invoice-screen { overflow-x: auto; padding: 24px 16px; }
+.invoice-page, .invoice-page * { box-sizing: border-box; } /* the mm sizes below are outer sizes */
 .invoice-page {
   position: relative; width: 210mm; height: 297mm; margin: 0 auto; padding: 12mm; overflow: hidden;
   background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-card);
@@ -46,6 +47,14 @@
 .invoice-to .addr { font-size: 14pt; line-height: 1.22; }
 .invoice-to .pin { font-size: 18pt; font-weight: 800; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; line-height: 1.25; }
 .invoice-to .phone { font-size: 12pt; }
+/* Long addresses step down (src/lib/invoice/label-fit.ts). The PIN, phone and order line never shrink
+   or clip: if anything has to give, it is the end of an over-long address line. */
+.invoice-to[data-size="compact"] .name { font-size: 13pt; }
+.invoice-to[data-size="compact"] .addr { font-size: 11pt; }
+.invoice-to[data-size="tight"] .name { font-size: 11pt; }
+.invoice-to[data-size="tight"] .addr { font-size: 9pt; }
+.invoice-to .name, .invoice-to .addr { flex: 0 1 auto; min-height: 0; overflow: hidden; }
+.invoice-to .invoice-cap, .invoice-to .pin, .invoice-to .phone, .invoice-to .foot { flex-shrink: 0; }
 .invoice-to .foot { margin-top: auto; padding-top: 2mm; border-top: 0.5pt solid var(--color-mist); display: flex; justify-content: space-between; align-items: center; font-size: 10pt; font-weight: 600; }
 .invoice-tag { border: 1pt solid var(--color-ink); border-radius: var(--radius-pill); padding: 0.6mm 3mm; font-size: 9pt; font-weight: 800; letter-spacing: 0.08em; }
 

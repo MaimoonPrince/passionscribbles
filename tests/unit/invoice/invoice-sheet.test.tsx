@@ -47,6 +47,7 @@ describe('InvoiceSheet', () => {
     expect(to.textContent).toContain('+91 98765 43210')
     expect(to.textContent).toContain('Order PS-1042')
     expect(to.textContent).toContain('PREPAID')
+    expect(to.getAttribute('data-size')).toBe('normal')
     expect(screen.getByText('From')).toBeTruthy()
   })
 

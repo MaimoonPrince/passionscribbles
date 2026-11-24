@@ -4,6 +4,7 @@ import './invoice-sheet.css'
 
 import type { InvoiceWords } from '@/content/copy/invoice'
 import { formatInvoiceAmount as money, formatLabelPhone } from '@/lib/invoice/format'
+import { labelSize } from '@/lib/invoice/label-fit'
 import type { Invoice } from '@/lib/invoice/model'
 import type { InvoiceSeller } from '@/lib/invoice/seller'
 
@@ -111,7 +112,7 @@ export function InvoiceSheet({ invoice: inv, words: w }: { invoice: Invoice; wor
                 ))}
               </p>
             </div>
-            <div className="invoice-box invoice-to" data-testid="label-to">
+            <div className="invoice-box invoice-to" data-testid="label-to" data-size={labelSize(inv.labels.to)}>
               <div className="invoice-cap">{w.to}</div>
               <div className="name">{inv.labels.to.name}</div>
               <div className="addr">

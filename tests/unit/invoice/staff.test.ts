@@ -51,6 +51,13 @@ describe('staffInvoice', () => {
     const res = await staffInvoice('7', { user: staff('fulfilment'), findById })
     expect(res.ok && res.invoice.labels?.to.pin).toBe('600040')
     expect(res.ok && res.sellerMissing).toBe(false)
+    expect(res.ok && res.labelTooLong).toBe(false)
+  })
+
+  it('warns when an address is too long for the TO label even at the smallest size', async () => {
+    const long = vi.fn(async () => ({ ...source, name: 'A'.repeat(80), address: { line1: 'B'.repeat(100), line2: 'C'.repeat(100), city: 'D'.repeat(50), state: 'Tamil Nadu', pin: '600040' } }))
+    const res = await staffInvoice('7', { user: staff('owner'), findById: long })
+    expect(res.ok && res.labelTooLong).toBe(true)
   })
 
   it('an editor or a visitor is told nothing, and the order is never even looked up', async () => {

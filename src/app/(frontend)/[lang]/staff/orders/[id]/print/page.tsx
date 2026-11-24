@@ -36,6 +36,7 @@ export default async function StaffPrintPage({ params }: Props) {
           <p className="text-sm text-storm">{w.printHint}</p>
         </div>
         {res.sellerMissing && <p role="alert" className="rounded-chip border border-mist bg-paper-2 px-4 py-3">{w.sellerMissing}</p>}
+        {res.labelTooLong && <p role="alert" className="rounded-chip border border-mist bg-paper-2 px-4 py-3">{w.labelTooLong}</p>}
       </div>
       <InvoiceSheet invoice={res.invoice} words={w} />
     </div>
