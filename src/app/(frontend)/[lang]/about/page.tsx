@@ -2,14 +2,15 @@ import { RichText } from '@payloadcms/richtext-lexical/react'
 import config from '@payload-config'
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 
+import { BrandsBand } from '@/components/home/brands-band'
 import { h2, section, wrap } from '@/components/home/styles'
 import { Placeholder } from '@/components/placeholder'
 import { getCopy } from '@/content/copy'
 import { toImage } from '@/lib/catalogue/load-product'
+import { brandList } from '@/lib/content/brands'
 import { pickLocalized } from '@/lib/content/localize'
 import { getHome } from '@/lib/get-home'
 import { isLocale, type Locale } from '@/lib/i18n'
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const other = (text: { lang: Locale }, page: Locale) => (text.lang === page ? undefined : text.lang)
 
-// About (docs/05 6.3): her portrait and story, and the three brands in one line each. Words from
+// About (docs/05 6.3): her portrait and story, and the three brands band with one line each. Words from
 // admin → About page; the portrait and short story from admin → Home page. Missing words are marked.
 export default async function AboutPage({ params }: Props) {
   const { lang } = await params
@@ -38,11 +39,6 @@ export default async function AboutPage({ params }: Props) {
 
   const portrait = toImage(home.portrait)
   const story = pickLocalized(lang, own.story, en.story)
-  const brands = [
-    { name: 'Passion Scribbles', href: `/${lang}`, line: pickLocalized(lang, own.brands?.passionScribbles, en.brands?.passionScribbles) },
-    { name: copy.brands.mpTutoringAcademy, href: `/${lang}/mp-tutoring-academy`, line: pickLocalized(lang, own.brands?.mpTutoringAcademy, en.brands?.mpTutoringAcademy) },
-    { name: copy.brands.modernKannamma, href: `/${lang}/modern-kannamma`, line: pickLocalized(lang, own.brands?.modernKannamma, en.brands?.modernKannamma) },
-  ]
 
   return (
     <>
@@ -72,23 +68,7 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      <section className={`${section} border-t border-line`}>
-        <div className={wrap}>
-          <h2 className={`${h2} mb-8`}>{copy.about.brandsHeading}</h2>
-          <ul className="grid divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0">
-            {brands.map((b) => (
-              <li key={b.name} className="py-6 md:px-6 md:first:pl-0">
-                <Link href={b.href} className="text-xl font-semibold underline-offset-4 hover:underline">
-                  {b.name}
-                </Link>
-                <p lang={b.line ? other(b.line, lang) : undefined} className="mt-2 text-fg-2">
-                  {b.line?.value ?? copy.card.toConfirm}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <BrandsBand lang={lang} copy={copy} brands={brandList(lang, copy, own.brands, en.brands)} />
     </>
   )
 }
