@@ -35,11 +35,11 @@ export function policyPage(slug: PolicySlug) {
 
     return (
       <article className="mx-auto max-w-[760px] px-4 py-12">
-        <h1 lang={otherLang(title, lang)} className="mb-3 text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] text-slate">
+        <h1 lang={otherLang(title, lang)} className="mb-3 text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] text-fg">
           {title.value}
         </h1>
         {(page?.updatedOn || page?.version) && (
-          <p className="mb-8 text-sm text-storm">
+          <p className="mb-8 text-sm text-fg-2">
             {[page.updatedOn && copy.policy.updated.replace('{date}', formatDateIn(lang, page.updatedOn)), page.version && copy.policy.version.replace('{version}', page.version)]
               .filter(Boolean)
               .join(' · ')}
@@ -50,7 +50,7 @@ export function policyPage(slug: PolicySlug) {
             <RichText data={page.body.value} />
           </div>
         ) : (
-          <p className="text-storm">{copy.policy.pending}</p>
+          <p className="text-fg-2">{copy.policy.pending}</p>
         )}
       </article>
     )

@@ -36,8 +36,8 @@ export default async function PostPage({ params }: Props) {
         <ArrowLeft aria-hidden className="size-[18px]" />
         {copy.blog.back}
       </Link>
-      <p className="mb-2 text-sm text-storm">{formatDateIn(lang, post.publishedAt)}</p>
-      <h1 lang={other(post.title.lang)} className="mb-8 text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] text-slate">
+      <p className="mb-2 text-sm text-fg-2">{formatDateIn(lang, post.publishedAt)}</p>
+      <h1 lang={other(post.title.lang)} className="mb-8 text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] text-fg">
         {post.title.value}
       </h1>
       {post.cover && (

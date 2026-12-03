@@ -13,8 +13,8 @@ type Props = { current: Locale; label: string; names: Record<Locale, string>; to
 export function LanguageSwitch({ current, label, names, tone = 'light' }: Props) {
   const pathname = usePathname() ?? `/${current}`
   const rest = pathname.split('/').slice(2).join('/')
-  const frame = tone === 'light' ? 'border-mist bg-paper' : 'border-mist/40 bg-storm'
-  const active = tone === 'light' ? 'bg-slate text-paper' : 'bg-paper text-ink'
+  const frame = tone === 'light' ? 'border-line bg-ground' : 'border-cream/30 bg-night'
+  const active = tone === 'light' ? 'bg-blue text-cream' : 'bg-cream text-ink'
 
   return (
     <nav aria-label={label} className={`inline-flex rounded-pill border p-[3px] ${frame}`}>

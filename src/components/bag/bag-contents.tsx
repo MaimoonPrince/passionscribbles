@@ -62,9 +62,9 @@ export function BagContents({ lang, words }: { lang: Locale; words: Words }) {
 
   return (
     <div className="grid gap-5">
-      {removed && <p role="status" className="rounded-chip border border-mist bg-paper p-3">{words.removed}</p>}
+      {removed && <p role="status" className="rounded-chip border border-line bg-ground p-3">{words.removed}</p>}
 
-      {state.kind === 'loading' && <p role="status" className="text-storm">{words.loading}</p>}
+      {state.kind === 'loading' && <p role="status" className="text-fg-2">{words.loading}</p>}
 
       {state.kind === 'error' && (
         <div role="alert" className="grid justify-items-start gap-3">
@@ -84,11 +84,11 @@ export function BagContents({ lang, words }: { lang: Locale; words: Words }) {
         <>
           <ul className="grid gap-4">
             {state.quote.lines.map((l) => (
-              <li key={l.variantId} className="grid gap-2 border-b border-mist pb-4">
+              <li key={l.variantId} className="grid gap-2 border-b border-line pb-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="font-semibold">{l.title}</p>
-                    <p className="text-storm">{words.formats[l.format]}{l.style && ` · ${words.styles[l.style]}`}</p>
+                    <p className="text-fg-2">{words.formats[l.format]}{l.style && ` · ${words.styles[l.style]}`}</p>
                   </div>
                   <p className="font-semibold tabular-nums">{formatInr(l.linePaise)}</p>
                 </div>
@@ -100,9 +100,9 @@ export function BagContents({ lang, words }: { lang: Locale; words: Words }) {
                       <button type="button" className={`${quietButton} !min-h-10 !px-4 disabled:opacity-50`} aria-label={`${words.increase}: ${l.title}`} disabled={l.quantity >= 10} onClick={() => change(l.variantId, l.quantity + 1)}>+</button>
                     </div>
                   ) : (
-                    <span className="text-storm">× 1</span>
+                    <span className="text-fg-2">× 1</span>
                   )}
-                  <button type="button" className="font-semibold text-slate underline underline-offset-2" aria-label={`${words.remove} ${l.title}`} onClick={() => writeBag(removeLine(readBag(), l.variantId))}>
+                  <button type="button" className="font-semibold text-fg underline underline-offset-2" aria-label={`${words.remove} ${l.title}`} onClick={() => writeBag(removeLine(readBag(), l.variantId))}>
                     {words.remove}
                   </button>
                 </div>

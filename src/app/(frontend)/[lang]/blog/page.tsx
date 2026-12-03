@@ -29,7 +29,7 @@ export default async function BlogPage({ params }: Props) {
     <section className={section}>
       <div className={wrap}>
         <h1 className={`${h2} mb-10`}>{copy.blog.title}</h1>
-        {!posts.length && <p className="text-storm">{copy.blog.empty}</p>}
+        {!posts.length && <p className="text-fg-2">{copy.blog.empty}</p>}
         <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => (
             <li key={p.slug}>
@@ -39,12 +39,12 @@ export default async function BlogPage({ params }: Props) {
                     <Image src={p.cover.url} alt={p.cover.alt} fill sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
                   </div>
                 )}
-                <p className="text-sm text-storm">{formatDateIn(lang, p.publishedAt)}</p>
+                <p className="text-sm text-fg-2">{formatDateIn(lang, p.publishedAt)}</p>
                 <h2 lang={p.title.lang === lang ? undefined : p.title.lang} className="text-xl font-semibold group-hover:underline">
                   {p.title.value}
                 </h2>
                 {p.excerpt && (
-                  <p lang={p.excerpt.lang === lang ? undefined : p.excerpt.lang} className="text-storm">
+                  <p lang={p.excerpt.lang === lang ? undefined : p.excerpt.lang} className="text-fg-2">
                     {p.excerpt.value}
                   </p>
                 )}

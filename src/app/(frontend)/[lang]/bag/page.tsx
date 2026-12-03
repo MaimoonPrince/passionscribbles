@@ -19,7 +19,7 @@ export default async function BagPage({ params }: { params: Promise<{ lang: stri
 
   return (
     <div className="mx-auto grid max-w-[680px] gap-8 px-4 py-10">
-      <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] text-slate">{copy.bag.title}</h1>
+      <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] text-fg">{copy.bag.title}</h1>
       <BagContents lang={lang} words={{ ...copy.bag, formats: copy.product.formats, styles: copy.card.styles }} />
     </div>
   )

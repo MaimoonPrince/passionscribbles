@@ -1,6 +1,6 @@
 import { Pencil } from 'lucide-react'
 
-// The one placeholder for every missing image (docs/05 section 9): ruled paper-2, a dashed mist
+// The one placeholder for every missing image (docs/05 section 9): ruled surface, a dashed mist
 // border, a pencil and a 13px label saying what goes here. `data-placeholder` lets
 // `pnpm launch:check` find every one still live.
 const RATIOS = {
@@ -19,10 +19,10 @@ export function Placeholder({ label, ratio, className = '' }: Props) {
       role="img"
       aria-label={text}
       data-placeholder={label}
-      className={`ruled flex items-end overflow-hidden rounded-card border border-dashed border-mist bg-paper-2 p-3.5 ${RATIOS[ratio]} ${className}`}
+      className={`ruled flex items-end overflow-hidden rounded-card border border-dashed border-line bg-surface p-3.5 ${RATIOS[ratio]} ${className}`}
     >
-      <span className="inline-flex items-center gap-2 rounded-chip bg-paper-2 px-1.5 py-0.5 text-[0.8125rem] font-semibold text-storm">
-        <Pencil aria-hidden className="size-4 text-haze" />
+      <span className="inline-flex items-center gap-2 rounded-chip bg-surface px-1.5 py-0.5 text-[0.8125rem] font-semibold text-fg-2">
+        <Pencil aria-hidden className="size-4 text-fg-2" />
         {text}
       </span>
     </div>

@@ -3,7 +3,7 @@ import { join, relative, sep } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-// Never list (docs/05, section 11): no colour outside the ten tokens, and no raw colour value
+// Never list (docs/05, section 11; D-045): no colour outside the palette tokens, and no raw colour value
 // outside globals.css. Components use token classes such as `bg-paper` or `text-ink`.
 const ROOT = join(__dirname, '..', '..', '..', 'src')
 const ALLOWED = new Set([
@@ -38,11 +38,11 @@ describe('colours come only from the tokens', () => {
     expect(offenders).toEqual([])
   })
 
-  it('defines exactly the ten tokens in globals.css', () => {
+  it('defines exactly the redesign-v2 palette in globals.css', () => {
     const css = readFileSync(join(ROOT, 'app', '(frontend)', 'globals.css'), 'utf8')
     const hexes = [...css.matchAll(/--color-[a-z0-9-]+:\s*(#[0-9A-Fa-f]{6})/g)].map((m) => m[1].toUpperCase())
     expect(hexes.sort()).toEqual(
-      ['#F8F4EC', '#F1ECE6', '#F1DFDD', '#C1CBD7', '#A3AAB0', '#A3C2E1', '#77899B', '#686E87', '#596270', '#231F20'].sort(),
+      ['#0E0B1F', '#1A1630', '#FFF7EC', '#FFFFFF', '#15120E', '#4A4339', '#FFC928', '#FF5A3C', '#2F5BFF', '#1FC79A', '#B9A6FF', '#FFD3C9'].sort(),
     )
   })
 })

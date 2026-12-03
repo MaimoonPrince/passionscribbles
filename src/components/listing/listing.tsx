@@ -14,7 +14,7 @@ export async function Listing({ lang, initial, navigate, headingLevel = 'h2' }: 
 
   const grid = (cards: CardData[], empty: string) =>
     cards.length === 0 ? (
-      <p className="text-storm">{empty}</p>
+      <p className="text-fg-2">{empty}</p>
     ) : (
       <div className="grid grid-cols-1 gap-5 min-[720px]:grid-cols-2 min-[1100px]:grid-cols-3">
         {cards.map((card) => (
@@ -27,7 +27,7 @@ export async function Listing({ lang, initial, navigate, headingLevel = 'h2' }: 
   return (
     <section className="py-16 sm:py-[88px]">
       <div className="mx-auto max-w-[1200px] px-4">
-        <Heading className="mb-7 text-[clamp(2rem,5.2vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-slate [&:lang(hi)]:tracking-normal [&:lang(ta)]:tracking-normal">
+        <Heading className="mb-7 text-[clamp(2rem,5.2vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-fg [&:lang(hi)]:tracking-normal [&:lang(ta)]:tracking-normal">
           {copy.listing.heading}
         </Heading>
         <ListingTabs

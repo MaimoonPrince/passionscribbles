@@ -41,7 +41,7 @@ export default async function InvoicePage({ params }: Props) {
     <div className="invoice-screen">
       <div className="invoice-noprint mx-auto mb-6 flex max-w-[210mm] flex-wrap items-center gap-4">
         <PrintButton label={w.invoicePrint} />
-        <p className="text-sm text-storm">{w.invoiceHint}</p>
+        <p className="text-sm text-fg-2">{w.invoiceHint}</p>
       </div>
       <InvoiceSheet invoice={res.invoice} words={invoiceCopy} />
     </div>

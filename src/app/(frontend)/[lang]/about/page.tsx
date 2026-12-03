@@ -56,9 +56,9 @@ export default async function AboutPage({ params }: Props) {
             <Placeholder label={copy.placeholder.portrait} ratio="4:5" />
           )}
           <div>
-            <p className="label mb-3 text-storm">{copy.about.title}</p>
+            <p className="label mb-3 text-fg-2">{copy.about.title}</p>
             <h1 className={`${h2} mb-2`}>Maimoon Prince</h1>
-            <p className="mb-8 font-medium text-storm">{copy.product.teacherRoles}</p>
+            <p className="mb-8 font-medium text-fg-2">{copy.product.teacherRoles}</p>
             {story ? (
               <div lang={other(story, lang)} className="rich max-w-[62ch]">
                 <RichText data={story.value} />
@@ -66,22 +66,22 @@ export default async function AboutPage({ params }: Props) {
             ) : home.story?.trim() ? (
               <p className="max-w-[62ch]">{home.story}</p>
             ) : (
-              <p className="text-storm">{copy.card.toConfirm}</p>
+              <p className="text-fg-2">{copy.card.toConfirm}</p>
             )}
           </div>
         </div>
       </section>
 
-      <section className={`${section} border-t border-mist`}>
+      <section className={`${section} border-t border-line`}>
         <div className={wrap}>
           <h2 className={`${h2} mb-8`}>{copy.about.brandsHeading}</h2>
-          <ul className="grid divide-y divide-mist border-y border-mist md:grid-cols-3 md:divide-x md:divide-y-0">
+          <ul className="grid divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0">
             {brands.map((b) => (
               <li key={b.name} className="py-6 md:px-6 md:first:pl-0">
                 <Link href={b.href} className="text-xl font-semibold underline-offset-4 hover:underline">
                   {b.name}
                 </Link>
-                <p lang={b.line ? other(b.line, lang) : undefined} className="mt-2 text-storm">
+                <p lang={b.line ? other(b.line, lang) : undefined} className="mt-2 text-fg-2">
                   {b.line?.value ?? copy.card.toConfirm}
                 </p>
               </li>

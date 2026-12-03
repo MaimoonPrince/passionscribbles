@@ -44,10 +44,10 @@ export function TeacherSection({ lang, copy, portrait, story }: { lang: string; 
           <Placeholder label={copy.placeholder.portrait} ratio="4:5" />
         )}
         <div>
-          <p className="label mb-3 text-storm">{copy.product.teacherLabel}</p>
-          <h2 className="text-[clamp(2rem,4vw,3rem)] font-extrabold tracking-[-0.02em] text-slate">Maimoon Prince</h2>
-          <p className="mb-5 mt-2 font-medium text-storm">{copy.product.teacherRoles}</p>
-          <p className="mb-6 max-w-[62ch]">{story?.trim() || <span className="text-storm">{copy.card.toConfirm}</span>}</p>
+          <p className="label mb-3 text-fg-2">{copy.product.teacherLabel}</p>
+          <h2 className="text-[clamp(2rem,4vw,3rem)] font-extrabold tracking-[-0.02em] text-fg">Maimoon Prince</h2>
+          <p className="mb-5 mt-2 font-medium text-fg-2">{copy.product.teacherRoles}</p>
+          <p className="mb-6 max-w-[62ch]">{story?.trim() || <span className="text-fg-2">{copy.card.toConfirm}</span>}</p>
           <Link href={`/${lang}/about`} className={quietButton}>
             {copy.product.readStory}
             <ArrowRight aria-hidden className="size-[18px] shrink-0" />
@@ -66,11 +66,11 @@ export function PerfectFor({ lang, copy, columns }: { lang: string; copy: Copy; 
     <section data-section className={section}>
       <div className={wrap}>
         <h2 className={`${h2} mb-10`}>{copy.home.perfectHeading}</h2>
-        <div className="grid divide-y divide-mist border-y border-mist md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="grid divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0">
           {columns.map((c, i) => (
             <div key={i} className="py-6 md:px-6 md:first:pl-0">
               <h3 className="mb-2 text-xl font-semibold">{c.heading}</h3>
-              <p className="mb-4 text-storm">{c.body?.trim() || copy.card.toConfirm}</p>
+              <p className="mb-4 text-fg-2">{c.body?.trim() || copy.card.toConfirm}</p>
               <Link href={`/${lang}${c.href}`} className="inline-flex items-center gap-2 font-semibold underline underline-offset-4">
                 {c.linkLabel}
                 <ArrowRight aria-hidden className="size-[18px] shrink-0" />
@@ -93,16 +93,16 @@ export function HomeFaq({ lang, copy, items, whatsappNumber }: { lang: string; c
         <div className="max-w-[860px]">
           {items.length ? (
             items.map((f, i) => (
-              <details key={i} name="home-faq" open={i === 0} className="group border-b border-mist">
+              <details key={i} name="home-faq" open={i === 0} className="group border-b border-line">
                 <summary className="flex cursor-pointer list-none justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                   {f.question}
-                  <ChevronDown aria-hidden className="size-6 shrink-0 text-steel transition-transform group-open:rotate-180" />
+                  <ChevronDown aria-hidden className="size-6 shrink-0 text-fg-2 transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="mb-5 max-w-[62ch] whitespace-pre-line text-storm">{f.answer}</p>
+                <p className="mb-5 max-w-[62ch] whitespace-pre-line text-fg-2">{f.answer}</p>
               </details>
             ))
           ) : (
-            <p className="border-b border-mist pb-5 text-storm">{copy.card.toConfirm}</p>
+            <p className="border-b border-line pb-5 text-fg-2">{copy.card.toConfirm}</p>
           )}
         </div>
         <a href={curiousHref} className="mt-7 inline-flex items-center gap-2 font-semibold" {...(whatsappNumber ? { rel: 'noopener noreferrer', target: '_blank' } : {})}>

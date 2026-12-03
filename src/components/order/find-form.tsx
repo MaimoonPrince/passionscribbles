@@ -27,12 +27,12 @@ export function FindForm({ lang, words }: { lang: Locale; words: Copy['find'] })
     setState('idle')
   }
 
-  if (state === 'done') return <p role="status" className="rounded-chip border border-mist bg-paper-2 p-4">{words.done}</p>
+  if (state === 'done') return <p role="status" className="rounded-chip border border-line bg-surface p-4">{words.done}</p>
 
   return (
     <form onSubmit={submit} className="grid gap-4">
       <Field name="email" label={words.email} invalid={error === words.invalid} required type="email" inputMode="email" autoComplete="email" maxLength={254} />
-      {error && <p role="alert" className="rounded-chip border-2 border-ink p-3 font-semibold">{error}</p>}
+      {error && <p role="alert" className="rounded-chip border-2 border-fg p-3 font-semibold">{error}</p>}
       <button type="submit" disabled={state === 'sending'} className={`${primaryButton} w-full disabled:opacity-60`}>
         {state === 'sending' ? words.sending : words.submit}
       </button>

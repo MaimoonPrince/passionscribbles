@@ -23,10 +23,10 @@ export function OrderView({ order, words, whatsapp, action, invoiceHref }: Props
   return (
     <div className="grid gap-8">
       <div className="grid gap-3">
-        <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] text-slate">{words.title.replace('{code}', order.code)}</h1>
-        <p className="justify-self-start rounded-pill border border-mist bg-paper-2 px-4 py-1.5 font-semibold">{words.status[key]}</p>
+        <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] text-fg">{words.title.replace('{code}', order.code)}</h1>
+        <p className="justify-self-start rounded-pill border border-line bg-surface px-4 py-1.5 font-semibold">{words.status[key]}</p>
         <p>{words.note[key]}</p>
-        {order.items.some((i) => i.format === 'pdf') && <p className="text-storm">{words.pdfNote}</p>}
+        {order.items.some((i) => i.format === 'pdf') && <p className="text-fg-2">{words.pdfNote}</p>}
       </div>
 
       {action}
@@ -44,7 +44,7 @@ export function OrderView({ order, words, whatsapp, action, invoiceHref }: Props
 
       <Summary quote={{ lines: order.items, subtotalPaise: order.subtotalPaise, shippingPaise: order.shippingPaise, totalPaise: order.totalPaise }} words={words.summary} />
 
-      <p className="text-sm text-storm">{words.privateLink}</p>
+      <p className="text-sm text-fg-2">{words.privateLink}</p>
     </div>
   )
 }

@@ -34,7 +34,7 @@ export default async function ContactPage({ params }: Props) {
       <div className={`${wrap} grid gap-12 md:grid-cols-2`}>
         <div className="grid content-start gap-6">
           <h1 className={h2}>{w.title}</h1>
-          <p className="max-w-[48ch] text-lg text-storm">{w.intro}</p>
+          <p className="max-w-[48ch] text-lg text-fg-2">{w.intro}</p>
           {settings.whatsappNumber && (
             <a href={`https://wa.me/${settings.whatsappNumber}`} rel="noopener noreferrer" target="_blank" className={`${primaryButton} justify-self-start`}>
               <MessageCircle aria-hidden className="size-[18px]" />
@@ -44,7 +44,7 @@ export default async function ContactPage({ params }: Props) {
           <dl className="grid gap-4">
             {settings.email && (
               <div className="flex items-start gap-3">
-                <Mail aria-hidden className="mt-0.5 size-[18px] shrink-0 text-steel" />
+                <Mail aria-hidden className="mt-0.5 size-[18px] shrink-0 text-fg-2" />
                 <div>
                   <dt className="font-semibold">{w.email}</dt>
                   <dd>
@@ -54,7 +54,7 @@ export default async function ContactPage({ params }: Props) {
               </div>
             )}
             <div className="flex items-start gap-3">
-              <MapPin aria-hidden className="mt-0.5 size-[18px] shrink-0 text-steel" />
+              <MapPin aria-hidden className="mt-0.5 size-[18px] shrink-0 text-fg-2" />
               <div>
                 <dt className="font-semibold">{w.area}</dt>
                 <dd>{settings.publicArea ?? copy.card.toConfirm}</dd>
@@ -64,8 +64,8 @@ export default async function ContactPage({ params }: Props) {
         </div>
 
         {turnstile && (
-          <div className="rounded-card border border-mist bg-paper-2 p-6">
-            <h2 className="mb-5 text-2xl font-extrabold text-slate">{w.formTitle}</h2>
+          <div className="rounded-card border border-line bg-surface p-6">
+            <h2 className="mb-5 text-2xl font-extrabold text-fg">{w.formTitle}</h2>
             <ContactForm lang={lang} siteKey={turnstile.siteKey} words={w} />
           </div>
         )}

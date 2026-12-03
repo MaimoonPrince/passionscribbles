@@ -37,9 +37,9 @@ describe('Razorpay Checkout in the browser', () => {
     await Promise.all([first, second])
   })
 
-  it('opens Razorpay for the server’s order and amount, coloured with the slate token', async () => {
+  it('opens Razorpay for the server’s order and amount, coloured with the night token', async () => {
     installRazorpay()
-    document.documentElement.style.setProperty('--color-slate', '#686E87')
+    document.documentElement.style.setProperty('--color-night', '#0E0B1F')
     const result = payWithRazorpay(order)
     await vi.waitFor(() => expect(open).toHaveBeenCalled())
     expect(lastOptions).toMatchObject({
@@ -50,7 +50,7 @@ describe('Razorpay Checkout in the browser', () => {
       name: 'Passion Scribbles',
       description: 'PS-1042',
       prefill: order.prefill,
-      theme: { color: '#686E87' },
+      theme: { color: '#0E0B1F' },
     })
     lastOptions!.handler({ razorpay_order_id: 'order_Abc', razorpay_payment_id: 'pay_X1', razorpay_signature: 'f'.repeat(64) })
     expect(await result).toEqual({ kind: 'paid', response: { razorpay_order_id: 'order_Abc', razorpay_payment_id: 'pay_X1', razorpay_signature: 'f'.repeat(64) } })

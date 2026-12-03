@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 /*
-  Design tokens from docs/05-redesign-prompt.md, section 2.
-  The ten colours, three radii and one shadow below are the ONLY ones allowed (never list, section 11).
+  Design tokens from docs/08-redesign-v2-prompt.md, section 4 (D-045; radii from docs/05 section 2).
+  The colours, three radii and one shadow below are the ONLY ones allowed (never list, docs/05 section 11).
+  Components use the palette by name (bg-sun, text-ink) or the five theme roles (ground, surface, fg,
+  fg-2, line), which follow the device's light or dark setting (D-053).
   Tailwind's default palette, radii and shadows are switched off, so a class like `bg-gray-100`,
   `rounded-lg` or `shadow-md` simply doesn't exist. Raw colour values may appear in this file only
   (tests/unit/style/no-raw-colours.test.ts checks the rest of src/).
@@ -12,45 +14,54 @@
   --radius-*: initial;
   --shadow-*: initial;
 
-  --color-paper: #F8F4EC;   /* the page ground: our "white" */
-  --color-paper-2: #F1ECE6; /* raised surfaces: cards, drawer, inputs */
-  --color-blush: #F1DFDD;   /* one soft section ground, badge backs */
-  --color-mist: #C1CBD7;    /* hairlines, borders, ruled lines */
-  --color-haze: #A3AAB0;    /* placeholder strokes, disabled */
-  --color-crystal: #A3C2E1; /* the one accent: active tab, focus ring, wet ink */
-  --color-steel: #77899B;   /* icons and large numerals only */
-  --color-slate: #686E87;   /* headings, primary button, the dark slab */
-  --color-storm: #596270;   /* secondary text, button hover, footer */
-  --color-ink: #231F20;     /* body text and the handwriting: our "black" */
+  --color-night: #0E0B1F; /* hero ground, footer, dark bands */
+  --color-dusk: #1A1630;  /* cards in the dark theme */
+  --color-cream: #FFF7EC; /* page ground below the hero */
+  --color-paper: #FFFFFF; /* cards and raised panels */
+  --color-ink: #15120E;   /* body text, headings on light */
+  --color-ink-2: #4A4339; /* secondary text on light */
+  --color-sun: #FFC928;   /* primary button, highlights (ink text only) */
+  --color-coral: #FF5A3C; /* accents */
+  --color-blue: #2F5BFF;  /* links, active tab, focus ring, MP Tutoring Academy pill */
+  --color-mint: #1FC79A;  /* success, drawing accents (ink text only) */
+  --color-lilac: #B9A6FF; /* Drawing band, Modern Kannamma pill */
+  --color-blush: #FFD3C9; /* soft panels */
+
+  /* theme roles: light values here, dark values in the base layer below */
+  --color-ground: var(--color-cream);
+  --color-surface: var(--color-paper);
+  --color-fg: var(--color-ink);
+  --color-fg-2: var(--color-ink-2);
+  --color-line: color-mix(in srgb, var(--color-ink) 16%, transparent);
 
   --radius-chip: 12px; /* inputs, badges, small chips */
   --radius-card: 24px; /* cards, images, drawer, slab tops */
   --radius-pill: 999px; /* buttons, tabs, pills */
 
-  /* the one shadow family, tinted from storm */
-  --shadow-card: 0 1px 2px rgba(89, 98, 112, 0.1), 0 12px 32px rgba(89, 98, 112, 0.14);
+  /* the one shadow family: soft, tinted from night, never a hard offset */
+  --shadow-card: 0 1px 2px rgba(14, 11, 31, 0.06), 0 12px 32px rgba(14, 11, 31, 0.1);
 }
 
 /* shadcn/ui component names, mapped onto the tokens so its components can't bring other colours. */
 @theme inline {
-  --color-background: var(--color-paper);
-  --color-foreground: var(--color-ink);
-  --color-card: var(--color-paper-2);
-  --color-card-foreground: var(--color-ink);
-  --color-popover: var(--color-paper-2);
-  --color-popover-foreground: var(--color-ink);
-  --color-primary: var(--color-slate);
-  --color-primary-foreground: var(--color-paper);
-  --color-secondary: var(--color-paper-2);
-  --color-secondary-foreground: var(--color-ink);
-  --color-muted: var(--color-paper-2);
-  --color-muted-foreground: var(--color-storm);
-  --color-accent: var(--color-crystal);
-  --color-accent-foreground: var(--color-ink);
-  --color-destructive: var(--color-storm); /* no red anywhere (section 11) */
-  --color-border: var(--color-mist);
-  --color-input: var(--color-mist);
-  --color-ring: var(--color-crystal);
+  --color-background: var(--color-ground);
+  --color-foreground: var(--color-fg);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-fg);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-fg);
+  --color-primary: var(--color-sun);
+  --color-primary-foreground: var(--color-ink);
+  --color-secondary: var(--color-surface);
+  --color-secondary-foreground: var(--color-fg);
+  --color-muted: var(--color-surface);
+  --color-muted-foreground: var(--color-fg-2);
+  --color-accent: var(--color-blue);
+  --color-accent-foreground: var(--color-cream);
+  --color-destructive: var(--color-fg); /* no red sale tags or alarms (never list) */
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-blue);
 
   /* Type (section 3): Anek in three scripts, set up in src/lib/fonts.ts */
   --font-sans: var(--font-anek-latin), var(--font-anek-tamil), var(--font-anek-devanagari), sans-serif;
@@ -66,13 +77,13 @@
   /* Text written in admin's rich-text editor (policies, blog posts, About). */
   .rich { line-height: 1.65; }
   .rich > * + * { margin-top: 1em; }
-  .rich h2 { margin-top: 1.6em; font-size: 1.5rem; font-weight: 800; line-height: 1.2; color: var(--color-slate); }
+  .rich h2 { margin-top: 1.6em; font-size: 1.5rem; font-weight: 800; line-height: 1.2; color: var(--color-fg); }
   .rich h3 { margin-top: 1.4em; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
   .rich ul { list-style: disc; padding-left: 1.4em; }
   .rich ol { list-style: decimal; padding-left: 1.4em; }
   .rich li + li { margin-top: 0.35em; }
   .rich a { text-decoration: underline; text-underline-offset: 3px; }
-  .rich blockquote { border-left: 1px solid var(--color-mist); padding-left: 1em; color: var(--color-storm); }
+  .rich blockquote { border-left: 1px solid var(--color-line); padding-left: 1em; color: var(--color-fg-2); }
 
   /* Labels, badges, meta: 13px, uppercase and spaced in Latin only (section 3). */
   .label {
@@ -108,29 +119,43 @@
     }
   }
 
-  /* Ruled lines (section 2.2): mist at 40%, 1px, every 2.25rem. Drawn in CSS, not an image. */
+  /* Ruled lines (section 2.2): the line colour at 40%, 1px, every 2.25rem. Drawn in CSS, not an image. */
   .ruled {
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0 calc(2.25rem - 1px),
-      color-mix(in srgb, var(--color-mist) 40%, transparent) calc(2.25rem - 1px) 2.25rem
+      color-mix(in srgb, var(--color-line) 40%, transparent) calc(2.25rem - 1px) 2.25rem
     );
   }
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+  /* Dark theme (docs/08 section 4): the page turns night, cards dusk, text cream; the palette stays. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --color-ground: var(--color-night);
+      --color-surface: var(--color-dusk);
+      --color-fg: var(--color-cream);
+      --color-fg-2: color-mix(in srgb, var(--color-cream) 74%, var(--color-night));
+      --color-line: color-mix(in srgb, var(--color-cream) 20%, transparent);
+    }
+  }
   *,
   ::before,
   ::after {
-    border-color: var(--color-mist);
-    --tw-ring-offset-color: var(--color-paper); /* Tailwind's built-in default is white */
+    border-color: var(--color-line);
+    --tw-ring-offset-color: var(--color-ground); /* Tailwind's built-in default is white */
   }
   html {
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--color-ground);
+    color: var(--color-fg);
     font-family: var(--font-sans);
     font-size: 1.0625rem; /* 17px */
     line-height: 1.6;
@@ -150,23 +175,12 @@
   p {
     text-wrap: pretty;
   }
-  /* Paper grain (section 2.2): one static 4 KB tile at 5% with multiply. Made by scripts/make-grain.mjs. */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    pointer-events: none;
-    background: url('/grain.webp');
-    opacity: 0.05;
-    mix-blend-mode: multiply;
-  }
   ::selection {
-    background: var(--color-crystal);
+    background: var(--color-sun);
     color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-crystal);
+    outline: 2px solid var(--color-blue);
     outline-offset: 2px;
   }
 }

@@ -9,7 +9,7 @@ type Props = { lang: Locale; copy: Copy; languageNames: Record<Locale, string>; 
 
 type Item = { label: string; href: string; external?: boolean }
 
-// Footer on storm (docs/05 section 6.2, item 12). Social links appear only once Settings has them.
+// Footer on night (docs/05 section 6.2, item 12). Social links appear only once Settings has them.
 export function SiteFooter({ lang, copy, languageNames, settings }: Props) {
   const p = (slug: string) => `/${lang}/${slug}`
   const follow: Item[] = []
@@ -44,7 +44,7 @@ export function SiteFooter({ lang, copy, languageNames, settings }: Props) {
   ]
 
   return (
-    <footer className="bg-storm pb-8 pt-16 text-paper">
+    <footer className="bg-night pb-8 pt-16 text-cream">
       <div className="mx-auto max-w-[1200px] px-4">
         <div className="grid grid-cols-2 gap-7 md:grid-cols-4">
           {groups
@@ -71,7 +71,7 @@ export function SiteFooter({ lang, copy, languageNames, settings }: Props) {
             ))}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-mist/40 pt-6">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-cream/30 pt-6">
           <div>
             <p className="label mb-1.5">{copy.footer.alsoFrom}</p>
             <Link href={p('mp-tutoring-academy')} className="mr-5 inline-block whitespace-nowrap underline underline-offset-[3px]">

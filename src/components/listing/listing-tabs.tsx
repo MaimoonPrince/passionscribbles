@@ -18,7 +18,7 @@ type Props = {
 const ORDER: Tab[] = ['workbooks', 'courses']
 
 // "Workbooks ⑦ | Courses ④" (docs/05 section 7.1): a real tablist with arrow keys, Home and End.
-// Equal-width tabs; one slate pill slides under the active tab (320ms, full motion only).
+// Equal-width tabs; one blue pill slides under the active tab (320ms, full motion only).
 export function ListingTabs({ lang, initial, navigate, labels, counts, label, panels }: Props) {
   const [active, setActive] = useState<Tab>(initial)
   const [switched, setSwitched] = useState(false) // the first panel shows still; later ones fade in
@@ -35,10 +35,10 @@ export function ListingTabs({ lang, initial, navigate, labels, counts, label, pa
 
   return (
     <>
-      <div role="tablist" aria-label={label} className="relative mb-9 inline-grid max-w-full grid-cols-2 gap-1 rounded-pill border border-mist bg-paper-2 p-1">
+      <div role="tablist" aria-label={label} className="relative mb-9 inline-grid max-w-full grid-cols-2 gap-1 rounded-pill border border-line bg-surface p-1">
         <span
           aria-hidden
-          className={`absolute inset-y-1 left-1 w-[calc(50%-6px)] rounded-pill bg-slate in-data-[motion=full]:transition-transform in-data-[motion=full]:duration-[320ms] in-data-[motion=full]:ease-[cubic-bezier(.16,1,.3,1)] ${active === ORDER[1] ? 'translate-x-[calc(100%+4px)]' : ''}`}
+          className={`absolute inset-y-1 left-1 w-[calc(50%-6px)] rounded-pill bg-blue in-data-[motion=full]:transition-transform in-data-[motion=full]:duration-[320ms] in-data-[motion=full]:ease-[cubic-bezier(.16,1,.3,1)] ${active === ORDER[1] ? 'translate-x-[calc(100%+4px)]' : ''}`}
         />
         {ORDER.map((tab, i) => {
           const selected = tab === active
@@ -61,10 +61,10 @@ export function ListingTabs({ lang, initial, navigate, labels, counts, label, pa
                 e.preventDefault()
                 select(ORDER[next], true)
               }}
-              className={`relative inline-flex min-h-12 items-center justify-center gap-2.5 rounded-pill py-2 pl-5 pr-2.5 font-semibold transition-colors duration-300 ${selected ? 'text-paper' : 'text-ink'}`}
+              className={`relative inline-flex min-h-12 items-center justify-center gap-2.5 rounded-pill py-2 pl-5 pr-2.5 font-semibold transition-colors duration-300 ${selected ? 'text-cream' : 'text-fg'}`}
             >
               {labels[tab]}
-              <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-pill border border-mist bg-paper px-1.5 text-[0.8125rem] tabular-nums text-ink">
+              <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-pill border border-line bg-ground px-1.5 text-[0.8125rem] tabular-nums text-fg">
                 {counts[tab]}
               </span>
             </button>

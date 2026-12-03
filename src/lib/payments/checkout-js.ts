@@ -35,8 +35,8 @@ type Order = { keyId: string; razorpayOrderId: string; amount: number; currency:
 export async function payWithRazorpay(order: Order): Promise<PayResult> {
   await loadCheckoutJs()
   const Razorpay = razorpayOn(window)!
-  // The popup takes our slate token, not Razorpay's blue (docs/05 never list).
-  const color = getComputedStyle(document.documentElement).getPropertyValue('--color-slate').trim()
+  // The popup takes our night token, not Razorpay's own blue (docs/05 never list).
+  const color = getComputedStyle(document.documentElement).getPropertyValue('--color-night').trim()
   return new Promise((resolve) => {
     new Razorpay({
       key: order.keyId,

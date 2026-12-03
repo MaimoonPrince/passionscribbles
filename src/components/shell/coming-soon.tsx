@@ -13,11 +13,11 @@ export function ComingSoon({ lang, copy, name, sentence, whatsappNumber }: Props
   return (
     <section className="ruled mx-3 my-6 flex min-h-[calc(100svh-220px)] items-center rounded-card">
       <div className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-10">
-        <h1 className="mb-4 text-[clamp(2rem,5.2vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-slate">{name}</h1>
+        <h1 className="mb-4 text-[clamp(2rem,5.2vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-fg">{name}</h1>
         <p lang={sentence.lang === lang ? undefined : sentence.lang} className="mb-2 max-w-[62ch] text-[clamp(1.125rem,1.8vw,1.375rem)] font-medium">
           {sentence.value}
         </p>
-        <p className="mb-8 text-storm">{copy.comingSoon.onItsWay}</p>
+        <p className="mb-8 text-fg-2">{copy.comingSoon.onItsWay}</p>
         <div className="flex flex-wrap gap-3">
           {whatsappNumber && (
             <a href={`https://wa.me/${whatsappNumber}`} rel="noopener noreferrer" target="_blank" className={primaryButton}>

@@ -18,28 +18,28 @@ export function CourseBuyBox({ fee, feeNote, workbookLine, rows, promises, words
   const button = useRef<HTMLButtonElement>(null)
 
   return (
-    <div className="grid gap-5 rounded-card border border-mist bg-paper-2 p-5 shadow-card">
+    <div className="grid gap-5 rounded-card border border-line bg-surface p-5 shadow-card">
       <div>
         <p className="text-2xl font-extrabold tabular-nums">{fee}</p>
-        {feeNote && <p className="text-[0.8125rem] font-semibold text-storm">{feeNote}</p>}
-        {workbookLine && <p className="mt-2 text-storm">{workbookLine}</p>}
+        {feeNote && <p className="text-[0.8125rem] font-semibold text-fg-2">{feeNote}</p>}
+        {workbookLine && <p className="mt-2 text-fg-2">{workbookLine}</p>}
       </div>
 
       <fieldset>
-        <legend className="label mb-2 text-storm">{words.batchLabel}</legend>
+        <legend className="label mb-2 text-fg-2">{words.batchLabel}</legend>
         {rows.length === 0 ? (
-          <p className="rounded-chip border border-dashed border-mist p-3 text-storm">{words.noBatch}</p>
+          <p className="rounded-chip border border-dashed border-line p-3 text-fg-2">{words.noBatch}</p>
         ) : (
           <div className="grid gap-2">
             {rows.map((r) => (
               <label
                 key={r.id}
-                className={`grid cursor-pointer gap-0.5 rounded-chip border p-3 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-crystal ${batch === r.id ? 'border-slate bg-paper' : 'border-mist'} ${r.full ? 'cursor-not-allowed text-haze' : ''}`}
+                className={`grid cursor-pointer gap-0.5 rounded-chip border p-3 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blue ${batch === r.id ? 'border-blue bg-ground' : 'border-line'} ${r.full ? 'cursor-not-allowed text-fg-2' : ''}`}
               >
                 <input type="radio" className="sr-only" name="batch" value={String(r.id)} disabled={r.full} checked={batch === r.id} onChange={() => setBatch(r.id)} />
                 <span className="font-semibold">{r.days} · {r.time}</span>
-                <span className={r.full ? '' : 'text-storm'}>{r.mode} · {r.starts}</span>
-                <span className={`font-semibold ${r.full ? '' : 'text-storm'}`}>{r.seats}</span>
+                <span className={r.full ? '' : 'text-fg-2'}>{r.mode} · {r.starts}</span>
+                <span className={`font-semibold ${r.full ? '' : 'text-fg-2'}`}>{r.seats}</span>
               </label>
             ))}
           </div>
@@ -50,14 +50,14 @@ export function CourseBuyBox({ fee, feeNote, workbookLine, rows, promises, words
         <button ref={button} type="button" disabled className={`${primaryButton} w-full disabled:cursor-not-allowed disabled:opacity-60`}>
           {words.addToBag}
         </button>
-        <p className="mt-2 text-sm text-storm">{words.soon}</p>
+        <p className="mt-2 text-sm text-fg-2">{words.soon}</p>
       </div>
 
       {promises.length > 0 && (
         <ul className="grid gap-2">
           {promises.map((p, i) => (
             <li key={i} className="flex gap-2">
-              <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-steel" />
+              <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-fg-2" />
               <span className="min-w-0">{p}</span>
             </li>
           ))}

@@ -4,5 +4,5 @@
 const base =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-pill px-[22px] py-2 text-center font-semibold leading-tight transition-[background-color,border-color,transform] duration-200 active:scale-[0.98]'
 
-export const primaryButton = `${base} bg-slate text-paper hover:bg-storm`
-export const quietButton = `${base} border border-mist bg-paper-2 text-ink hover:border-slate`
+export const primaryButton = `${base} bg-sun text-ink hover:bg-sun/85`
+export const quietButton = `${base} border border-line bg-surface text-fg hover:border-fg`

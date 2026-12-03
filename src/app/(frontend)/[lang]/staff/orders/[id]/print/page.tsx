@@ -33,10 +33,10 @@ export default async function StaffPrintPage({ params }: Props) {
       <div className="invoice-noprint mx-auto mb-6 grid max-w-[210mm] gap-3">
         <div className="flex flex-wrap items-center gap-4">
           <PrintButton label={w.print} />
-          <p className="text-sm text-storm">{w.printHint}</p>
+          <p className="text-sm text-fg-2">{w.printHint}</p>
         </div>
-        {res.sellerMissing && <p role="alert" className="rounded-chip border border-mist bg-paper-2 px-4 py-3">{w.sellerMissing}</p>}
-        {res.labelTooLong && <p role="alert" className="rounded-chip border border-mist bg-paper-2 px-4 py-3">{w.labelTooLong}</p>}
+        {res.sellerMissing && <p role="alert" className="rounded-chip border border-line bg-surface px-4 py-3">{w.sellerMissing}</p>}
+        {res.labelTooLong && <p role="alert" className="rounded-chip border border-line bg-surface px-4 py-3">{w.labelTooLong}</p>}
       </div>
       <InvoiceSheet invoice={res.invoice} words={w} />
     </div>

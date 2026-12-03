@@ -41,7 +41,7 @@ export function CheckoutForm({ lang, words, states, options }: Props) {
     load().catch(() => setQuote('changed'))
   }, [])
 
-  if (quote === null) return <p role="status" className="text-storm">{words.loading}</p>
+  if (quote === null) return <p role="status" className="text-fg-2">{words.loading}</p>
   if (quote === 'empty' || quote === 'changed') {
     return (
       <div className="grid justify-items-start gap-4">
@@ -104,13 +104,13 @@ export function CheckoutForm({ lang, words, states, options }: Props) {
     setBusy(false)
   }
 
-  const card = 'flex cursor-pointer gap-3 rounded-chip border border-mist bg-paper p-4 has-[:checked]:border-slate has-[:checked]:bg-paper-2 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-crystal'
+  const card = 'flex cursor-pointer gap-3 rounded-chip border border-line bg-ground p-4 has-[:checked]:border-blue has-[:checked]:bg-surface has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blue'
 
   return (
     <div className="grid gap-8">
       <Summary quote={quote} words={words} />
       {!choice ? (
-        <p className="rounded-chip border border-dashed border-mist p-4">{words.noPayment}</p>
+        <p className="rounded-chip border border-dashed border-line p-4">{words.noPayment}</p>
       ) : (
         <form onSubmit={submit} className="grid gap-8">
           <fieldset className="grid gap-4">
@@ -123,7 +123,7 @@ export function CheckoutForm({ lang, words, states, options }: Props) {
           {hasHardCopy && (
             <fieldset className="grid gap-4">
               <legend className="mb-2 text-xl font-extrabold">{words.addressTitle}</legend>
-              <p className="text-storm">{words.englishHint} {words.indiaOnly}</p>
+              <p className="text-fg-2">{words.englishHint} {words.indiaOnly}</p>
               <Field name="address.line1" label={words.line1} invalid={bad.includes('address.line1')} required autoComplete="address-line1" maxLength={100} />
               <Field name="address.line2" label={words.line2} invalid={bad.includes('address.line2')} autoComplete="address-line2" maxLength={100} />
               <Field name="address.city" label={words.city} invalid={bad.includes('address.city')} required autoComplete="address-level2" maxLength={50} />
@@ -139,10 +139,10 @@ export function CheckoutForm({ lang, words, states, options }: Props) {
             <legend className="mb-4 text-xl font-extrabold">{words.payTitle}</legend>
             {(['online', 'whatsapp'] as const).filter((c) => options[c]).map((c) => (
               <label key={c} className={card}>
-                <input type="radio" name="payment" value={c} checked={choice === c} onChange={() => setChoice(c)} className="mt-1 size-5 accent-slate" />
+                <input type="radio" name="payment" value={c} checked={choice === c} onChange={() => setChoice(c)} className="mt-1 size-5 accent-blue" />
                 <span className="grid gap-0.5">
                   <span className="font-semibold">{c === 'online' ? words.payOnline : words.payWhatsapp}</span>
-                  <span className="text-storm">{c === 'online' ? words.payOnlineNote : words.payWhatsappNote}</span>
+                  <span className="text-fg-2">{c === 'online' ? words.payOnlineNote : words.payWhatsappNote}</span>
                 </span>
               </label>
             ))}
@@ -150,7 +150,7 @@ export function CheckoutForm({ lang, words, states, options }: Props) {
 
           <div className="grid gap-2">
             <label className="flex gap-3">
-              <input type="checkbox" name="consent" required aria-invalid={bad.includes('consent')} className="mt-1 size-5 shrink-0 accent-slate" />
+              <input type="checkbox" name="consent" required aria-invalid={bad.includes('consent')} className="mt-1 size-5 shrink-0 accent-blue" />
               <span>{words.consent}</span>
             </label>
             <p className="pl-8 text-sm">
@@ -158,7 +158,7 @@ export function CheckoutForm({ lang, words, states, options }: Props) {
             </p>
           </div>
 
-          {error && <p role="alert" className="rounded-chip border-2 border-ink p-3 font-semibold">{error}</p>}
+          {error && <p role="alert" className="rounded-chip border-2 border-fg p-3 font-semibold">{error}</p>}
           <button type="submit" disabled={busy} className={`${primaryButton} w-full disabled:opacity-60`}>{busy ? words.placing : words.placeOrder}</button>
         </form>
       )}

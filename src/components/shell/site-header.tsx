@@ -24,11 +24,11 @@ export function SiteHeader({ lang, copy, languageNames }: Props) {
     <>
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-chip focus:bg-paper-2 focus:px-4 focus:py-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-chip focus:bg-surface focus:px-4 focus:py-2"
       >
         {copy.header.skip}
       </a>
-      <header className="sticky top-3 z-40 m-3 flex min-h-16 items-center py-1 gap-2 rounded-card border border-mist bg-paper-2 pl-4 pr-1.5 supports-[backdrop-filter]:bg-paper-2/92 supports-[backdrop-filter]:backdrop-blur-md has-[details[open]]:[backdrop-filter:none] min-[421px]:pl-5 min-[421px]:pr-2 lg:gap-6">
+      <header className="sticky top-3 z-40 m-3 flex min-h-16 items-center py-1 gap-2 rounded-card border border-line bg-surface pl-4 pr-1.5 supports-[backdrop-filter]:bg-surface/92 supports-[backdrop-filter]:backdrop-blur-md has-[details[open]]:[backdrop-filter:none] min-[421px]:pl-5 min-[421px]:pr-2 lg:gap-6">
         <Link
           href={`/${lang}`}
           aria-label={copy.header.home}
@@ -54,7 +54,7 @@ export function SiteHeader({ lang, copy, languageNames }: Props) {
           <Link href={`/${lang}/bag`} className={`${quietButton} relative max-[420px]:gap-1.5 max-[420px]:px-3`}>
             <ShoppingBag aria-hidden className="size-[18px] shrink-0" />
             <span className="max-[420px]:max-w-[3.75rem]">{copy.header.bag}</span>
-            <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-pill border border-mist bg-paper px-1.5 text-[0.8125rem] tabular-nums max-[420px]:absolute max-[420px]:-right-1 max-[420px]:-top-1">
+            <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-pill border border-line bg-ground px-1.5 text-[0.8125rem] tabular-nums max-[420px]:absolute max-[420px]:-right-1 max-[420px]:-top-1">
               <BagCount label={copy.header.bagCount} />
             </span>
           </Link>
@@ -68,7 +68,7 @@ export function SiteHeader({ lang, copy, languageNames }: Props) {
               <span className="group-open:hidden max-[420px]:max-w-[3.75rem]">{copy.header.menu}</span>
               <span className="hidden group-open:inline max-[420px]:max-w-[3.75rem]">{copy.header.close}</span>
             </summary>
-            <div className="fixed inset-x-3 bottom-3 top-[88px] overflow-y-auto rounded-card border border-mist bg-paper-2 p-6">
+            <div className="fixed inset-x-3 bottom-3 top-[88px] overflow-y-auto rounded-card border border-line bg-surface p-6">
               <nav aria-label={copy.nav.label} className="flex flex-col gap-4 text-2xl font-semibold">
                 {links.map(([slug, label]) => (
                   <Link key={slug} href={`/${lang}/${slug}`}>

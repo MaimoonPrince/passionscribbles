@@ -16,7 +16,7 @@ export function HomePromise({ copy, paragraph, reasons }: { copy: Copy; paragrap
   return (
     <section data-section className="py-16 sm:py-[88px]">
       <div className="mx-auto max-w-[1200px] px-4">
-        <p className="label mb-3 text-storm">{copy.home.promiseLabel}</p>
+        <p className="label mb-3 text-fg-2">{copy.home.promiseLabel}</p>
         <h2 className={`${h2} mb-6 max-w-[16ch]`}>{copy.home.promiseHeading}</h2>
         <WordReveal
           className="mb-12 max-w-[62ch] text-[clamp(1.125rem,1.8vw,1.375rem)] font-medium"
@@ -29,9 +29,9 @@ export function HomePromise({ copy, paragraph, reasons }: { copy: Copy; paragrap
             <li
               key={i}
               data-reason={i}
-              className={`${STICKY[i]} origin-top scale-[var(--p,1)] grid grid-cols-1 items-center gap-2 rounded-card border border-mist bg-paper-2 px-5 py-5 sm:grid-cols-[auto_1fr] sm:gap-6 sm:px-7 sm:py-6`}
+              className={`${STICKY[i]} origin-top scale-[var(--p,1)] grid grid-cols-1 items-center gap-2 rounded-card border border-line bg-surface px-5 py-5 sm:grid-cols-[auto_1fr] sm:gap-6 sm:px-7 sm:py-6`}
             >
-              <span className="text-[clamp(3rem,8vw,6rem)] font-extrabold leading-none text-steel tabular-nums" aria-hidden>
+              <span className="text-[clamp(3rem,8vw,6rem)] font-extrabold leading-none text-fg-2 tabular-nums" aria-hidden>
                 {String(i + 1).padStart(2, '0')}
               </span>
               <p className="text-[clamp(1.125rem,1.6vw,1.375rem)] font-semibold tracking-[-0.01em]">{text}</p>

@@ -46,7 +46,7 @@ export function BeforeAfter({ before, after, label }: { before: ReactNode; after
         className="absolute inset-y-0 left-[calc(var(--p,50)*1%)] w-11 -translate-x-1/2 rounded-pill focus-visible:outline-offset-0"
       >
         <span aria-hidden className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-paper shadow-card" />
-        <span aria-hidden className="absolute left-1/2 top-1/2 grid size-9 -translate-1/2 place-items-center rounded-pill border border-mist bg-paper-2 text-storm shadow-card">
+        <span aria-hidden className="absolute left-1/2 top-1/2 grid size-9 -translate-1/2 place-items-center rounded-pill border border-line bg-surface text-fg-2 shadow-card">
           <ChevronsLeftRight className="size-5" />
         </span>
       </div>

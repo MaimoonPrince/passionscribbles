@@ -76,13 +76,13 @@ export function OrderLive({ token, initial, onlineAvailable, confirm = false, po
     canPay || phase !== 'idle' ? (
       <div className="grid gap-2">
         {phase === 'confirming' && <p role="status" className="font-semibold">{words.confirming}</p>}
-        {phase === 'slow' && <p role="status" className="text-storm">{words.slow}</p>}
+        {phase === 'slow' && <p role="status" className="text-fg-2">{words.slow}</p>}
         {canPay && phase !== 'confirming' && (
           <button type="button" onClick={payNow} disabled={phase === 'paying'} className={`${primaryButton} w-full disabled:opacity-60`}>
             {words.payNow}
           </button>
         )}
-        {failed && <p role="alert" className="rounded-chip border-2 border-ink p-3 font-semibold">{words.payFailed}</p>}
+        {failed && <p role="alert" className="rounded-chip border-2 border-fg p-3 font-semibold">{words.payFailed}</p>}
       </div>
     ) : null
 

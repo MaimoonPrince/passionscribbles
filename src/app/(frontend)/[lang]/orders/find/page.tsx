@@ -19,7 +19,7 @@ export default async function FindOrderPage({ params }: { params: Promise<{ lang
 
   return (
     <div className="mx-auto grid max-w-[560px] gap-6 px-4 py-10">
-      <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] text-slate">{words.title}</h1>
+      <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] text-fg">{words.title}</h1>
       <p>{words.intro}</p>
       <FindForm lang={lang} words={words} />
     </div>

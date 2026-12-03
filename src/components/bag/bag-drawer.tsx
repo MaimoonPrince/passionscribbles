@@ -36,7 +36,7 @@ export function BagDrawer(props: ComponentProps<typeof BagContents>) {
       data-lenis-prevent
       onClose={() => setOpen(false)}
       onClick={onClick}
-      className="fixed inset-y-3 left-auto right-3 m-0 h-auto max-h-none w-[min(420px,calc(100vw-24px))] max-w-none overflow-y-auto rounded-card border border-mist bg-paper-2 p-0 text-ink shadow-card backdrop:bg-ink/40"
+      className="fixed inset-y-3 left-auto right-3 m-0 h-auto max-h-none w-[min(420px,calc(100vw-24px))] max-w-none overflow-y-auto rounded-card border border-line bg-surface p-0 text-fg shadow-card backdrop:bg-night/60"
     >
       <div className="grid gap-6 p-6">
         <div className="flex items-center justify-between gap-3">

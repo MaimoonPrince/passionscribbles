@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react
 
 // Large, one-column fields (docs/05 8.1 step 2). A field the server refused is marked aria-invalid.
 export const inputClass =
-  'min-h-12 w-full rounded-chip border border-mist bg-paper px-4 text-ink aria-[invalid=true]:border-ink aria-[invalid=true]:border-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-crystal'
+  'min-h-12 w-full rounded-chip border border-line bg-ground px-4 text-fg aria-[invalid=true]:border-fg aria-[invalid=true]:border-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue'
 
 type Common = { name: string; label: string; hint?: string; invalid: boolean }
 const idOf = (name: string) => `f-${name.replace('.', '-')}`
@@ -12,7 +12,7 @@ function Shell({ name, label, hint, children }: Omit<Common, 'invalid'> & { chil
     <div className="grid gap-1.5">
       <label htmlFor={idOf(name)} className="font-semibold">{label}</label>
       {children}
-      {hint && <p id={`${idOf(name)}-hint`} className="text-sm text-storm">{hint}</p>}
+      {hint && <p id={`${idOf(name)}-hint`} className="text-sm text-fg-2">{hint}</p>}
     </div>
   )
 }

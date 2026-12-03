@@ -15,7 +15,7 @@ const other = (text: { lang: Locale }, page: Locale) => (text.lang === page ? un
 export function StoryMeta({ t, lang }: { t: PublicTestimonial; lang: Locale }) {
   const who = [t.firstName, t.area].filter(Boolean).join(', ')
   return (
-    <figcaption className="text-[0.9375rem] text-storm">
+    <figcaption className="text-[0.9375rem] text-fg-2">
       {[who || null, t.course?.title ?? null].filter(Boolean).join(' · ')}
       {t.grade && (
         <>
@@ -29,7 +29,7 @@ export function StoryMeta({ t, lang }: { t: PublicTestimonial; lang: Locale }) {
 
 export function StoryCard({ t, lang }: { t: PublicTestimonial; lang: Locale }) {
   return (
-    <figure className="flex w-[min(340px,82vw)] shrink-0 snap-start flex-col gap-4 rounded-card bg-paper-2 p-6 text-ink">
+    <figure className="flex w-[min(340px,82vw)] shrink-0 snap-start flex-col gap-4 rounded-card bg-surface p-6 text-fg">
       {t.quote && (
         <blockquote lang={other(t.quote, lang)} className="text-lg font-medium">
           {t.quote.value}

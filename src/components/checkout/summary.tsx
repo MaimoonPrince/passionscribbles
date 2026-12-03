@@ -9,14 +9,14 @@ type Priced = { lines: Line[]; subtotalPaise: number; shippingPaise: number; tot
 // The order as the server priced it, read-only (checkout and the order page). Changes happen in the bag.
 export function Summary({ quote, words }: { quote: Priced; words: Words }) {
   return (
-    <section aria-labelledby="summary-title" className="grid gap-4 rounded-card border border-mist bg-paper-2 p-5">
+    <section aria-labelledby="summary-title" className="grid gap-4 rounded-card border border-line bg-surface p-5">
       <h2 id="summary-title" className="text-xl font-extrabold">{words.summaryTitle}</h2>
       <ul className="grid gap-3">
         {quote.lines.map((l, i) => (
           <li key={i} className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="font-semibold">{l.title}</p>
-              <p className="text-storm">
+              <p className="text-fg-2">
                 {words.formats[l.format]}
                 {l.style && ` · ${words.styles[l.style]}`} · × {l.quantity}
               </p>
@@ -25,7 +25,7 @@ export function Summary({ quote, words }: { quote: Priced; words: Words }) {
           </li>
         ))}
       </ul>
-      <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-t border-mist pt-3 tabular-nums">
+      <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-t border-line pt-3 tabular-nums">
         <dt>{words.subtotal}</dt>
         <dd className="text-right">{formatInr(quote.subtotalPaise)}</dd>
         <dt>{words.shipping}</dt>

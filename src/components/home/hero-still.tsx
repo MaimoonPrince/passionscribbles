@@ -11,7 +11,7 @@ export function HeroStill({ lang, copy }: { lang: string; copy: Copy }) {
   return (
     <section className="ruled relative min-h-[calc(100svh-88px)] py-12 sm:py-[72px]">
       {/* the single margin line of a ruled notebook page */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-[27px] w-px bg-mist sm:left-[55px]" />
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-[27px] w-px bg-line sm:left-[55px]" />
       <div className="mx-auto max-w-[1200px] pl-11 pr-4 sm:pl-20">
         <Placeholder label={copy.placeholder.handwriting} ratio="3:2" className="mb-7 max-h-[280px] max-w-[940px] !aspect-auto h-[clamp(150px,24vw,280px)]" />
         <p className="mb-7 max-w-[62ch] text-[clamp(1.125rem,1.8vw,1.375rem)] font-medium">{copy.home.heroLine}</p>

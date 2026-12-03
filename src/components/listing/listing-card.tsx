@@ -8,9 +8,9 @@ import { quietButton } from '@/components/ui/button-styles'
 import type { CardData } from '@/lib/catalogue/load'
 
 const BADGE = {
-  'best-seller': 'bg-slate text-paper',
-  new: 'bg-crystal text-ink',
-  pdf: 'border border-mist bg-paper text-ink',
+  'best-seller': 'bg-sun text-ink',
+  new: 'bg-mint text-ink',
+  pdf: 'border border-line bg-ground text-fg',
 }
 
 // The card in docs/05 section 7.2 and docs/mockups/home-v2.html. The whole card is one link.
@@ -18,7 +18,7 @@ export function ListingCard({ card, toConfirm, titleAs: Title = 'h3' }: { card: 
   return (
     <Link
       href={card.href}
-      className="group flex flex-col rounded-card border border-mist bg-paper-2 p-4 transition-shadow duration-[240ms] hover:shadow-card"
+      className="group flex flex-col rounded-card border border-line bg-surface p-4 transition-shadow duration-[240ms] hover:shadow-card"
     >
       <div className="relative mb-[26px]">
         {card.cover ? (
@@ -42,26 +42,26 @@ export function ListingCard({ card, toConfirm, titleAs: Title = 'h3' }: { card: 
       </div>
 
       <Title className="mb-1.5 text-[clamp(1.125rem,1.6vw,1.375rem)] font-semibold leading-tight tracking-[-0.01em]">{card.title}</Title>
-      <p className="mb-4 line-clamp-2 text-storm">{card.description ?? toConfirm}</p>
+      <p className="mb-4 line-clamp-2 text-fg-2">{card.description ?? toConfirm}</p>
 
       <ul className="mb-4 grid grid-cols-2 gap-x-3 gap-y-2.5 text-sm">
         {card.meta.map((m) => {
           const Icon = ICONS[m.icon]
           return (
             <li key={m.icon} className="flex min-w-0 items-start gap-2">
-              <Icon aria-hidden className="mt-0.5 size-[18px] shrink-0 text-steel" />
+              <Icon aria-hidden className="mt-0.5 size-[18px] shrink-0 text-fg-2" />
               <span className="min-w-0">{m.text}</span>
             </li>
           )
         })}
       </ul>
 
-      {card.proof.length > 0 && <p className="mb-4 text-sm font-semibold text-storm">{card.proof.join(' · ')}</p>}
+      {card.proof.length > 0 && <p className="mb-4 text-sm font-semibold text-fg-2">{card.proof.join(' · ')}</p>}
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-mist pt-3.5">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3.5">
         <span className="text-xl font-extrabold tabular-nums">
           {card.price}
-          {card.priceToConfirm && <span className="block text-[0.8125rem] font-semibold text-storm">{toConfirm}</span>}
+          {card.priceToConfirm && <span className="block text-[0.8125rem] font-semibold text-fg-2">{toConfirm}</span>}
         </span>
         <span className={quietButton}>
           {card.cta}

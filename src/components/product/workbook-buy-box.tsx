@@ -51,7 +51,7 @@ export function WorkbookBuyBox({ variants, outOfStock, cover, promises, bagHref,
   }
 
   return (
-    <div id="buy-box" className="grid scroll-mt-24 gap-5 rounded-card border border-mist bg-paper-2 p-5 shadow-card">
+    <div id="buy-box" className="grid scroll-mt-24 gap-5 rounded-card border border-line bg-surface p-5 shadow-card">
       <div className="grid grid-cols-[96px_1fr] items-center gap-4">
         {cover ? (
           <div className="relative aspect-[4/3] overflow-hidden rounded-chip">
@@ -62,7 +62,7 @@ export function WorkbookBuyBox({ variants, outOfStock, cover, promises, bagHref,
         )}
         <p className="text-2xl font-extrabold tabular-nums">
           {price}
-          {variant && !variant.confirmed && !outOfStock && <span className="block text-[0.8125rem] font-semibold text-storm">{words.toConfirm}</span>}
+          {variant && !variant.confirmed && !outOfStock && <span className="block text-[0.8125rem] font-semibold text-fg-2">{words.toConfirm}</span>}
         </p>
       </div>
 
@@ -93,11 +93,11 @@ export function WorkbookBuyBox({ variants, outOfStock, cover, promises, bagHref,
         <button ref={button} type="button" disabled={!canAdd} onClick={add} className={`${primaryButton} w-full disabled:cursor-not-allowed disabled:opacity-60`}>
           {words.addToBag}
         </button>
-        <p role="status" className="mt-2 min-h-5 text-sm text-storm">
+        <p role="status" className="mt-2 min-h-5 text-sm text-fg-2">
           {status === 'added' && (
             <>
               {words.added}{' '}
-              <Link href={bagHref} className="font-semibold text-slate underline underline-offset-2">
+              <Link href={bagHref} className="font-semibold text-fg underline underline-offset-2">
                 {words.viewBag}
               </Link>
             </>
@@ -110,7 +110,7 @@ export function WorkbookBuyBox({ variants, outOfStock, cover, promises, bagHref,
         <ul className="grid gap-2">
           {promises.map((p, i) => (
             <li key={i} className="flex gap-2">
-              <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-steel" />
+              <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-fg-2" />
               <span className="min-w-0">{p}</span>
             </li>
           ))}

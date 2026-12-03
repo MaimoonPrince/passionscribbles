@@ -28,8 +28,8 @@ export default async function CoursePage({ params }: { params: Promise<{ lang: s
   return (
     <div className="mx-auto grid max-w-[1200px] gap-12 px-4 py-10 lg:grid-cols-[minmax(0,680px)_360px] lg:justify-between">
       <div className="grid min-w-0 gap-8 lg:col-start-1">
-        {proof.length > 0 && <p className="font-semibold text-storm">{proof.join(' · ')}</p>}
-        <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-slate [&:lang(hi)]:tracking-normal [&:lang(ta)]:tracking-normal">{c.title}</h1>
+        {proof.length > 0 && <p className="font-semibold text-fg-2">{proof.join(' · ')}</p>}
+        <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-fg [&:lang(hi)]:tracking-normal [&:lang(ta)]:tracking-normal">{c.title}</h1>
         <Facts items={courseMeta(c, batches[0] ?? null, lang, copy)} />
         <Gallery label={copy.product.gallery} images={[toImage(c.cover)]} coverLabel={copy.card.coursePhoto} pageLabel={copy.product.samplePage} emptySlots={1} />
       </div>

@@ -32,14 +32,14 @@ export default async function StudentResultsPage({ params, searchParams }: Props
   const pairs = shown.filter((t) => t.before && t.after)
   const stories = shown.filter((t) => t.quote)
   const pill = (active: boolean) =>
-    `inline-flex min-h-11 items-center rounded-pill border px-4 font-semibold ${active ? 'border-slate bg-slate text-paper' : 'border-mist bg-paper-2 text-ink hover:border-slate'}`
+    `inline-flex min-h-11 items-center rounded-pill border px-4 font-semibold ${active ? 'border-blue bg-blue text-cream' : 'border-line bg-surface text-fg hover:border-fg'}`
 
   return (
     <>
       <section className={section}>
         <div className={wrap}>
           <h1 className={`${h2} mb-4`}>{copy.results.title}</h1>
-          <p className="mb-8 max-w-[62ch] text-lg text-storm">{copy.results.intro}</p>
+          <p className="mb-8 max-w-[62ch] text-lg text-fg-2">{copy.results.intro}</p>
 
           {courses.length > 1 && (
             <nav aria-label={copy.results.filterLabel} className="mb-8 flex flex-wrap gap-2">
@@ -64,9 +64,9 @@ export default async function StudentResultsPage({ params, searchParams }: Props
       </section>
 
       {stories.length > 0 && (
-        <section className="rounded-t-card bg-slate pb-[88px] pt-16 text-paper">
+        <section className="rounded-t-card bg-night pb-[88px] pt-16 text-cream">
           <div className={wrap}>
-            <h2 className={`${h2} mb-8 !text-paper`}>{copy.results.storiesHeading}</h2>
+            <h2 className={`${h2} mb-8 !text-cream`}>{copy.results.storiesHeading}</h2>
             <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3">
               {stories.map((t) => (
                 <StoryCard key={t.id} t={t} lang={lang} />

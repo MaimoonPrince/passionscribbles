@@ -19,7 +19,7 @@ export function ProofReel({ tiles, copy }: { tiles: ReelTile[]; copy: Copy }) {
     return t ? (
       <figure key={i} className="relative h-[220px] w-[320px] shrink-0 overflow-hidden rounded-card">
         <Image src={t.url} alt={t.alt} fill sizes="320px" className="object-cover" />
-        <figcaption className="label absolute bottom-3 left-3 rounded-chip bg-paper-2 px-2 py-0.5">{label}</figcaption>
+        <figcaption className="label absolute bottom-3 left-3 rounded-chip bg-surface px-2 py-0.5">{label}</figcaption>
       </figure>
     ) : (
       <Placeholder key={i} label={`${label} · ${copy.placeholder.studentPage}`} ratio="3:2" className="h-[220px] w-[320px] shrink-0 !aspect-auto" />

@@ -65,7 +65,7 @@ export function ContactForm({ lang, siteKey, words }: { lang: Locale; siteKey: s
     setState('idle')
   }
 
-  if (state === 'done') return <p role="status" className="rounded-chip border border-mist bg-paper-2 p-4">{words.done}</p>
+  if (state === 'done') return <p role="status" className="rounded-chip border border-line bg-surface p-4">{words.done}</p>
 
   return (
     <form onSubmit={submit} className="grid gap-4">
@@ -83,7 +83,7 @@ export function ContactForm({ lang, siteKey, words }: { lang: Locale; siteKey: s
       <div className="grid gap-1.5">
         <label htmlFor="f-message" className="font-semibold">{words.message}</label>
         <textarea id="f-message" name="message" required minLength={10} maxLength={2000} rows={6} aria-describedby="f-message-hint" className={`${inputClass} py-3`} />
-        <p id="f-message-hint" className="text-sm text-storm">{words.childNote}</p>
+        <p id="f-message-hint" className="text-sm text-fg-2">{words.childNote}</p>
       </div>
       {/* People never see this field; bots fill it in. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -91,7 +91,7 @@ export function ContactForm({ lang, siteKey, words }: { lang: Locale; siteKey: s
         <input id="f-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="cf-turnstile" data-sitekey={siteKey} data-language={lang} data-theme="light" />
-      {error && <p role="alert" className="rounded-chip border-2 border-ink p-3 font-semibold">{error}</p>}
+      {error && <p role="alert" className="rounded-chip border-2 border-fg p-3 font-semibold">{error}</p>}
       <button type="submit" disabled={state === 'sending'} className={`${primaryButton} w-full disabled:opacity-60`}>
         {state === 'sending' ? words.sending : words.send}
       </button>
