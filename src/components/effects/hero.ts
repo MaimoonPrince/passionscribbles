@@ -1,4 +1,5 @@
 import { createLettering } from '@/components/effects/lettering'
+import { createSilk } from '@/components/effects/silk'
 import { createGovernor } from '@/lib/effects/governor'
 import { createLoop } from '@/lib/effects/loop'
 
@@ -11,13 +12,14 @@ export async function startHero(hero: HTMLElement, stage: HTMLElement) {
   const stop = () => {
     loop.governor.level = 0
     delete stage.dataset.live // the still lettering shows again
-    for (const c of stage.querySelectorAll('canvas')) c.remove()
+    for (const c of hero.querySelectorAll('canvas')) c.remove() // the lettering's and the silk's
   }
 
   const lettering = await createLettering(stage, loop, phone, stop)
   if (!lettering) return // no WebGL: the still stays
   const level = lettering.setLevel
   lettering.setLevel = (l) => (l === 0 ? stop() : level(l))
+  const silk = createSilk(hero, stage, lettering, loop)
 
   hero.addEventListener('pointermove', (e) => {
     const r = hero.getBoundingClientRect()
@@ -34,6 +36,7 @@ export async function startHero(hero: HTMLElement, stage: HTMLElement) {
       if (innerWidth === width || loop.governor.level === 0) return
       width = innerWidth
       lettering.resize()
+      silk.resize()
     }, 200)
   })
 }
