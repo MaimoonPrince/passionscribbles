@@ -1,3 +1,4 @@
+import { yieldToPage } from '@/components/effects/gl'
 import { createLettering } from '@/components/effects/lettering'
 import { createSilk } from '@/components/effects/silk'
 import { createGovernor } from '@/lib/effects/governor'
@@ -19,6 +20,7 @@ export async function startHero(hero: HTMLElement, stage: HTMLElement) {
   if (!lettering) return // no WebGL: the still stays
   const level = lettering.setLevel
   lettering.setLevel = (l) => (l === 0 ? stop() : level(l))
+  await yieldToPage() // the silk reads the image next; a separate task keeps start-up out of long tasks
   const silk = createSilk(hero, stage, lettering, loop)
 
   hero.addEventListener('pointermove', (e) => {

@@ -22,7 +22,8 @@ export function HeroLettering({ lang, copy }: { lang: string; copy: Copy }) {
             alt=""
             width={LETTERING.width}
             height={LETTERING.height}
-            priority
+            preload
+            fetchPriority="high"
             unoptimized
             sizes="(min-width: 1180px) 1100px, 100vw"
             className="absolute inset-0 size-full transition-opacity duration-500 group-data-[live]:opacity-[0.13]"

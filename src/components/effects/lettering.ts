@@ -1,4 +1,4 @@
-import { loadImage, program, quad } from '@/components/effects/gl'
+import { loadImage, program, quad, yieldToPage } from '@/components/effects/gl'
 import { token } from '@/lib/effects/colour'
 import { pixelRatio, type Level } from '@/lib/effects/governor'
 import type { Effect, Loop } from '@/lib/effects/loop'
@@ -47,6 +47,7 @@ export async function createLettering(stage: HTMLElement, loop: Loop, phone: boo
   if (!gl) return null
   const image = await loadImage('/lettering/lettering.webp')
   const prg = program(gl, VS, FS)
+  await yieldToPage() // the shader compile and the texture upload are the heavy steps: one task each
   quad(gl)
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE)
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)

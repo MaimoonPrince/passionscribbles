@@ -37,6 +37,9 @@ export function quad(gl: WebGLRenderingContext) {
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
 }
 
+// Ends the current task so the browser can handle input and paint between slow set-up steps.
+export const yieldToPage = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
+
 /** Loads an image with the load event, not img.decode(): some browsers put decode() off for tabs they aren't showing. */
 export const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
