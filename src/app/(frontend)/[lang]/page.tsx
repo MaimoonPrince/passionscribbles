@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { FreeSheet } from '@/components/home/free-sheet'
-import { HeroStill } from '@/components/home/hero-still'
+import { HeroLettering } from '@/components/home/hero-lettering'
 import { HomeMotion } from '@/components/home/home-motion'
 import { BeforeAfterWall, HomeFaq, PerfectFor, TeacherSection } from '@/components/home/lower-sections'
 import { FeaturedOffer, StoriesSlab } from '@/components/home/offer-and-stories'
@@ -34,7 +34,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   return (
     <>
       <h1 className="sr-only">{copy.home.h1}</h1>
-      <HeroStill lang={lang} copy={copy} />
+      <HeroLettering lang={lang} copy={copy} />
       <ProofReel tiles={tiles} copy={copy} />
       <HomePromise copy={copy} paragraph={home.promise ?? null} reasons={(home.reasons ?? []).map((r) => r.text)} />
       <Listing lang={lang} initial="workbooks" navigate={false} />
