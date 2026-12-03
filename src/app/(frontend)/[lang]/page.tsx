@@ -5,6 +5,7 @@ import { HeroLettering } from '@/components/home/hero-lettering'
 import { HomeMotion } from '@/components/home/home-motion'
 import { BeforeAfterWall, HomeFaq, PerfectFor, TeacherSection } from '@/components/home/lower-sections'
 import { FeaturedOffer, StoriesSlab } from '@/components/home/offer-and-stories'
+import { DrawingBand } from '@/components/home/drawing-band'
 import { HomePromise } from '@/components/home/promise'
 import { ProofReel, type ReelTile } from '@/components/home/proof-reel'
 import { Listing } from '@/components/listing/listing'
@@ -38,6 +39,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <ProofReel tiles={tiles} copy={copy} />
       <HomePromise copy={copy} paragraph={home.promise ?? null} reasons={(home.reasons ?? []).map((r) => r.text)} />
       <Listing lang={lang} initial="workbooks" navigate={false} />
+      <DrawingBand copy={copy} />
       <FeaturedOffer lang={lang} offer={home.offer} />
       <StoriesSlab copy={copy} lang={lang} stories={testimonials} />
       <BeforeAfterWall copy={copy} pairs={testimonials} />
