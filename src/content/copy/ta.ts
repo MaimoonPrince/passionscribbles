@@ -12,6 +12,7 @@ export const ta: Copy = {
     label: 'முதன்மை',
     workbooks: 'பயிற்சி நூல்கள்',
     courses: 'வகுப்புகள்',
+    drawing: 'ஓவியம்',
     results: 'மாணவர் முன்னேற்றம்',
     about: 'எங்களைப் பற்றி',
     blog: 'வலைப்பதிவு',
@@ -25,6 +26,7 @@ export const ta: Copy = {
     menu: 'மெனு',
     close: 'மூடு',
     language: 'மொழி',
+    brands: 'எங்கள் பிராண்டுகள்',
   },
   footer: {
     findOrder: 'என் ஆர்டரைக் கண்டுபிடிக்க',

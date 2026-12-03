@@ -11,6 +11,7 @@ export const en = {
     label: 'Main',
     workbooks: 'Workbooks',
     courses: 'Courses',
+    drawing: 'Drawing',
     results: 'Student Results',
     about: 'About',
     blog: 'Blog',
@@ -24,6 +25,7 @@ export const en = {
     menu: 'Menu',
     close: 'Close',
     language: 'Language',
+    brands: 'Our brands',
   },
   footer: {
     findOrder: 'Find my order',

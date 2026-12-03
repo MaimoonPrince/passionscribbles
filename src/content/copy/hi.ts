@@ -12,6 +12,7 @@ export const hi: Copy = {
     label: 'मुख्य',
     workbooks: 'वर्कबुक',
     courses: 'कोर्स',
+    drawing: 'ड्राइंग',
     results: 'छात्रों के परिणाम',
     about: 'हमारे बारे में',
     blog: 'ब्लॉग',
@@ -25,6 +26,7 @@ export const hi: Copy = {
     menu: 'मेनू',
     close: 'बंद करें',
     language: 'भाषा',
+    brands: 'हमारे ब्रांड',
   },
   footer: {
     findOrder: 'मेरा ऑर्डर खोजें',
