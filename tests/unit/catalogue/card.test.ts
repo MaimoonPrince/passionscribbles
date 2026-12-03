@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { courseMeta, nextTabIndex, priceLabel, proofItems, workbookMeta } from '@/lib/catalogue/card'
+import { courseMeta, nextTabIndex, priceLabel, proofItems, splitBySubject, workbookMeta } from '@/lib/catalogue/card'
 import { getCopy } from '@/content/copy'
 
 const en = getCopy('en')
@@ -87,5 +87,20 @@ describe('nextTabIndex: arrow keys move between tabs (a proper tablist)', () => 
 
   it('ignores other keys', () => {
     expect(nextTabIndex('Enter', 0, 2)).toBeNull()
+  })
+})
+
+describe('splitBySubject (D-052)', () => {
+  it('puts drawing courses under Drawing and every other subject under Courses, keeping the order', () => {
+    const list = [
+      { id: 1, subject: 'handwriting' },
+      { id: 2, subject: 'drawing' },
+      { id: 3, subject: 'other' },
+      { id: 4, subject: null }, // a course saved before the field existed
+      { id: 5, subject: 'drawing' },
+    ]
+    const { courses, drawing } = splitBySubject(list)
+    expect(courses.map((c) => c.id)).toEqual([1, 3, 4])
+    expect(drawing.map((c) => c.id)).toEqual([2, 5])
   })
 })

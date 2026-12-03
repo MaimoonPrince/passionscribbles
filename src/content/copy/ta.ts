@@ -155,8 +155,10 @@ export const ta: Copy = {
     heading: 'பயிற்சி நூல்களும் வகுப்புகளும்',
     workbooks: 'பயிற்சி நூல்கள்',
     courses: 'வகுப்புகள்',
+    drawing: 'ஓவியம்',
     emptyWorkbooks: 'இன்னும் பயிற்சி நூல்கள் இல்லை.',
     emptyCourses: 'இன்னும் வகுப்புகள் இல்லை.',
+    emptyDrawing: 'ஓவிய வகுப்புகள் விரைவில்.',
   },
   card: {
     from: 'தொடக்க விலை',

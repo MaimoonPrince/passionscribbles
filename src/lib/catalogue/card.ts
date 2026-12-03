@@ -78,3 +78,8 @@ export function nextTabIndex(key: string, current: number, count: number): numbe
   if (key === 'End') return count - 1
   return null
 }
+
+/** Drawing courses go under the Drawing tab, every other subject under Courses (D-052). */
+export function splitBySubject<T extends { subject?: string | null }>(courses: T[]): { courses: T[]; drawing: T[] } {
+  return { courses: courses.filter((c) => c.subject !== 'drawing'), drawing: courses.filter((c) => c.subject === 'drawing') }
+}

@@ -22,6 +22,18 @@ export const Courses: CollectionConfig = {
     { name: 'title', type: 'text', required: true, localized: true },
     slugField,
     publishedField,
+    {
+      name: 'subject',
+      type: 'select',
+      required: true,
+      defaultValue: 'handwriting',
+      options: [
+        { label: 'Handwriting', value: 'handwriting' },
+        { label: 'Drawing', value: 'drawing' },
+        { label: 'Other', value: 'other' },
+      ],
+      admin: { position: 'sidebar', description: 'Drawing courses show under the Drawing tab; the rest under Courses (D-052).' },
+    },
     descriptionField,
     coverField,
     {

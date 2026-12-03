@@ -312,6 +312,10 @@ export interface Course {
    */
   published?: boolean | null;
   /**
+   * Drawing courses show under the Drawing tab; the rest under Courses (D-052).
+   */
+  subject: 'handwriting' | 'drawing' | 'other';
+  /**
    * About 20 words: what it does for the child (founder form Q16 / Q29).
    */
   description?: string | null;
@@ -914,6 +918,7 @@ export interface CoursesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   published?: T;
+  subject?: T;
   description?: T;
   cover?: T;
   classesPerWeek?: T;

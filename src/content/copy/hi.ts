@@ -155,8 +155,10 @@ export const hi: Copy = {
     heading: 'वर्कबुक और कोर्स',
     workbooks: 'वर्कबुक',
     courses: 'कोर्स',
+    drawing: 'ड्राइंग',
     emptyWorkbooks: 'अभी कोई वर्कबुक नहीं है।',
     emptyCourses: 'अभी कोई कोर्स नहीं है।',
+    emptyDrawing: 'ड्राइंग कक्षाएँ जल्द आ रही हैं।',
   },
   card: {
     from: 'शुरुआत',

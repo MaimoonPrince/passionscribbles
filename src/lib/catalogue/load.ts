@@ -5,7 +5,7 @@ import { cache } from 'react'
 import { getCopy } from '@/content/copy'
 import type { Locale } from '@/lib/i18n'
 
-import { courseMeta, priceLabel, proofItems, workbookMeta, type MetaItem } from './card'
+import { courseMeta, priceLabel, proofItems, splitBySubject, workbookMeta, type MetaItem } from './card'
 
 // Server-only: published workbooks and courses, shaped for the listing card (docs/05 section 7.2).
 export type CardData = {
@@ -66,7 +66,8 @@ export const getListing = cache(async (lang: Locale) => {
     cta: copy.card.viewWorkbook,
   }))
 
-  const courseCards: CardData[] = courses.docs.map((c) => ({
+  const bySubject = splitBySubject(courses.docs)
+  const courseCard = (c: (typeof courses.docs)[number]): CardData => ({
     key: `c-${c.id}`,
     href: `/${lang}/courses/${c.slug}`,
     title: c.title,
@@ -79,7 +80,7 @@ export const getListing = cache(async (lang: Locale) => {
     price: c.feePaise != null ? priceLabel([c.feePaise], false, copy) : copy.card.toConfirm,
     priceToConfirm: c.feePaise != null && !c.feeConfirmed,
     cta: copy.card.viewCourse,
-  }))
+  })
 
-  return { workbooks, courses: courseCards }
+  return { workbooks, courses: bySubject.courses.map(courseCard), drawing: bySubject.drawing.map(courseCard) }
 })

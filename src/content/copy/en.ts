@@ -154,8 +154,10 @@ export const en = {
     heading: 'Workbooks and courses',
     workbooks: 'Workbooks',
     courses: 'Courses',
+    drawing: 'Drawing',
     emptyWorkbooks: 'No workbooks yet.',
     emptyCourses: 'No courses yet.',
+    emptyDrawing: 'Drawing classes are coming soon.',
   },
   card: {
     from: 'From',

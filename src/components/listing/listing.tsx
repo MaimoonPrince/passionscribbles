@@ -1,15 +1,15 @@
 import { ListingCard } from '@/components/listing/listing-card'
-import { ListingTabs } from '@/components/listing/listing-tabs'
+import { ListingTabs, type Tab } from '@/components/listing/listing-tabs'
 import { getCopy } from '@/content/copy'
 import { getListing, type CardData } from '@/lib/catalogue/load'
 import type { Locale } from '@/lib/i18n'
 
-type Props = { lang: Locale; initial: 'workbooks' | 'courses'; navigate: boolean; headingLevel?: 'h1' | 'h2' }
+type Props = { lang: Locale; initial: Tab; navigate: boolean; headingLevel?: 'h1' | 'h2' }
 
 // The listing (docs/05 section 7): heading, tabs with real counts, and a 1/2/3-column grid of cards.
 export async function Listing({ lang, initial, navigate, headingLevel = 'h2' }: Props) {
   const copy = getCopy(lang)
-  const { workbooks, courses } = await getListing(lang)
+  const { workbooks, courses, drawing } = await getListing(lang)
   const Heading = headingLevel
 
   const grid = (cards: CardData[], empty: string) =>
@@ -35,9 +35,13 @@ export async function Listing({ lang, initial, navigate, headingLevel = 'h2' }: 
           initial={initial}
           navigate={navigate}
           label={copy.listing.heading}
-          labels={{ workbooks: copy.listing.workbooks, courses: copy.listing.courses }}
-          counts={{ workbooks: workbooks.length, courses: courses.length }}
-          panels={{ workbooks: grid(workbooks, copy.listing.emptyWorkbooks), courses: grid(courses, copy.listing.emptyCourses) }}
+          labels={{ workbooks: copy.listing.workbooks, courses: copy.listing.courses, drawing: copy.listing.drawing }}
+          counts={{ workbooks: workbooks.length, courses: courses.length, drawing: drawing.length }}
+          panels={{
+            workbooks: grid(workbooks, copy.listing.emptyWorkbooks),
+            courses: grid(courses, copy.listing.emptyCourses),
+            drawing: grid(drawing, copy.listing.emptyDrawing),
+          }}
         />
       </div>
     </section>

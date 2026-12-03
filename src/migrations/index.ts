@@ -14,6 +14,7 @@ import * as migration_20261124_170159_about from './20261124_170159_about';
 import * as migration_20261124_170450_posts from './20261124_170450_posts';
 import * as migration_20261124_170824_enquiries from './20261124_170824_enquiries';
 import * as migration_20261124_171131_settings_public_area from './20261124_171131_settings_public_area';
+import * as migration_20261203_100030_courses_subject from './20261203_100030_courses_subject';
 
 export const migrations = [
   {
@@ -94,6 +95,11 @@ export const migrations = [
   {
     up: migration_20261124_171131_settings_public_area.up,
     down: migration_20261124_171131_settings_public_area.down,
-    name: '20261124_171131_settings_public_area'
+    name: '20261124_171131_settings_public_area',
+  },
+  {
+    up: migration_20261203_100030_courses_subject.up,
+    down: migration_20261203_100030_courses_subject.down,
+    name: '20261203_100030_courses_subject'
   },
 ];
