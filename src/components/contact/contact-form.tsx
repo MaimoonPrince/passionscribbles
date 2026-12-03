@@ -11,6 +11,21 @@ import { TURNSTILE_SCRIPT } from '@/lib/turnstile'
 
 const KINDS = ['general', 'course', 'workbook', 'school', 'other'] as const
 
+// Cloudflare's script, once loaded (src/lib/turnstile.ts). Each token works once, so after any failed
+// try the widget is reset and the visitor ticks it again.
+declare global {
+  interface Window {
+    turnstile?: { reset: (widget?: string | HTMLElement) => void }
+  }
+}
+const resetCheck = () => {
+  try {
+    window.turnstile?.reset()
+  } catch {
+    // the widget isn't there (script blocked or not loaded yet): nothing to reset
+  }
+}
+
 // The contact form (docs/05 6.3; plan R7 step 10). Shown only when Turnstile is set up; the server
 // checks everything again (src/lib/contact/handler.ts). Cloudflare's widget adds its token to the form.
 export function ContactForm({ lang, siteKey, words }: { lang: Locale; siteKey: string; words: Copy['contact'] }) {
@@ -22,6 +37,8 @@ export function ContactForm({ lang, siteKey, words }: { lang: Locale; siteKey: s
     const f = new FormData(e.currentTarget)
     const text = (k: string) => String(f.get(k) ?? '').trim()
     if (!text('email') && !text('phone')) return setError(words.needContact)
+    // Without a ticked "Verify you are human" the server can only refuse; say what to do instead.
+    if (!text('cf-turnstile-response')) return setError(words.needCheck)
     setState('sending')
     setError(null)
     try {
@@ -44,6 +61,7 @@ export function ContactForm({ lang, siteKey, words }: { lang: Locale; siteKey: s
     } catch {
       setError(words.failed)
     }
+    resetCheck()
     setState('idle')
   }
 

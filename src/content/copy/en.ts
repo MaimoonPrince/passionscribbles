@@ -97,6 +97,7 @@ export const en = {
     sending: 'Sending…',
     done: "Thank you. We've got your message and will reply soon.",
     needContact: 'Please give an email or a phone number, so we can reply.',
+    needCheck: "Please tick 'Verify you are human' below the message, then press Send.",
     invalid: 'Please check your name, contact and message (at least a few words).',
     checkFailed: "The spam check didn't pass. Please try again.",
     rateLimited: 'Too many messages from here. Please try again in an hour, or message us on WhatsApp.',
