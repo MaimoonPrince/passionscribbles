@@ -390,13 +390,17 @@ The AI **stops and asks** before anything that costs money, creates an account, 
 
 # 11 · THE NEVER LIST
 
-- No `#FFFFFF`, no `#000000`, no neutral grey, in any declaration, overlays and shadows included.
-- No colour outside the ten tokens. No WhatsApp green, no Razorpay blue, no red sale tags.
-- No gradient anywhere. No glass cards, no glow, no neon.
+Updated 3 Dec 2026 for redesign v2 (`docs/08`, D-045 to D-047): the colours, the glow rule, the handwriting rule and the motion rule changed.
+
+- No `#000000`, no neutral grey, in any declaration, overlays and shadows included.
+- No colour outside the eleven tokens of D-045 (and `dusk` for dark-theme cards). No WhatsApp green, no Razorpay blue, no red sale tags.
+- No gradient in the layout. No glass cards, no neon. Soft glow exists only inside the hero and Drawing canvases.
+- No stickers, ink outlines, hard (offset) shadows, doodles or dotted paper.
 - No radius outside `12 / 24 / 999`. No shadow outside the one family.
-- No handwriting or script font. The only handwriting is the recorded strokes.
+- No handwriting or script font. The only handwriting is Maimoon's own lettering from her video (D-049).
 - No uppercase or letter-spacing on Tamil or Hindi.
-- No timer-driven motion except the scroll cue. No autoplay carousel, no marquee, no parallax on text, no cursor follower.
+- No timer-driven motion except the scroll cue and the hero's one-time lettering reveal with its silk. No autoplay carousel, no marquee, no parallax on text. Pointer-following only inside the hero (tilt, silk) and on the painting board.
+- No effect (WebGL, canvas animation) on bag, checkout, order, staff, admin, invoice or policy pages; effects are lazy chunks, never in first-load JS, off for reduced motion, Save-Data and Lite.
 - No emoji as icons or section markers. Icons are `lucide-react`, with a text label beside every one.
 - No invented number, rating, review, name or "trusted by" row. Null hides the element.
 - No stock or AI imagery. No AI-drawn lettering.

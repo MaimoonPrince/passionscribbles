@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passion Scribbles Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Tamil:wght@500;700&display=swap">
+<link rel="preload" as="image" href="lettering-still.webp">
+<style>
+/* VOICE: friendly art school for families; calm, generous, joyful, never loud.
+   IDEA: funwithdrawing's rhythm: a night stage where Maimoon's own lettering writes itself, then bright pages.
+   PICTURE: her calligraphy from the video, revealed in her real stroke order, silk threads trailing the pen.
+   COLOUR and TYPE: night stage, cream and white pages; sun, coral, blue, mint, lilac as accents. Anek in three scripts.
+   LAYOUT: header; hero (art reel, lettering, line, buttons); help; listing tabs; lilac drawing band with fluid; stories; teacher; brands; FAQ; footer. */
+:root{color-scheme:light;
+  --night:#0E0B1F;--night2:#1A1630;--cream:#FFF7EC;--paper:#FFFFFF;--ink:#15120E;--ink2:#4A4339;
+  --sun:#FFC928;--coral:#FF5A3C;--blue:#2F5BFF;--mint:#1FC79A;--lilac:#B9A6FF;--blush:#FFD3C9;
+  --r:24px;--soft:0 1px 2px rgba(21,18,14,.06),0 12px 32px rgba(21,18,14,.10);
+  --text:"Anek Latin","Anek Tamil","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}
+.sub{color:var(--ink2);max-width:58ch;margin:12px 0 0}
+.mark{font-size:13px;color:var(--ink2)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(14,11,31,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--cream)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-block:14px}
+.logo{font-weight:800;font-stretch:112%;font-size:21px;text-decoration:none;letter-spacing:-.01em}
+.brands{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;line-height:1.2}
+.pill.mp{background:rgba(47,91,255,.22);color:#C9D4FF;box-shadow:inset 0 0 0 1px rgba(47,91,255,.6)}
+.pill.mk{background:rgba(185,166,255,.2);color:#E3DAFF;box-shadow:inset 0 0 0 1px rgba(185,166,255,.6)}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto;font-size:15px;font-weight:500}
+nav a{text-decoration:none;opacity:.88;padding:6px 0}nav a:hover{opacity:1}
+.bag{font-weight:700;font-size:15px;text-decoration:none;padding:9px 16px;border-radius:999px;background:var(--sun);color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:14px;font:700 16px/1 var(--text);text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:focus-visible,.tab:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.b-lilac{background:var(--lilac);color:var(--ink)}.b-lilac:hover{background:#CBBCFF}
+.b-dark{background:var(--night2);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(255,247,236,.18)}.b-dark:hover{background:#26203F}
+.b-ink{background:var(--ink);color:var(--cream)}
+
+/* hero */
+.hero{background:var(--night);color:var(--cream);position:relative;overflow:hidden;padding-bottom:clamp(40px,6vw,80px)}
+.hero>.wrap,.reel{position:relative;z-index:1}
+#silk{z-index:0}
+.reel{display:flex;gap:14px;padding:22px 0 8px;width:max-content;will-change:transform}
+.reel .t{width:clamp(120px,13vw,170px);aspect-ratio:3/4;border-radius:18px;display:flex;align-items:flex-end;padding:10px;font-size:12px;font-weight:600;color:var(--ink)}
+.reel .t span{background:rgba(255,255,255,.75);border-radius:999px;padding:2px 9px}
+.stage{position:relative;max-width:1100px;margin:clamp(10px,2vw,24px) auto 0;aspect-ratio:1490/923}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#silk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage canvas{opacity:0;transition:opacity .5s}
+.stage.live canvas{opacity:1}.stage.live img{opacity:.13} /* a faint tracing guide her pen writes over */
+.menu{display:none;margin-left:auto;font:600 15px var(--text);color:var(--cream);background:transparent;border:1px solid rgba(255,247,236,.3);border-radius:999px;padding:8px 14px;cursor:pointer}
+.stage img{transition:opacity .5s}
+.hero-copy{position:relative;text-align:center;margin-top:clamp(4px,1vw,12px)}
+.hero-copy p{font-size:clamp(18px,1.8vw,22px);opacity:.88;margin:0 auto 22px;max-width:40ch}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* help */
+.band{padding-block:clamp(48px,7vw,104px)}
+.help{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
+.list li{display:flex;gap:16px;padding:14px 0;border-top:1px solid rgba(21,18,14,.12)}
+.list li b{color:var(--blue);font-variant-numeric:tabular-nums;font-weight:700;min-width:22px}
+.photo{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,var(--blush),#FFE9B8);display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink2);font-size:14px;box-shadow:var(--soft)}
+
+/* listing */
+.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:var(--paper);box-shadow:var(--soft);margin:28px 0 30px;flex-wrap:wrap}
+.tab{border:0;background:transparent;font:700 16px/1 var(--text);padding:12px 18px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.tab small{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:8px;border-radius:50%;background:rgba(21,18,14,.08);font-size:12px}
+.tab[aria-selected=true]{background:var(--night);color:var(--cream)}.tab[aria-selected=true] small{background:var(--lilac);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--soft);overflow:hidden;display:flex;flex-direction:column}
+.cover{aspect-ratio:4/3;position:relative;display:grid;place-items:center;font-size:13px;color:var(--ink2)}
+.badge{position:absolute;right:14px;bottom:-14px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--paper);box-shadow:var(--soft)}
+.cbody{padding:24px 20px 20px;display:grid;gap:10px;flex:1}
+.cbody h3{font-size:21px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px;color:var(--ink2)}
+.price{display:flex;align-items:baseline;justify-content:space-between;margin-top:auto;font-weight:800;font-size:22px;font-stretch:112%}
+.price small{font-weight:500;font-size:13px;color:var(--coral);font-stretch:100%}
+
+/* drawing band */
+.draw{background:var(--lilac)}
+.drawgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.steps li{background:rgba(255,255,255,.7);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.steps i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--ink)}
+.easel{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#F3EBDD;box-shadow:0 0 0 10px #fff,0 18px 40px rgba(14,11,31,.28);touch-action:none;cursor:crosshair}
+.easel canvas{position:absolute;inset:0;width:100%;height:100%}
+.easel .hint{position:absolute;inset:0;margin:auto;height:max-content;width:max-content;max-width:86%;text-align:center;font-size:clamp(16px,2vw,20px);font-weight:700;color:var(--ink2);pointer-events:none}
+[hidden]{display:none !important}
+.boardbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn.small{min-height:44px;padding:10px 16px;font-size:15px}
+.b-white{background:#fff;color:var(--ink)}.b-white:hover{background:var(--cream)}
+.credit{font-size:13px;color:#2B2550;margin:10px 0 0}
+
+/* stories, teacher, brands, faq */
+.slab{background:var(--night);color:var(--cream);border-radius:32px 32px 0 0}
+.stories{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 0 8px}
+.story{flex:0 0 min(340px,82vw);scroll-snap-align:start;background:var(--night2);border-radius:var(--r);padding:24px;display:grid;gap:14px}
+.story p{margin:0;font-size:18px}.story span{font-size:14px;opacity:.7}
+.teach{display:grid;grid-template-columns:minmax(220px,380px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,#DCEBFF,var(--lilac));display:grid;place-items:center;text-align:center;padding:20px;color:var(--ink2);font-size:14px;box-shadow:var(--soft)}
+.brandgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.brand{border-radius:var(--r);padding:26px 22px;display:grid;gap:10px;align-content:start}
+.brand h3{font-size:24px}.brand p{margin:0}
+.brand a{font-weight:700}
+.bp{background:var(--sun)}.bm{background:var(--blue);color:#fff}.bk{background:var(--blush)}
+.faq{max-width:820px}
+details{border-top:1px solid rgba(21,18,14,.14);padding:18px 0}
+summary{font-weight:700;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:24px;line-height:1}details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--ink2)}
+footer{background:var(--night);color:var(--cream);padding-block:56px 32px}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+footer h4{margin:0 0 10px;font-size:15px;color:var(--lilac)}
+footer a{display:block;text-decoration:none;opacity:.85;padding:3px 0;font-size:15px}
+.also{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,247,236,.15);display:flex;flex-wrap:wrap;gap:12px 20px;font-size:14px;opacity:.85}
+
+/* prototype panel */
+.panel{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:30;background:rgba(14,11,31,.92);color:var(--cream);border-radius:16px;padding:10px 12px;font-size:13px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:280px}
+.panel b{font-variant-numeric:tabular-nums}
+.panel .row{display:flex;gap:8px;flex-wrap:wrap}
+.panel button{font:600 13px var(--text);border:0;border-radius:10px;padding:8px 10px;background:var(--night2);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(255,247,236,.2);cursor:pointer;min-height:36px}
+.panel button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+
+@media (max-width:900px){.help,.drawgrid,.teach{grid-template-columns:minmax(0,1fr)}.brandgrid{grid-template-columns:minmax(0,1fr)}footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu{display:inline-block}nav{display:none;order:4;width:100%;flex-direction:column;gap:2px;padding-bottom:6px}header.open nav{display:flex}
+  .bag{order:3}.photo,.portrait{aspect-ratio:4/3;max-height:420px}}
+@media (max-width:600px){.bar{gap:8px 10px;padding-block:10px}.logo{font-size:18px}.bag{order:2;margin-left:auto;padding:8px 12px}.menu{order:3;margin-left:0;padding:7px 12px}
+  .brands{order:5;width:100%}.brands .pill{font-size:12px;padding:4px 10px}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap bar">
+  <a class="logo" href="#top">Passion Scribbles</a>
+  <div class="brands" aria-label="Also from Maimoon Prince">
+    <a class="pill mp" href="#brands">MP Tutoring Academy</a>
+    <a class="pill mk" href="#brands">Modern Kannamma</a>
+  </div>
+  <nav aria-label="Main" id="mainnav"><a href="#shop">Workbooks</a><a href="#shop">Courses</a><a href="#draw">Drawing</a><a href="#stories">Student Results</a><a href="#teach">About</a><a href="#faq">Blog</a><a href="#faq">Contact</a></nav>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <a class="bag" href="#shop">Bag · 0</a>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="reel" aria-hidden="true" id="reel"></div>
+  <div class="wrap">
+    <h1 id="h1" class="vh">Passion Scribbles</h1>
+    <div class="stage" id="stage">
+      <img src="lettering-still.webp" alt="" width="1490" height="923" fetchpriority="high">
+      <canvas id="ink" aria-hidden="true"></canvas>
+    </div>
+    <div class="hero-copy">
+      <p>Handwriting, calligraphy and drawing classes and workbooks by Maimoon Prince, Chennai.</p>
+      <div class="ctas"><a class="btn b-lilac" href="#shop">See the workbooks</a><a class="btn b-dark" href="#draw">Find a class</a></div>
+    </div>
+  </div>
+  <canvas id="silk" aria-hidden="true"></canvas>
+</section>
+
+<section class="band"><div class="wrap help">
+  <div>
+    <h2>Neat handwriting and joyful drawing, one page at a time</h2>
+    <p class="sub">Every class and workbook is built around one idea: practice that feels like play becomes practice that sticks. Her own words go here from admin.</p>
+    <ol class="list">
+      <li><b>01</b><span>Workbooks you can use at home, in print or PDF</span></li>
+      <li><b>02</b><span>Live classes in small batches, online or in Chennai</span></li>
+      <li><b>03</b><span>New drawing classes for young artists</span></li>
+    </ol>
+  </div>
+  <div class="photo">A real photo of a class or a workbook in use · 4:5<br>(uploaded in admin)</div>
+</div></section>
+
+<section class="band" id="shop" style="padding-top:0"><div class="wrap">
+  <h2>Find your next page</h2>
+  <div class="tabs" role="tablist" aria-label="What to browse">
+    <button class="tab" role="tab" aria-selected="true" data-tab="workbooks">Workbooks<small>7</small></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="courses">Courses<small>4</small></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="drawing">Drawing<small>2</small></button>
+  </div>
+  <div class="cards" id="cards" role="tabpanel"></div>
+  <p class="mark" style="margin-top:14px">Sample cards for the prototype: titles from the catalogue, prices still to confirm.</p>
+</div></section>
+
+<section class="band draw" id="draw"><div class="wrap drawgrid">
+  <div>
+    <h2>New: drawing classes</h2>
+    <p class="sub" style="color:#2B2550">Shapes, colour and confidence, alongside handwriting. Try it: scribble anywhere on the canvas and watch a master painting appear in your brush strokes. The more you draw, the finer the detail.</p>
+    <ol class="steps">
+      <li><i style="background:var(--sun)">1</i><span>Start with lines and shapes</span></li>
+      <li><i style="background:var(--mint)">2</i><span>Add colour and texture</span></li>
+      <li><i style="background:var(--blush)">3</i><span>Finish a picture every class</span></li>
+    </ol>
+    <p class="mark" style="color:#2B2550;margin-top:12px">Sample steps; the real course outline comes from the founder.</p>
+  </div>
+  <div>
+    <div class="easel" id="easel" aria-label="A painting board: draw anywhere and it becomes a painting">
+      <canvas id="paint" aria-hidden="true"></canvas>
+      <span class="hint" id="hint">Draw anything. It becomes a painting.</span>
+    </div>
+    <div class="boardbar">
+      <button class="btn b-ink small" id="nextPainting" type="button">Next painting</button>
+      <button class="btn b-white small" id="autoPaint" type="button">Let it paint</button>
+      <button class="btn b-white small" id="clearBoard" type="button">Clear</button>
+    </div>
+    <p class="credit" id="credit">Painting: loading…</p>
+  </div>
+</div></section>
+
+<section class="band slab" id="stories"><div class="wrap">
+  <h2 style="color:var(--cream)">Meet a few of our students</h2>
+  <div class="stories">
+    <figure class="story" style="margin:0"><p>A parent's own words, shown only once a consent record exists.</p><span>First name, area · grade · course</span></figure>
+    <figure class="story" style="margin:0"><p>A parent's own words, shown only once a consent record exists.</p><span>First name, area · grade · course</span></figure>
+    <figure class="story" style="margin:0"><p>A parent's own words, shown only once a consent record exists.</p><span>First name, area · grade · course</span></figure>
+  </div>
+</div></section>
+
+<section class="band" id="teach"><div class="wrap teach">
+  <div class="portrait">Maimoon's portrait · 4:5<br>(uploaded in admin)</div>
+  <div><p class="mark" style="font-weight:600">You'll learn from</p><h2>Maimoon Prince</h2>
+    <p class="sub">Calligrapher, handwriting coach and tutor. Her short story comes from admin.</p>
+    <p style="margin-top:22px"><a class="btn b-ink" href="#">Read her story</a></p></div>
+</div></section>
+
+<section class="band" id="brands" style="padding-top:0"><div class="wrap">
+  <h2>Three brands, one teacher</h2>
+  <div class="brandgrid">
+    <div class="brand bp"><h3>Passion Scribbles</h3><p>Handwriting, calligraphy and drawing workbooks and classes.</p></div>
+    <div class="brand bm"><h3>MP Tutoring Academy</h3><p>Tutoring, exam coaching and spoken English.</p><a href="#">Coming soon</a></div>
+    <div class="brand bk"><h3>Modern Kannamma</h3><p>Women's empowerment, clarity sessions and community events.</p><a href="#">Coming soon</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap faq">
+  <h2>Questions, answered</h2>
+  <details><summary>Do I need an account to buy?</summary><p>No. You check out as a guest and get a private link to your order.</p></details>
+  <details><summary>How do I pay?</summary><p>Online through Razorpay (card, UPI or net banking), or on WhatsApp by UPI in the chat.</p></details>
+  <details><summary>Are the drawing classes for beginners?</summary><p>Sample answer for the prototype; the founder's own answer goes here.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4>Shop</h4><a href="#">Workbooks</a><a href="#">Courses</a><a href="#">Drawing</a></div>
+    <div><h4>Learn</h4><a href="#">Student Results</a><a href="#">Blog</a><a href="#">About</a></div>
+    <div><h4>Help</h4><a href="#">Contact</a><a href="#">Find my order</a><a href="#">Shipping</a><a href="#">Refunds</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+    <div><h4>Follow</h4><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">WhatsApp</a></div>
+  </div>
+  <div class="also"><span>Also from Maimoon Prince:</span><a href="#">MP Tutoring Academy</a><a href="#">Modern Kannamma</a><span style="margin-left:auto">EN · த · हि</span></div>
+</div></footer>
+
+<div class="panel" id="panel" aria-label="Prototype controls">
+  <div>Prototype · <b id="fps">–</b> fps · quality <b id="q">high</b></div>
+  <div class="row">
+    <button id="replay" type="button">Replay lettering</button>
+    <button id="low" type="button" aria-pressed="false">Low power</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

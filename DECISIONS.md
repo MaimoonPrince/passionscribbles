@@ -14,6 +14,60 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-053 · R9 defaults taken while the human was away · 2026-12-03
+Decided: (1) Lite mode keeps D-024's rule unchanged: a touch device with 4 or fewer cores, 2 GB or less memory, Save-Data, reduced motion or `?lite=1` gets the finished lettering as a still, no silk and a board that paints at once. (2) "Drawing" in the header goes to `/[lang]/courses?subject=drawing`, the Courses page showing only drawing courses. (3) The dark theme follows the device setting (`prefers-color-scheme`); the site has no switch.
+Why: The human approved the R9 plan ("go ahead with the R9 plan", 3 Dec 2026) without answering these three questions and asked for the recommended option in each. Keeping D-024 is the safer choice for speed; it can be loosened later with real-phone numbers.
+Not chosen: loosening Lite for mid phones (the owner's "lighter but still interactive" in docs/08 §3 is still possible: phones that aren't Lite get the lighter level); a separate /drawing page; a theme switch.
+Who: AI recommendation, taken on the user's instruction; the user may change any of the three
+
+## D-052 · Courses have a subject · 2026-12-03
+Decided: Courses gain `subject` (`handwriting` | `drawing` | `other`, default `handwriting`) through one migration. The listing gets a third tab, Drawing, with real counts; the Courses tab shows the other subjects.
+Why: docs/08 §11; drawing courses join workbooks and handwriting courses (owner, 3 Dec 2026).
+Not chosen: a separate Drawing collection; tags.
+Who: user (docs/08 decisions, 3 Dec 2026)
+
+## D-051 · Painting board paintings and their sources · 2026-12-03
+Decided: The board's hidden paintings are four public-domain works from the museums' own open-access images, cropped to 4:3 and saved as 480 × 360 WebP by `scripts/paintings/prepare-paintings.mjs`: Vincent van Gogh, *Wheat Field with Cypresses*, 1889 (The Met, 436535, CC0); Vincent van Gogh, *Self-Portrait with a Straw Hat*, 1887 (The Met, 436532, CC0); Johannes Vermeer, *The Milkmaid*, about 1660 (Rijksmuseum, SK-A-2344, CC0); Katsushika Hokusai, *The Great Wave off Kanagawa*, about 1830–32 (The Met, 45434, CC0). The board shows a credit line for the painting in use; `public/paintings/credits.json` keeps the source links.
+Why: CC0 needs no credit, but naming the artist and museum is honest and teaches. These four have strong, readable brush directions and colours.
+Not chosen: copyrighted or modern works; AI images; downloading at runtime from the museums.
+Who: user (approved in the prototype, 3 Dec 2026)
+
+## D-050 · The Drawing band is a painting board, not a fluid · 2026-12-03 · changes docs/08 §9
+Decided: The lilac Drawing band holds a painting board (Canvas 2D): a visitor scribbles and tapered brush strokes appear that follow a hidden painting's brush directions and colours, finer where the board is painted again. Buttons: Next painting, Let it paint, Clear. Our own code; no fluid simulation and no third-party code.
+Why: The owner preferred it in the prototype (3 Dec 2026): it teaches drawing, every visitor makes something beautiful, and it is lighter than a fluid.
+Not chosen: the WebGL fluid from docs/08 §9 (and with it any reuse of Pavel Dobryakov's code).
+Who: user (prototype approval, 3 Dec 2026)
+
+## D-049 · The hero lettering comes from the founder's video · 2026-12-03 · supersedes D-023/D-024's recorded strokes for the hero
+Decided: The hero shows "Passion Scribbles" in Maimoon's own calligraphy from her Procreate screen recording (`WhatsApp Video 2026-11-24 at 20.04.41.mp4`, kept outside the repo). `scripts/lettering/build-lettering.mjs` (ffmpeg + sharp, run once offline) writes `lettering.webp` (lossless; R = ink coverage, G = reveal order in her real stroke order) and `lettering-still.webp` (the finished lettering in cream, the LCP image). One small WebGL shader reveals pixels in order over about 7 s once per visit, with a slight 3D lift and a pointer tilt of a few degrees. The R2 recorded-strokes player is no longer used in the hero; the Handwriting global and its data stay (nothing deleted), and the parked recorder stays uncommitted. D-024's head script still decides motion or Lite before first paint; with Lite the still is the hero.
+Why: The owner wanted her real lettering, not a re-drawn approximation; the video already holds the strokes, so no recording session is needed.
+Not chosen: tracing vector paths from the video; showing the video; a lettering font.
+Who: user (docs/08 and prototype approval, 3 Dec 2026)
+
+## D-048 · Header brand pills · 2026-12-03 · replaces part of D-015
+Decided: MP Tutoring Academy (blue pill) and Modern Kannamma (lilac pill) sit beside the Passion Scribbles name in the header, linking to their coming-soon pages. The nav gains Drawing. On phones the header is the name, the bag and Menu, with a row of the two pills under it; the menu sheet lists the brands first. The footer links stay.
+Why: The owner wants the sister brands visible from every page (docs/08 §3).
+Not chosen: brand sections in the site (D-015 still says they become their own sites later).
+Who: user (docs/08, 3 Dec 2026)
+
+## D-047 · Hero effects in plain WebGL and Canvas 2D · 2026-12-03 · replaces D-020 for these effects only
+Decided: Three effects, no new package: the lettering (WebGL), silk threads around it (Canvas 2D, additive, mirrored, capped) and the painting board (D-050). Each is its own chunk, loaded with a dynamic import after the page is idle and only near its section, so it is not in first-load JS. One shared quality governor steps the effects down when frames average over 24 ms for 2 s, then stops them (the still stays). Off for reduced motion, Save-Data, Lite (D-024), no WebGL, a hidden tab or offscreen, and never on bag, checkout, order, staff, admin, invoice or policy pages. Nothing moves on a timer: the art reel moves with scroll; the lettering writes once on load and the silk drifts only after it or under the pointer.
+Why: docs/08 §1 and §10; the prototype showed all three running smoothly with the governor.
+Not chosen: three.js, React Three Fiber or GSAP (D-020 still holds for them); silk in WebGL as docs/08 §8 said (Canvas 2D was simpler and fast enough in the prototype).
+Who: user (docs/08 and prototype approval, 3 Dec 2026)
+
+## D-046 · Clean rounded layout · 2026-12-03 · replaces D-014's look
+Decided: funwithdrawing.com's page structure and feel (night hero with an art reel, bright cream and white sections, big rounded photos, soft pill buttons, Workbooks · Courses · Drawing tabs, lilac Drawing band, stories, teacher, three-brands band, FAQ, footer on night), in our own words and pictures. No stickers, ink outlines, hard shadows, doodles or dotted paper. Anek stays (D-021).
+Why: The owner approved the redesign-v2 prototype (`docs/prototypes/redesign-v2/`, 3 Dec 2026).
+Not chosen: aravindsworkspace.com's fonts, outlines and shadows; funwithdrawing's own artwork, copy or logo.
+Who: user (3 Dec 2026)
+
+## D-045 · New colour palette · 2026-12-03 · replaces D-014's ten colours
+Decided: Eleven tokens from aravindsworkspace.com: night `#0E0B1F`, cream `#FFF7EC`, paper `#FFFFFF`, ink `#15120E`, ink-2 `#4A4339`, sun `#FFC928`, coral `#FF5A3C`, blue `#2F5BFF`, mint `#1FC79A`, lilac `#B9A6FF`, blush `#FFD3C9`, plus dusk `#1A1630` for cards in the dark theme. Text at least 4.5:1: ink on sun, mint, lilac, blush, cream and paper; cream or paper on night and blue; never white on sun or mint. No gradients in the layout (soft glows only inside the effect canvases). The WhatsApp button is the primary button with the WhatsApp glyph, not WhatsApp green. The invoice sheet and admin keep their own styles.
+Why: Owner's choice for a brighter, more colourful site (docs/08 §4, approved 3 Dec 2026).
+Not chosen: keeping the slate palette; aravindsworkspace's dotted paper.
+Who: user (3 Dec 2026)
+
 ## D-044 · Contact form behind Turnstile, off until the keys exist · 2026-11-24
 Decided: `/[lang]/contact` shows the WhatsApp button, the email and the area from Settings (a new public **Area** field, never the street). The enquiry form appears only when both `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are set. `POST /api/contact` checks, in order: a rate limit (5 an hour per visitor), a hidden field only bots fill (answered "ok", nothing kept), the input with zod (a name, an email or a phone, 10–2,000 characters), then Cloudflare's siteverify through `fetch`. It saves an `Enquiries` record and emails the order-alert address a subject and an admin link only. Without the keys it answers 503 and saves nothing. Enquiries are read by Owner and Fulfilment only; nobody creates them through the API; what the visitor sent can't be edited; only the Owner deletes. The endpoint is `/api/contact`, because `/api/enquiries` is Payload's own API for the collection. The report-only CSP now allows `https://challenges.cloudflare.com` for script and frame.
 Why: docs/05 6.3 and section 10 (Turnstile is free); the human chose "show when keys exist" (24 Nov 2026) so an unprotected form is never live.
