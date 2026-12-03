@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-054 · Small R9 layout choices · 2026-12-03
+Decided: (1) The header shows its full link row only from 1440 px wide; below that the links sit in the menu, and the brand pills get their own row on phones. (2) The About page uses the home page's three-brands band, so the brand colours and lines live in one place. (3) In Lite mode the painting board still works: strokes appear at once and "Let it paint" fills the board in one go.
+Why: (1) the links plus the two brand pills wrapped onto two lines at 1280 px in English and at 1440 px in Tamil; (2) one component instead of two lists that could drift apart; (3) the board is the band's whole point, and instant strokes cost almost nothing on a weak phone.
+Not chosen: shrinking the link text to fit; hiding the brand pills on phones; a still picture in place of the board in Lite.
+Who: AI, within the approved R9 plan; the user may change any of them
+
 ## D-053 · R9 defaults taken while the human was away · 2026-12-03
 Decided: (1) Lite mode keeps D-024's rule unchanged: a touch device with 4 or fewer cores, 2 GB or less memory, Save-Data, reduced motion or `?lite=1` gets the finished lettering as a still, no silk and a board that paints at once. (2) "Drawing" in the header goes to `/[lang]/courses?subject=drawing`, the Courses page showing only drawing courses. (3) The dark theme follows the device setting (`prefers-color-scheme`); the site has no switch.
 Why: The human approved the R9 plan ("go ahead with the R9 plan", 3 Dec 2026) without answering these three questions and asked for the recommended option in each. Keeping D-024 is the safer choice for speed; it can be loosened later with real-phone numbers.

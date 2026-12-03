@@ -4,7 +4,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Current phase
 
-**Redesign phase R7 (content pages) built, 24 Nov 2026: 19 commits, 4a69757…(this commit). Not yet pushed or run on GitHub CI (its integration and Playwright tests run only there).** R6 is pushed and green on CI; its paper test still waits on the human. R5 is pushed and green on CI; its Razorpay test-mode check is postponed to a later combined test. R4 still waits on the human's phone scroll test. R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
+**Redesign v2 (R9, docs/08) built, 3 Dec 2026: 12 commits, b13bc71…(this commit). Not yet pushed or run on GitHub CI. Lighthouse mobile performance is below 90 on the home pages (see R9 below); a real-phone check and a PageSpeed run on the Vercel preview are next.** Before that: **Redesign phase R7 (content pages) built, 24 Nov 2026: 19 commits, 4a69757…(this commit). Not yet pushed or run on GitHub CI (its integration and Playwright tests run only there).** R6 is pushed and green on CI; its paper test still waits on the human. R5 is pushed and green on CI; its Razorpay test-mode check is postponed to a later combined test. R4 still waits on the human's phone scroll test. R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
 
 `docs/05` replaces the customer-facing design in phases 3, 8 and 9 of `docs/03` and changes the order flow in phase 4. Decisions D-014 to D-021 record what changed.
 
@@ -19,6 +19,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - [~] R6. Invoice and labels 🔴 (24 Nov 2026, 90b069d…2ed2ce8). Built: gap-free invoice numbers `PS/26-27/0001` taken in the paid transaction (D-040); seller details frozen at payment; Settings seller state and hidden GST fields, with GST refusing to switch on (D-039); the invoice model (only stored amounts, refuses sums that don't add up); the A4 sheet from the mockup (cut line 197 mm, labels 88 × 76 mm, long addresses step down); the customer invoice page by order or invoice link, rate-limited, "View invoice" on the order page; the invoice email on payment (both paths); the staff print page (Owner, Fulfilment); "Send invoice on WhatsApp" (fresh link, then a real link to tap) and "Send tracking on WhatsApp" in admin (D-041). Checked here: `pnpm check` (825 unit tests) every commit; three migrations read; `pnpm dev` probes (unknown tokens and anonymous staff → 404 with no-referrer and noindex; anonymous or cross-site invoice-link POST → 403); the sheet measured in the browser with sample data (210 × 297 mm, cut line 197.00 mm, boxes 88.00 × 76.00 mm, a usual 5-line address fits at full size). GitHub CI green on 2ed2ce8: 808 unit tests; migrations on an empty database, 49 of 49 tables with RLS; 9 invoice integration tests (numbering, races, rollback, April boundary, frozen seller, link rotation); 4 invoice Playwright flows (cut line 197 mm and 88 × 76 mm labels measured in Chromium, long address fits, customer copy without labels or phone, old invoice link stops working, anonymous 404/403, PDF-only without labels). Left: the paper test and a signed-in click on the admin buttons.
 - [~] R7. Content pages (24 Nov 2026, 4a69757…this commit). Built: admin → Pages (Shipping, Refunds, Privacy, Terms and the two brand sentences) and the four policy pages; per-language reading with `lang="en"` on English fallback text (D-043); Consent records (Owner only) and Testimonials with the publish rule, withdrawal unpublishing and a second consent check at read time (D-042); /student-results with a course filter, and real stories and pairs on the home page (placeholders until any exist); the About global and /about; Blog (Posts) with /blog and /blog/[slug]; Enquiries (Owner, Fulfilment) and POST /api/contact behind a rate limit, a bot trap and Turnstile; /contact with WhatsApp, email and the new Settings **Area**, the form only once the Turnstile keys exist (D-044); docs/06 guidance on the admin fields; the rich-text editor's admin import map. Checked here: `pnpm check` (910 unit tests) every commit; seven migrations read (RLS on every new table); `pnpm dev` probes of every new page in en/ta/hi; 375 px Tamil screenshots of Privacy, Student Results and Contact; /api/contact answers 503 without keys and 400 on bad input; clean-worktree `pnpm build`. Not yet verified: CI (integration tests for the consent rule, withdrawal and deletion; Playwright for every page in three languages, the `lang="en"` fallback and the contact form switch); real content (no testimonials, posts or pages exist yet); the form with real Turnstile keys; Lighthouse on the new pages (R8).
 - [ ] R8. Quality gate
+- [~] R9. Redesign v2 (docs/08; 3 Dec 2026, b13bc71…this commit). Built: decisions D-045 to D-054 and the never-list; the new palette (night, dusk, cream, paper, ink, sun, coral, blue, mint, lilac, blush) with theme roles and a dark theme that follows the device; header with the MP Tutoring Academy and Modern Kannamma pills and a Drawing link; soft rounded cards, tabs, badges and buttons; the night hero with Maimoon's lettering taken from her video (`scripts/lettering/`, still image + reveal-order map), which writes itself once per visit in WebGL, with silk threads (Canvas 2D) from the pen tip, one shared animation loop and a quality governor that steps down and stops on slow frames; the lilac Drawing band with the painting board (four CC0 paintings, credit line, Next painting / Let it paint / Clear); Courses `subject` (one migration) and a third listing tab, Drawing; the home sections in the docs/08 order and the three-brands band (also on About). Effects load only with full motion (D-024 Lite rule unchanged, D-053), after load, a pause and an idle moment, as lazy chunks (hero 4.4 KB, board 3.9 KB gzipped); Lite gets the still lettering, no silk and a board that paints at once (D-054). Checked here: `pnpm check` (940 unit tests) every commit; clean-worktree `pnpm build`; 1280 px and 360 px, light and dark, en/ta/hi; Tamil at 360 px (header, tabs, hero, Drawing band, brands band); keyboard (header pills with the blue focus ring, tabs, board buttons by Enter); `?lite=1` in the production build (no hero chunk, no `lettering.webp`, board chunk only); no canvases on bag, checkout, contact, listing or policy pages. Lighthouse mobile (local production build, the same machine and method for both): accessibility 100 on /en, /ta, /hi; performance with simulated throttling /en 76, /ta 69, /hi 73 (pre-R9: 99, 94), with real throttling /en 77–87, /ta 88, /hi 67–87, noisy (pre-R9: 92, 93). The cost is the hero: its largest paint is now the lettering image instead of text, and the simulated run puts it at ~5.3 s on localhost's HTTP/1.1; one fix is in (7a7f91a: the still loads first, the effects start later and in small steps). First-load JS is 276 KB gzipped on /en, but it was already 275 KB before R9: the bag drawer brings zod to every page (an 88 KB chunk). Not yet verified: CI (integration tests for the `subject` migration, Playwright); a real phone; PageSpeed on the Vercel preview.
 
 ## Build checklist (docs/03; phases 3, 8 and 9 are replaced by the redesign)
 
@@ -37,6 +38,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Done recently
 
+- R9 redesign v2 (3 Dec 2026), commits b13bc71…(this commit). Push, CI and a real-phone check still to do.
 - R7 (24 Nov 2026), commits 4a69757…(this commit). CI run still to do.
 - R6 (24 Nov 2026), commits 90b069d…2ed2ce8. Pushed, CI green; the paper test still to do.
 - R5 (21–22 Nov 2026), commits ccc0b22…90b2731. Pushed, CI green; Razorpay test-mode checks postponed.
@@ -49,6 +51,9 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Next step
 
+- Human: push R9 (the 12 R9 commits plus 6b31c4d, the contact fix) and report CI. The `subject` migration (20261203_100030) runs on CI's empty database there; locally it was applied by push mode.
+- Human: the R9 real-phone check below (Waiting on the human), and PageSpeed Insights (mobile) on the Vercel preview's /en, /ta and /hi after the deploy.
+- AI: if PageSpeed on the preview is still under 90, choose with the human between starting the lettering on the first scroll or tap, a smaller still image, or accepting a lower score for the home page only; and slim the bag drawer's zod out of first-load JS (R8).
 - Done 24 Nov 2026: R6 pushed (2ed2ce8), GitHub CI green (check and e2e).
 - Human: on the preview (as Fulfilment), print one hard-copy order's sheet on A4 at 100% / Actual size; check the cut line is at 197 mm and each label is 88 × 76 mm with a ruler; cut it; read the TO label at arm's length. Note: every test order paid on the shared database uses up a real invoice number in FY 26-27 (see Follow-ups).
 - Done 23 Nov 2026: R5 pushed, GitHub CI green (check and e2e), Vercel deployed 90b2731.
@@ -58,6 +63,17 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - AI: fix whatever CI finds in R7; then the storage phase (Payload's S3 adapter for public images and the private bucket, before content goes in on the live site), R8 (quality gate), or R2 once the recording arrives.
 
 ## Waiting on the human
+
+- R9, on a real Android phone (Chrome) and, if possible, an iPhone (Safari), on the Vercel preview:
+  1. /en: the still lettering shows at once; after about two seconds it writes itself in cream with a warm sun edge, once per visit (reload in the same tab: no rewrite). Silk threads trail the pen and drift.
+  2. Scroll the whole home page: smooth, no stutter, no sudden jumps; the header pills stay on their own row.
+  3. Drawing band: scribble with a finger; the page must not scroll while drawing on the board. Next painting, Let it paint and Clear work; the credit line changes.
+  4. Turn on dark mode in the phone settings and reload: the page turns night-coloured and every text is readable.
+  5. Turn on "Remove animations" / Reduce Motion (or open `?lite=1`): no writing and no silk; the still shows; the board still paints, at once.
+  6. /ta and /hi: nothing cut off or overlapping in the header, the hero, the tabs and the Drawing band.
+  7. Battery and warmth: leave the home page open for two minutes; the phone shouldn't get warm (the effects stop when off screen and step down on slow frames).
+- R9: if any of the three D-053 defaults should change (Lite rule, where Drawing links, dark theme following the device), say so.
+- R9: the founder's drawing course outline (the band's three steps are `[to confirm]` samples) and the first drawing course in admin (Courses → Subject: Drawing).
 
 - R7: a free Cloudflare account → Turnstile → add the site; put `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in `.env.local` and in Vercel. Until then /contact shows WhatsApp and email only.
 - R7: once storage exists (next phase), the founder can add consent records, testimonials, posts, the About story, the four policies and the brand sentences (docs/06 steps 3, 7, 11).
@@ -95,6 +111,17 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - (none)
 
 ## Follow-ups noticed (not done)
+
+- R9: Lighthouse mobile performance under 90 on the home pages (see R9 above); first-load JS 276 KB against the 170 KB budget, mostly from before R9 (the bag drawer's zod chunk, 88 KB).
+- R9: the Anek width axis (docs/08) was not added; the headings use the existing weights.
+- R9: the proof reel is still two rows; docs/08 asks for one.
+- R9: the lettering tilts with the pointer only; tilting with the phone's angle (device orientation) was not built.
+- R9: the parked recorder (uncommitted) still uses the old colour names; it will fail the no-raw-colours test and type checks if committed as is.
+- R9: `public/grain.webp` and `scripts/make-grain.mjs` are no longer used (the grain overlay is gone); remove them in a later chore.
+- R9: the Tamil and Hindi Drawing band, header and brands wording are AI drafts for the native readers.
+- R9: no drawing courses exist yet, so the Drawing tab shows its empty message.
+- R9: the `subject` column was added to the shared Supabase database by the dev server's push mode; the committed migration runs for real only on CI and future databases.
+- R9: Playwright and integration tests were not run here (CI only).
 
 - R7: uploaded images (blog covers, testimonial photos, portrait) don't persist on Vercel until the storage phase (D-023); content should go into admin only after it.
 - R7: the private PDF field and the consent evidence upload wait for the private bucket (same phase).
@@ -155,6 +182,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 | Date | Phase / step | What happened | Checks run | Commit |
 |---|---|---|---|---|
+| 2026-12-03 | R9 | Redesign v2: decisions, palette and dark theme, header pills, cards and tabs, video lettering, WebGL writing with a quality governor, silk, painting board, Courses subject and Drawing tab, home order and brands band, hero performance fix | `pnpm check` (940 tests) every commit; clean-worktree `pnpm build`; first-load JS and chunk sizes measured; Lighthouse mobile ×3 languages, simulated and real throttling, against a pre-R9 build; 360/1280 px, light and dark; Tamil 360 px; keyboard; `?lite=1` in production; CI not yet run | b13bc71…(this commit) |
 | 2026-11-24 | R7 | Pages and policy pages, language fallback with lang, consent records, testimonials with the publish rule, Student Results, About, Blog, Enquiries and the contact endpoint, Contact page, field help, docs/06 | `pnpm check` (910 tests) every commit; migrations read; `pnpm dev` probes in en/ta/hi; 375 px Tamil screenshots; clean-worktree `pnpm build`; CI not yet run | 4a69757…(this commit) |
 | 2026-11-24 | R6 CI | R6 pushed at the human's request; CI green | GitHub CI run 45437353490: check (808 unit tests, build) and e2e (migrations, RLS 49/49, 19 integration tests, 11 Playwright tests) | (this commit) |
 | 2026-11-24 | R6 | Invoice numbers in the paid transaction, frozen seller, hidden GST fields, invoice model, A4 sheet and labels, customer invoice page, invoice email, staff print page, WhatsApp invoice and tracking buttons, Playwright checks | `pnpm check` (825 tests) every commit; migrations read; `pnpm dev` probes; sheet measured in the browser with sample data; clean-worktree `pnpm build`; CI green after the push | 90b069d…2ed2ce8 |
