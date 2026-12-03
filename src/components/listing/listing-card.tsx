@@ -10,15 +10,16 @@ import type { CardData } from '@/lib/catalogue/load'
 const BADGE = {
   'best-seller': 'bg-sun text-ink',
   new: 'bg-mint text-ink',
-  pdf: 'border border-line bg-ground text-fg',
+  pdf: 'bg-surface text-fg shadow-card',
 }
 
-// The card in docs/05 section 7.2 and docs/mockups/home-v2.html. The whole card is one link.
+// The card in docs/05 section 7.2, in the soft rounded style of docs/08 (no outline, a soft shadow,
+// lifts a little on hover). The whole card is one link.
 export function ListingCard({ card, toConfirm, titleAs: Title = 'h3' }: { card: CardData; toConfirm: string; titleAs?: 'h2' | 'h3' }) {
   return (
     <Link
       href={card.href}
-      className="group flex flex-col rounded-card border border-line bg-surface p-4 transition-shadow duration-[240ms] hover:shadow-card"
+      className="group flex flex-col rounded-card bg-surface p-4 shadow-card transition-transform duration-[240ms] hover:-translate-y-1"
     >
       <div className="relative mb-[26px]">
         {card.cover ? (
@@ -35,7 +36,7 @@ export function ListingCard({ card, toConfirm, titleAs: Title = 'h3' }: { card: 
           <Placeholder label={card.coverLabel} ratio="4:3" />
         )}
         {card.badge && (
-          <span className={`label absolute -bottom-3.5 right-4 inline-flex h-7 items-center rounded-pill px-3 ${BADGE[card.badge.kind]}`}>
+          <span className={`absolute -bottom-3.5 right-4 inline-flex h-7 items-center rounded-pill px-3 text-[0.8125rem] font-semibold ${BADGE[card.badge.kind]}`}>
             {card.badge.label}
           </span>
         )}
