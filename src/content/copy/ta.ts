@@ -112,6 +112,16 @@ export const ta: Copy = {
     studentPage: 'மாணவரின் பக்கம்',
     handwriting: '“Passion Scribbles” கையால் எழுதப்பட்டு, பதிவு செய்த கோடுகளிலிருந்து மீண்டும் வரையப்படும்',
   },
+  flip: {
+    readWords: 'அவர்களின் வார்த்தைகளைப் படிக்க',
+    seeWork: 'படைப்பைப் பார்க்க',
+    aStudent: 'ஒரு மாணவர்',
+    aParent: 'ஒரு பெற்றோர்',
+    parentOf: '{name} அவர்களின் பெற்றோர்',
+    workAlt: 'ஒரு மாணவரின் கையெழுத்து அல்லது ஓவியம்',
+    prev: 'முந்தையது',
+    next: 'அடுத்தது',
+  },
   heroColumns: {
     handwritingGroup: 'மாணவர்களின் கையெழுத்து',
     drawingsGroup: 'ஓவியங்கள்',

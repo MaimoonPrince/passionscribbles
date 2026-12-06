@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { PairSlider, PlaceholderPair, StoryCard } from '@/components/content/testimonial-views'
+import { StoryCards } from '@/components/content/story-cards'
+import { PairSlider, PlaceholderPair } from '@/components/content/testimonial-views'
 import { h2, section, wrap } from '@/components/home/styles'
 import { getCopy } from '@/content/copy'
 import { getPublicTestimonials } from '@/lib/content/testimonials'
@@ -30,7 +31,7 @@ export default async function StudentResultsPage({ params, searchParams }: Props
   const chosen = courses.some(([slug]) => slug === course) ? course : null
   const shown = chosen ? all.filter((t) => t.course?.slug === chosen) : all
   const pairs = shown.filter((t) => t.before && t.after)
-  const stories = shown.filter((t) => t.quote)
+  const stories = shown.filter((t) => t.kind === 'quote' && t.quote)
   const pill = (active: boolean) =>
     `inline-flex min-h-11 items-center rounded-pill border px-4 font-semibold ${active ? 'border-blue bg-blue text-cream' : 'border-line bg-surface text-fg hover:border-fg'}`
 
@@ -67,11 +68,7 @@ export default async function StudentResultsPage({ params, searchParams }: Props
         <section className="rounded-t-card bg-night pb-[88px] pt-16 text-cream">
           <div className={wrap}>
             <h2 className={`${h2} mb-8 !text-cream`}>{copy.results.storiesHeading}</h2>
-            <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3">
-              {stories.map((t) => (
-                <StoryCard key={t.id} t={t} lang={lang} />
-              ))}
-            </div>
+            <StoryCards copy={copy} lang={lang} stories={stories} />
           </div>
         </section>
       )}

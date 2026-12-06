@@ -173,6 +173,53 @@
     }
   }
 
+  /* Flip cards (D-056): a 3D turn with full motion; with Lite mode or reduced motion the back fades in
+     instead. Mouse devices also turn a card on hover; touch and keyboard use the button. */
+  .flip-inner {
+    display: grid;
+    transform-style: preserve-3d;
+  }
+  .flip-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+  }
+  .flip-back {
+    rotate: y 180deg;
+  }
+  [data-motion='full'] .flip-inner {
+    transition: rotate 500ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .flip-inner[data-flipped] {
+    rotate: y 180deg;
+  }
+  @media (hover: hover) {
+    .flip:hover .flip-inner {
+      rotate: y 180deg;
+    }
+  }
+  [data-motion='lite'] .flip-inner {
+    rotate: none !important;
+  }
+  [data-motion='lite'] .flip-face {
+    rotate: none;
+    transition: opacity 200ms linear;
+  }
+  [data-motion='lite'] .flip-back,
+  [data-motion='lite'] .flip-inner[data-flipped] > .flip-face:first-child {
+    opacity: 0;
+  }
+  [data-motion='lite'] .flip-inner[data-flipped] > .flip-back {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    [data-motion='lite'] .flip:hover .flip-back {
+      opacity: 1;
+    }
+    [data-motion='lite'] .flip:hover .flip-face:first-child {
+      opacity: 0;
+    }
+  }
+
   /* Ruled lines (section 2.2): the line colour at 40%, 1px, every 2.25rem. Drawn in CSS, not an image. */
   .ruled {
     background-image: repeating-linear-gradient(

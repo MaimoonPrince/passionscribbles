@@ -111,6 +111,16 @@ export const en = {
     studentPage: "Student's page",
     handwriting: '“Passion Scribbles” written by hand, replayed from recorded strokes',
   },
+  flip: {
+    readWords: 'Read their words',
+    seeWork: 'See the work',
+    aStudent: 'A student',
+    aParent: 'A parent',
+    parentOf: "{name}'s parent",
+    workAlt: "A student's handwriting or drawing",
+    prev: 'Previous',
+    next: 'Next',
+  },
   heroColumns: {
     handwritingGroup: 'Student handwriting',
     drawingsGroup: 'Drawings',

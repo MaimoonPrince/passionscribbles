@@ -112,6 +112,16 @@ export const hi: Copy = {
     studentPage: 'छात्र का पन्ना',
     handwriting: '“Passion Scribbles” हाथ से लिखा, रिकॉर्ड की गई लकीरों से दोबारा बनता हुआ',
   },
+  flip: {
+    readWords: 'उनके शब्द पढ़ें',
+    seeWork: 'काम देखें',
+    aStudent: 'एक विद्यार्थी',
+    aParent: 'एक अभिभावक',
+    parentOf: '{name} के अभिभावक',
+    workAlt: 'एक विद्यार्थी की लिखावट या चित्र',
+    prev: 'पिछला',
+    next: 'अगला',
+  },
   heroColumns: {
     handwritingGroup: 'विद्यार्थियों की लिखावट',
     drawingsGroup: 'चित्र',
