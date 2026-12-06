@@ -119,6 +119,60 @@
     }
   }
 
+  /* Hero columns (D-055): each track holds its list twice and moves by half its own length, so the
+     loop has no seam. Phones: rows sliding sideways; from 768px: columns, left up and right down.
+     Full motion only (D-024); paused on hover and while the hero is off screen. */
+  @keyframes hero-up {
+    to {
+      translate: 0 -50%;
+    }
+  }
+  @keyframes hero-down {
+    from {
+      translate: 0 -50%;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+  @keyframes hero-left {
+    to {
+      translate: -50% 0;
+    }
+  }
+  @keyframes hero-right {
+    from {
+      translate: -50% 0;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+  [data-motion='full'] [data-track] {
+    animation: hero-left 45s linear infinite;
+  }
+  [data-motion='full'] [data-track='b'] {
+    animation-name: hero-right;
+  }
+  @media (min-width: 48rem) {
+    [data-motion='full'] [data-track] {
+      animation-name: hero-up;
+      animation-duration: 60s;
+    }
+    [data-motion='full'] [data-track='b'] {
+      animation-name: hero-down;
+    }
+  }
+  [data-hero][data-offscreen] [data-track],
+  [data-column]:hover [data-track] {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-track] {
+      animation: none !important;
+    }
+  }
+
   /* Ruled lines (section 2.2): the line colour at 40%, 1px, every 2.25rem. Drawn in CSS, not an image. */
   .ruled {
     background-image: repeating-linear-gradient(

@@ -112,6 +112,15 @@ export const hi: Copy = {
     studentPage: 'छात्र का पन्ना',
     handwriting: '“Passion Scribbles” हाथ से लिखा, रिकॉर्ड की गई लकीरों से दोबारा बनता हुआ',
   },
+  heroColumns: {
+    handwritingGroup: 'विद्यार्थियों की लिखावट',
+    drawingsGroup: 'चित्र',
+    handwriting: 'लिखावट',
+    drawing: 'चित्र',
+    byMaimoon: 'मैमून की कृति',
+    handwritingSample: 'लिखावट का नमूना',
+    drawingSample: 'चित्र का नमूना',
+  },
   drawing: {
     heading: 'नया: ड्राइंग कक्षाएँ',
     intro: 'हैंडराइटिंग के साथ आकार, रंग और आत्मविश्वास। आज़माइए: बोर्ड पर कहीं भी कुछ भी बनाइए और अपने ब्रश स्ट्रोक में एक महान पेंटिंग उभरते देखिए। जितना ज़्यादा बनाएँगे, उतनी बारीकी।',

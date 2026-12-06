@@ -12,6 +12,7 @@ import { Listing } from '@/components/listing/listing'
 import { getCopy } from '@/content/copy'
 import { toImage } from '@/lib/catalogue/load-product'
 import { getBrandLines } from '@/lib/content/brands'
+import { heroColumn } from '@/lib/content/hero-columns'
 import { getPublicTestimonials } from '@/lib/content/testimonials'
 import { getHome } from '@/lib/get-home'
 import { getPublicSettings } from '@/lib/get-public-settings'
@@ -34,7 +35,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   return (
     <>
       <h1 className="sr-only">{copy.home.h1}</h1>
-      <HeroLettering lang={lang} copy={copy} />
+      <HeroLettering lang={lang} copy={copy} columns={{ handwriting: heroColumn(home.heroHandwriting), drawings: heroColumn(home.heroDrawings) }} />
       <HomePromise copy={copy} paragraph={home.promise ?? null} reasons={(home.reasons ?? []).map((r) => r.text)} />
       <Listing lang={lang} initial="workbooks" navigate={false} />
       <FeaturedOffer lang={lang} offer={home.offer} />

@@ -111,6 +111,15 @@ export const en = {
     studentPage: "Student's page",
     handwriting: '“Passion Scribbles” written by hand, replayed from recorded strokes',
   },
+  heroColumns: {
+    handwritingGroup: 'Student handwriting',
+    drawingsGroup: 'Drawings',
+    handwriting: 'Handwriting',
+    drawing: 'Drawing',
+    byMaimoon: 'By Maimoon',
+    handwritingSample: 'Handwriting sample',
+    drawingSample: 'Drawing sample',
+  },
   drawing: {
     heading: 'New: drawing classes',
     intro: 'Shapes, colour and confidence, alongside handwriting. Try it: scribble anywhere on the board and watch a master painting appear in your brush strokes. The more you draw, the finer the detail.',
