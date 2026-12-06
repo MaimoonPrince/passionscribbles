@@ -56,4 +56,21 @@ describe('testimonials and consent in Postgres', () => {
     expect(JSON.stringify(seen)).not.toMatch(/Int Test Parent|Aadhya Raman/)
     expect(seen.consent).toBeUndefined()
   })
+
+  // D-056: reviews and pictures of students' work follow the same rule as every testimonial.
+  it('refuses to publish a review or a picture of work with no consent record', async () => {
+    await expect(newTestimonial({ kind: 'review', source: 'google', stars: 5, published: true })).rejects.toThrow('Link a consent record')
+    await expect(newTestimonial({ kind: 'work', subject: 'drawing', quote: null, published: true })).rejects.toThrow('Link a consent record')
+  })
+
+  it('a published review shows on the website with its stars, and leaves when the consent is withdrawn', async () => {
+    const consent = await newConsent()
+    const r = await newTestimonial({ kind: 'review', quote: 'Int review words', source: 'whatsapp', stars: 4, published: true, consent: consent.id })
+    const shown = (await getPublicTestimonials('en')).find((p) => p.id === r.id)
+    expect(shown?.review).toMatchObject({ source: 'whatsapp', stars: 4 })
+
+    await payload.update({ collection: 'consent-records', id: consent.id, data: { withdrawnOn: new Date().toISOString() }, overrideAccess: true })
+    expect((await getPublicTestimonials('en')).some((p) => p.id === r.id)).toBe(false)
+  })
 })
+

@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 import { toImage } from '@/lib/catalogue/load-product'
 import { publishProblem, type ConsentLike } from '@/lib/content/consent'
 import { pickLocalized, type Localized } from '@/lib/content/localize'
+import { validateReviewLink, validateStars } from '@/lib/home'
 import type { Locale } from '@/lib/i18n'
 
 // Testimonials for the website (plan R7 step 5). Each is checked against its consent record again
@@ -12,9 +13,10 @@ import type { Locale } from '@/lib/i18n'
 // (a parent's name and contact) never reach a page.
 
 type Image = { url: string; alt: string } | null
+type Kind = 'quote' | 'before-after' | 'work' | 'review'
 export type TestimonialDoc = {
   id: number | string
-  kind: 'quote' | 'before-after'
+  kind: Kind
   label?: string | null
   quote?: string | null
   firstName?: string | null
@@ -26,12 +28,19 @@ export type TestimonialDoc = {
   product?: unknown
   before?: Image | unknown
   after?: Image | unknown
+  work?: Image | unknown
+  subject?: 'handwriting' | 'drawing' | null
+  source?: 'google' | 'whatsapp' | 'other' | null
+  stars?: number | null
+  reviewedOn?: string | null
+  sourceLink?: string | null
   consent?: ConsentLike | number | Record<string, unknown> | null
 }
 
+export type PublicReview = { source: 'google' | 'whatsapp' | 'other'; stars: number | null; reviewedOn: string | null; link: string | null }
 export type PublicTestimonial = {
   id: number | string
-  kind: 'quote' | 'before-after'
+  kind: Kind
   quote: Localized<string> | null
   firstName: string | null
   area: string | null
@@ -39,9 +48,12 @@ export type PublicTestimonial = {
   course: { title: string; slug: string } | null
   before: Image
   after: Image
+  work: Image // the child's work: flip-card fronts and the works gallery (D-056)
+  subject: 'handwriting' | 'drawing' | null
+  review: PublicReview | null
 }
 
-const consentOf = (c: TestimonialDoc['consent']): ConsentLike =>
+export const consentOf = (c: TestimonialDoc['consent']): ConsentLike =>
   c && typeof c === 'object' && 'mayShow' in c ? (c as NonNullable<ConsentLike>) : null
 
 // `english` holds the English text of the localized fields, for the fallback.
@@ -61,7 +73,24 @@ export function toPublicTestimonial(t: TestimonialDoc, lang: Locale, english: { 
     course,
     before: pair ? before : null,
     after: pair ? after : null,
+    ...kindFields(t),
   }
+}
+
+// The fields that belong to one kind only. The database fills in defaults (subject, source) on every
+// row, so they are read only for the kinds that use them.
+function kindFields(t: TestimonialDoc): Pick<PublicTestimonial, 'work' | 'subject' | 'review'> {
+  const withWork = t.kind === 'quote' || t.kind === 'work'
+  const review: PublicReview | null =
+    t.kind === 'review'
+      ? {
+          source: t.source ?? 'other',
+          stars: t.stars != null && validateStars(t.stars) === true ? t.stars : null,
+          reviewedOn: t.reviewedOn ?? null,
+          link: t.sourceLink && validateReviewLink(t.sourceLink) === true ? t.sourceLink : null,
+        }
+      : null
+  return { work: withWork ? toImage(t.work as never) : null, subject: withWork ? (t.subject ?? null) : null, review }
 }
 
 // Server only. The consent records are read with overrideAccess, only to check them here.
