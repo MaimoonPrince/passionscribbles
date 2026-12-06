@@ -14,6 +14,24 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-057 · Home R10 details · 2026-12-06
+Decided: (1) The proof reel leaves the home page (the hero's handwriting column replaces it); its admin field stays until a later migration. (2) /student-results uses the same flip cards, works gallery and reviews. (3) Headings: "Meet a few of our students", "Our students' work", "What parents say", "Questions, answered". (4) A student's hero image saved without a consent record is hidden on the site, not refused in admin.
+Why: (1)–(3) the owner's answers (6 Dec 2026). (4) only the owner may link a consent record (D-042), so an editor must be able to upload first; the page shows nothing until the owner links consent.
+Not chosen: keeping the reel; a home-only change; refusing the save.
+Who: user ((1)–(3)); AI, approved with the R10 plan ((4))
+
+## D-056 · Reviews, student works and flip cards live in Testimonials · 2026-12-06
+Decided: Testimonials gains the kinds `review` (a real Google or WhatsApp review, typed in admin) and `work` (one picture of a child's handwriting or drawing), and the fields `work`, `subject`, `source`, `stars`, `reviewedOn` and `sourceLink`. Every kind needs a consent record to be published and is checked again at read time (D-042). Flip cards show the child's work on the front and the parent's words on the back, never a child's photo. The star badge ("4.9 from 120 reviews") shows only when the owner types both real numbers in admin → Home page; it is never computed from our entries.
+Why: The owner's answers (6 Dec 2026): reviews with consent always, no child photos, stars only from real numbers. One collection keeps one consent rule for everything a child or parent shares.
+Not chosen: a separate Reviews collection; a live Google reviews feed (needs an account and an API key); counting our own entries as a rating.
+Who: user (answers, 6 Dec 2026); data shape AI, approved with the R10 plan
+
+## D-055 · Hero with moving image columns; the silk goes · 2026-12-06 · amends D-047 and D-049
+Decided: The night hero gets two columns of images that drift slowly in opposite directions (left: handwriting, drifting up; right: drawings, drifting down), with the lettering writing itself between them. On phones they become a sliding row above and a row below the lettering. CSS animation only; paused on hover, keyboard focus and off screen; still under Lite mode or reduced motion. Images come from admin → Home page, each marked as Maimoon's own or a student's (a student's needs a website consent record). The silk threads are removed.
+Why: The owner asked for the moving-columns pattern she liked on funwithdrawing.com (6 Dec 2026), in our own look. One heavy effect per screen: with moving columns and the writing, the silk was too much and cost phone time.
+Not chosen: copying that site's layout, colours or copy; the founder's real video in the middle; hiding the images on phones; a JavaScript animation loop.
+Who: user (6 Dec 2026)
+
 ## D-054 · Small R9 layout choices · 2026-12-03
 Decided: (1) The header shows its full link row only from 1440 px wide; below that the links sit in the menu, and the brand pills get their own row on phones. (2) The About page uses the home page's three-brands band, so the brand colours and lines live in one place. (3) In Lite mode the painting board still works: strokes appear at once and "Let it paint" fills the board in one go.
 Why: (1) the links plus the two brand pills wrapped onto two lines at 1280 px in English and at 1440 px in Tamil; (2) one component instead of two lists that could drift apart; (3) the board is the band's whole point, and instant strokes cost almost nothing on a weak phone.
