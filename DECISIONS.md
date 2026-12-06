@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-058 · Small R10 layout choices · 2026-12-06
+Decided: (1) Every hero column picture loads lazily; only the lettering is preloaded. (2) The star badge needs real reviews on the page as well as both numbers; with placeholders there is no badge. (3) /student-results shows the reviews section only once real reviews exist (as it already does for stories); the home page shows placeholders. (4) The works gallery shows up to nine per tab on home and all of them on /student-results, where the course filter applies to works but not to reviews (reviews have no course). (5) On phones the reviews show three, then "Show more"; a quote over about 240 characters starts clamped to six lines with "Read more". (6) The FAQ's FAQPage structured data lists only questions from admin, never the placeholder.
+Why: (1) keeps the lettering the page's first and only early image (the R9 performance lesson). (2)–(3) a rating beside empty boxes would look made up. (4)–(6) short pages on phones; search engines must only see real answers.
+Not chosen: eager loading of the first two column pictures (in the plan); a badge from numbers alone; filtering reviews by course.
+Who: AI, within the approved R10 plan
+
 ## D-057 · Home R10 details · 2026-12-06
 Decided: (1) The proof reel leaves the home page (the hero's handwriting column replaces it); its admin field stays until a later migration. (2) /student-results uses the same flip cards, works gallery and reviews. (3) Headings: "Meet a few of our students", "Our students' work", "What parents say", "Questions, answered". (4) A student's hero image saved without a consent record is hidden on the site, not refused in admin.
 Why: (1)–(3) the owner's answers (6 Dec 2026). (4) only the owner may link a consent record (D-042), so an editor must be able to upload first; the page shows nothing until the owner links consent.
