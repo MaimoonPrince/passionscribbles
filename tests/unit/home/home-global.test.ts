@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { homeRead, homeUpdate } from '@/access/home'
-import { reviewBadge, validateReviewLink, validateSiteLink, validateStars } from '@/lib/home'
+import { faqJsonLd, reviewBadge, validateReviewLink, validateSiteLink, validateStars } from '@/lib/home'
 
 const req = (user: { id: number; role: 'owner' | 'editor' | 'fulfilment' } | null) => ({ req: { user } }) as never
 
@@ -58,5 +58,21 @@ describe('reviewBadge (D-056: only from real numbers the owner typed in)', () =>
   ])('hides with %s', (_, summary) => expect(reviewBadge(summary)).toBeNull())
   it('drops a link that is not a Google reviews page', () => {
     expect(reviewBadge({ average: 4.5, count: 9, link: 'https://example.com' })?.link).toBeNull()
+  })
+})
+
+describe('faqJsonLd', () => {
+  it('describes only the real questions as an FAQPage', () => {
+    expect(JSON.parse(faqJsonLd([{ question: 'Is it online?', answer: 'Yes, live on Zoom.' }])!)).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [{ '@type': 'Question', name: 'Is it online?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, live on Zoom.' } }],
+    })
+  })
+  it('gives nothing when there are no questions', () => expect(faqJsonLd([])).toBeNull())
+  it('cannot close the script tag it sits in', () => {
+    const out = faqJsonLd([{ question: '</script><script>alert(1)</script>', answer: 'a & b' }])!
+    expect(out).not.toContain('<')
+    expect(JSON.parse(out).mainEntity[0].name).toBe('</script><script>alert(1)</script>')
   })
 })

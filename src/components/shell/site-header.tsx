@@ -11,6 +11,7 @@ type Props = { lang: Locale; copy: Copy; languageNames: Record<Locale, string> }
 
 // Floating bar (docs/08 section 6.1): the name, then the two sister brands as pills (D-048). Phones show the
 // name, bag and Menu, with the pills in a row underneath; the menu sheet lists the brands first.
+// A ground-coloured strip fills the 12px gap above the bar, so scrolled content never shows over it.
 export function SiteHeader({ lang, copy, languageNames }: Props) {
   const links = [
     ['workbooks', copy.nav.workbooks],
@@ -41,7 +42,7 @@ export function SiteHeader({ lang, copy, languageNames }: Props) {
       >
         {copy.header.skip}
       </a>
-      <header className="sticky top-3 z-40 m-3 flex min-h-16 flex-wrap items-center gap-x-2 gap-y-1 py-1 rounded-card border border-line bg-surface pl-4 pr-1.5 supports-[backdrop-filter]:bg-surface/92 supports-[backdrop-filter]:backdrop-blur-md has-[details[open]]:[backdrop-filter:none] min-[421px]:pl-5 min-[421px]:pr-2 min-[1440px]:flex-nowrap min-[1440px]:gap-x-5">
+      <header className="sticky top-3 z-40 m-3 flex before:pointer-events-none before:absolute before:-inset-x-[13px] before:bottom-[calc(100%+1px)] before:h-3 before:bg-ground min-h-16 flex-wrap items-center gap-x-2 gap-y-1 py-1 rounded-card border border-line bg-surface pl-4 pr-1.5 supports-[backdrop-filter]:bg-surface/92 supports-[backdrop-filter]:backdrop-blur-md has-[details[open]]:[backdrop-filter:none] min-[421px]:pl-5 min-[421px]:pr-2 min-[1440px]:flex-nowrap min-[1440px]:gap-x-5">
         <Link
           href={`/${lang}`}
           aria-label={copy.header.home}

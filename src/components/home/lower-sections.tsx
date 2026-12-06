@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react'
+import { ArrowRight, MessageCircle, Minus, Plus } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -8,7 +8,7 @@ import { Placeholder } from '@/components/placeholder'
 import { quietButton } from '@/components/ui/button-styles'
 import type { Copy } from '@/content/copy'
 import type { PublicTestimonial } from '@/lib/content/testimonials'
-import type { reviewBadge } from '@/lib/home'
+import { faqJsonLd, type reviewBadge } from '@/lib/home'
 import type { Locale } from '@/lib/i18n'
 
 import { h2, section, wrap } from './styles'
@@ -91,28 +91,34 @@ export function PerfectFor({ lang, copy, columns }: { lang: string; copy: Copy; 
   )
 }
 
-// 11 · Questions, answered: one open at a time (the <details name> group), then a WhatsApp line.
+// 11 · Questions, answered: rounded cards, one open at a time (the <details name> group), then a
+// WhatsApp line. FAQPage structured data only for the real questions from admin.
 export function HomeFaq({ lang, copy, items, whatsappNumber }: { lang: string; copy: Copy; items: { question: string; answer: string }[]; whatsappNumber: string | null }) {
   const curiousHref = whatsappNumber ? `https://wa.me/${whatsappNumber}` : `/${lang}/contact`
+  const jsonLd = faqJsonLd(items)
   return (
     <section data-section className={section}>
       <div className={wrap}>
         <h2 className={`${h2} mb-7`}>{copy.home.faqHeading}</h2>
-        <div className="max-w-[860px]">
+        <div className="flex max-w-[860px] flex-col gap-3">
           {items.length ? (
             items.map((f, i) => (
-              <details key={i} name="home-faq" open={i === 0} className="group border-b border-line">
-                <summary className="flex cursor-pointer list-none justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              <details key={i} name="home-faq" open={i === 0} className="group rounded-card border border-line bg-surface px-5 transition-shadow open:shadow-card sm:px-6">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                   {f.question}
-                  <ChevronDown aria-hidden className="size-6 shrink-0 text-fg-2 transition-transform group-open:rotate-180" />
+                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-pill bg-ground">
+                    <Plus className="size-5 group-open:hidden" />
+                    <Minus className="hidden size-5 group-open:block" />
+                  </span>
                 </summary>
                 <p className="mb-5 max-w-[62ch] whitespace-pre-line text-fg-2">{f.answer}</p>
               </details>
             ))
           ) : (
-            <p className="border-b border-line pb-5 text-fg-2">{copy.card.toConfirm}</p>
+            <p className="rounded-card border border-dashed border-line bg-surface p-5 text-fg-2">{copy.card.toConfirm}</p>
           )}
         </div>
+        {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />}
         <a href={curiousHref} className="mt-7 inline-flex items-center gap-2 font-semibold" {...(whatsappNumber ? { rel: 'noopener noreferrer', target: '_blank' } : {})}>
           <MessageCircle aria-hidden className="size-[18px] shrink-0" />
           {copy.home.stillCurious}

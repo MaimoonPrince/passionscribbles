@@ -21,9 +21,9 @@ import { isLocale } from '@/lib/i18n'
 
 export const dynamic = 'force-dynamic'
 
-// The home page in the order of docs/08 section 6 (funwithdrawing's rhythm): night hero, reel, promise,
-// listing, Drawing band, stories, wall, teacher, brands, FAQ. The featured offer, "perfect for" and free
-// sheet from docs/05 stay where they fit. Words and pictures come from admin → Home page.
+// The home page (docs/08 section 6; D-055 to D-057): night hero with its moving columns, promise,
+// listing, featured offer, Drawing band, student flip cards, students' work, parents' reviews, teacher,
+// "perfect for", brands, free sheet, FAQ. Words and pictures come from admin → Home page.
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   if (!isLocale(lang)) notFound()

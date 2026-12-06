@@ -28,3 +28,15 @@ export function reviewBadge(s: Summary): { average: number; count: number; link:
   if (s.average < 1 || s.average > 5 || !Number.isInteger(s.count) || s.count < 1) return null
   return { average: s.average, count: s.count, link: s.link && validateReviewLink(s.link) === true ? s.link : null }
 }
+
+// Structured data for the home FAQ (search engines), only from the real questions in admin. Every "<"
+// is escaped so an answer can never end the <script> it is placed in.
+export function faqJsonLd(items: { question: string; answer: string }[]): string | null {
+  if (!items.length) return null
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  }
+  return JSON.stringify(data).replace(/</g, '\\u003c')
+}
