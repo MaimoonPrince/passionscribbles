@@ -2,7 +2,7 @@ import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { PairSlider, PlaceholderPair } from '@/components/content/testimonial-views'
+import { WorksGallery } from '@/components/content/works-gallery'
 import { Placeholder } from '@/components/placeholder'
 import { quietButton } from '@/components/ui/button-styles'
 import type { Copy } from '@/content/copy'
@@ -12,20 +12,13 @@ import { h2, section, wrap } from './styles'
 
 // Items 7, 8, 9 and 11 of docs/05 section 6.2. Server components, still by default.
 
-// 7 · Before/after wall: 2 columns on phones, 3 from 1024px, each a slider. Real pairs (with consent),
-// up to six; until there are any, both sides are placeholders.
-export function BeforeAfterWall({ copy, pairs }: { copy: Copy; pairs: PublicTestimonial[] }) {
-  const real = pairs.filter((t) => t.before && t.after).slice(0, 6)
+// 7 · Our students' work (D-056): Handwriting | Drawing, up to nine each on the home page.
+export function WorksSection({ copy, items }: { copy: Copy; items: PublicTestimonial[] }) {
   return (
     <section data-section className={section}>
       <div className={wrap}>
-        <h2 className={`${h2} mb-8`}>{copy.home.wallHeading}</h2>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-5">
-          {real.map((t) => (
-            <PairSlider key={t.id} t={t} copy={copy} />
-          ))}
-          {!real.length && Array.from({ length: 6 }, (_, i) => <PlaceholderPair key={i} copy={copy} />)}
-        </div>
+        <h2 className={`${h2} mb-8`}>{copy.works.heading}</h2>
+        <WorksGallery copy={copy} items={items} limit={9} />
       </div>
     </section>
   )

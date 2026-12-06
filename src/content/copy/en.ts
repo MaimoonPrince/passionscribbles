@@ -111,6 +111,15 @@ export const en = {
     studentPage: "Student's page",
     handwriting: '“Passion Scribbles” written by hand, replayed from recorded strokes',
   },
+  works: {
+    heading: "Our students' work",
+    tabsLabel: "Students' work",
+    handwriting: 'Handwriting',
+    drawing: 'Drawing',
+    open: 'Open the picture',
+    close: 'Close',
+    drawingPlaceholder: "A student's drawing",
+  },
   flip: {
     readWords: 'Read their words',
     seeWork: 'See the work',
@@ -156,7 +165,6 @@ export const en = {
     storiesHeading: 'Meet a few of our students',
     storyPlaceholder: "A parent's own words go here, shown only when a consent record exists.",
     storyMetaPlaceholder: 'First name, area · grade · course',
-    wallHeading: 'Look what our students have written',
     wallTile: 'Before and after',
     compareLabel: 'Slide to compare before and after',
     perfectHeading: 'Our classes are perfect for…',

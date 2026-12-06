@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { StoryCards } from '@/components/content/story-cards'
-import { PairSlider, PlaceholderPair } from '@/components/content/testimonial-views'
+import { WorksGallery } from '@/components/content/works-gallery'
 import { h2, section, wrap } from '@/components/home/styles'
 import { getCopy } from '@/content/copy'
 import { getPublicTestimonials } from '@/lib/content/testimonials'
@@ -30,7 +30,6 @@ export default async function StudentResultsPage({ params, searchParams }: Props
   const courses = [...new Map(all.flatMap((t) => (t.course ? [[t.course.slug, t.course.title] as const] : []))).entries()]
   const chosen = courses.some(([slug]) => slug === course) ? course : null
   const shown = chosen ? all.filter((t) => t.course?.slug === chosen) : all
-  const pairs = shown.filter((t) => t.before && t.after)
   const stories = shown.filter((t) => t.kind === 'quote' && t.quote)
   const pill = (active: boolean) =>
     `inline-flex min-h-11 items-center rounded-pill border px-4 font-semibold ${active ? 'border-blue bg-blue text-cream' : 'border-line bg-surface text-fg hover:border-fg'}`
@@ -55,12 +54,7 @@ export default async function StudentResultsPage({ params, searchParams }: Props
             </nav>
           )}
 
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-5">
-            {pairs.map((t) => (
-              <PairSlider key={t.id} t={t} copy={copy} />
-            ))}
-            {!all.length && Array.from({ length: 6 }, (_, i) => <PlaceholderPair key={i} copy={copy} />)}
-          </div>
+          <WorksGallery copy={copy} items={shown} />
         </div>
       </section>
 

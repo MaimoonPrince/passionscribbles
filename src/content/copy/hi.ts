@@ -112,6 +112,15 @@ export const hi: Copy = {
     studentPage: 'छात्र का पन्ना',
     handwriting: '“Passion Scribbles” हाथ से लिखा, रिकॉर्ड की गई लकीरों से दोबारा बनता हुआ',
   },
+  works: {
+    heading: 'हमारे विद्यार्थियों का काम',
+    tabsLabel: 'विद्यार्थियों का काम',
+    handwriting: 'लिखावट',
+    drawing: 'चित्रकला',
+    open: 'चित्र खोलें',
+    close: 'बंद करें',
+    drawingPlaceholder: 'एक विद्यार्थी का चित्र',
+  },
   flip: {
     readWords: 'उनके शब्द पढ़ें',
     seeWork: 'काम देखें',
@@ -157,7 +166,6 @@ export const hi: Copy = {
     storiesHeading: 'हमारे कुछ छात्रों से मिलिए',
     storyPlaceholder: 'माता-पिता के अपने शब्द यहाँ आएँगे, सिर्फ़ सहमति रिकॉर्ड होने पर।',
     storyMetaPlaceholder: 'नाम, इलाका · कक्षा · कोर्स',
-    wallHeading: 'देखिए हमारे छात्रों ने क्या लिखा',
     wallTile: 'पहले और बाद में',
     compareLabel: 'पहले और बाद की तुलना के लिए खिसकाएँ',
     perfectHeading: 'हमारी कक्षाएँ इनके लिए हैं…',
