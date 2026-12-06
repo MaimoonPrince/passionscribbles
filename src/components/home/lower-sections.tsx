@@ -2,11 +2,14 @@ import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { Reviews } from '@/components/content/reviews'
 import { WorksGallery } from '@/components/content/works-gallery'
 import { Placeholder } from '@/components/placeholder'
 import { quietButton } from '@/components/ui/button-styles'
 import type { Copy } from '@/content/copy'
 import type { PublicTestimonial } from '@/lib/content/testimonials'
+import type { reviewBadge } from '@/lib/home'
+import type { Locale } from '@/lib/i18n'
 
 import { h2, section, wrap } from './styles'
 
@@ -19,6 +22,18 @@ export function WorksSection({ copy, items }: { copy: Copy; items: PublicTestimo
       <div className={wrap}>
         <h2 className={`${h2} mb-8`}>{copy.works.heading}</h2>
         <WorksGallery copy={copy} items={items} limit={9} />
+      </div>
+    </section>
+  )
+}
+
+// 7b · What parents say (D-056): real reviews, the badge only from real numbers.
+export function ReviewsSection({ copy, lang, items, badge }: { copy: Copy; lang: Locale; items: PublicTestimonial[]; badge: ReturnType<typeof reviewBadge> }) {
+  return (
+    <section data-section className={section}>
+      <div className={wrap}>
+        <h2 className={`${h2} mb-8`}>{copy.reviews.heading}</h2>
+        <Reviews copy={copy} lang={lang} items={items} badge={badge} />
       </div>
     </section>
   )

@@ -19,3 +19,12 @@ export const validateReviewLink = (v: string | null | undefined): true | string 
 // A review's stars: a whole number from 1 to 5, or none.
 export const validateStars = (v: number | null | undefined): true | string =>
   v == null || (Number.isInteger(v) && v >= 1 && v <= 5) ? true : 'A whole number from 1 to 5'
+
+// The star badge over the reviews (D-056): shown only when the owner has typed in both a real average
+// (1 to 5) and a real count of reviews. Nothing is ever worked out or made up here.
+type Summary = { average?: number | null; count?: number | null; link?: string | null } | null | undefined
+export function reviewBadge(s: Summary): { average: number; count: number; link: string | null } | null {
+  if (!s || s.average == null || s.count == null) return null
+  if (s.average < 1 || s.average > 5 || !Number.isInteger(s.count) || s.count < 1) return null
+  return { average: s.average, count: s.count, link: s.link && validateReviewLink(s.link) === true ? s.link : null }
+}

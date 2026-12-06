@@ -4,7 +4,7 @@ import { FreeSheet } from '@/components/home/free-sheet'
 import { HeroLettering } from '@/components/home/hero-lettering'
 import { HomeMotion } from '@/components/home/home-motion'
 import { BrandsBand } from '@/components/home/brands-band'
-import { HomeFaq, PerfectFor, TeacherSection, WorksSection } from '@/components/home/lower-sections'
+import { HomeFaq, PerfectFor, ReviewsSection, TeacherSection, WorksSection } from '@/components/home/lower-sections'
 import { FeaturedOffer, StoriesSlab } from '@/components/home/offer-and-stories'
 import { DrawingBand } from '@/components/home/drawing-band'
 import { HomePromise } from '@/components/home/promise'
@@ -15,6 +15,7 @@ import { getBrandLines } from '@/lib/content/brands'
 import { heroColumn } from '@/lib/content/hero-columns'
 import { getPublicTestimonials } from '@/lib/content/testimonials'
 import { getHome } from '@/lib/get-home'
+import { reviewBadge } from '@/lib/home'
 import { getPublicSettings } from '@/lib/get-public-settings'
 import { isLocale } from '@/lib/i18n'
 
@@ -42,6 +43,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <DrawingBand copy={copy} />
       <StoriesSlab copy={copy} lang={lang} stories={testimonials} />
       <WorksSection copy={copy} items={testimonials} />
+      <ReviewsSection copy={copy} lang={lang} items={testimonials} badge={reviewBadge(home.reviewSummary)} />
       <TeacherSection lang={lang} copy={copy} portrait={toImage(home.portrait)} story={home.story ?? null} />
       <PerfectFor lang={lang} copy={copy} columns={columns} />
       <BrandsBand lang={lang} copy={copy} brands={brands} />

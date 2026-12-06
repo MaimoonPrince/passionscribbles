@@ -2,11 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { Reviews } from '@/components/content/reviews'
 import { StoryCards } from '@/components/content/story-cards'
 import { WorksGallery } from '@/components/content/works-gallery'
 import { h2, section, wrap } from '@/components/home/styles'
 import { getCopy } from '@/content/copy'
 import { getPublicTestimonials } from '@/lib/content/testimonials'
+import { getHome } from '@/lib/get-home'
+import { reviewBadge } from '@/lib/home'
 import { isLocale } from '@/lib/i18n'
 
 export const dynamic = 'force-dynamic'
@@ -25,7 +28,8 @@ export default async function StudentResultsPage({ params, searchParams }: Props
   if (!isLocale(lang)) notFound()
   const { course } = await searchParams
   const copy = getCopy(lang)
-  const all = await getPublicTestimonials(lang)
+  const [all, home] = await Promise.all([getPublicTestimonials(lang), getHome(lang)])
+  const reviews = all.filter((t) => t.kind === 'review' && t.review && t.quote)
 
   const courses = [...new Map(all.flatMap((t) => (t.course ? [[t.course.slug, t.course.title] as const] : []))).entries()]
   const chosen = courses.some(([slug]) => slug === course) ? course : null
@@ -63,6 +67,15 @@ export default async function StudentResultsPage({ params, searchParams }: Props
           <div className={wrap}>
             <h2 className={`${h2} mb-8 !text-cream`}>{copy.results.storiesHeading}</h2>
             <StoryCards copy={copy} lang={lang} stories={stories} />
+          </div>
+        </section>
+      )}
+
+      {reviews.length > 0 && (
+        <section className={section}>
+          <div className={wrap}>
+            <h2 className={`${h2} mb-8`}>{copy.reviews.heading}</h2>
+            <Reviews copy={copy} lang={lang} items={reviews} badge={reviewBadge(home.reviewSummary)} />
           </div>
         </section>
       )}

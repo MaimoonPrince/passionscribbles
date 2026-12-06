@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { homeRead, homeUpdate } from '@/access/home'
-import { validateReviewLink, validateSiteLink, validateStars } from '@/lib/home'
+import { reviewBadge, validateReviewLink, validateSiteLink, validateStars } from '@/lib/home'
 
 const req = (user: { id: number; role: 'owner' | 'editor' | 'fulfilment' } | null) => ({ req: { user } }) as never
 
@@ -40,4 +40,23 @@ describe('validateReviewLink (the review stars link only to Google reviews)', ()
 describe('validateStars', () => {
   it.each([null, undefined, 1, 5])('accepts %s', (v) => expect(validateStars(v)).toBe(true))
   it.each([0, 6, 4.5])('refuses %s', (v) => expect(validateStars(v)).toBe('A whole number from 1 to 5'))
+})
+
+describe('reviewBadge (D-056: only from real numbers the owner typed in)', () => {
+  it('shows when both the average and the count are set', () => {
+    expect(reviewBadge({ average: 4.9, count: 120, link: 'https://g.page/r/abc' })).toEqual({ average: 4.9, count: 120, link: 'https://g.page/r/abc' })
+    expect(reviewBadge({ average: 5, count: 1 })).toEqual({ average: 5, count: 1, link: null })
+  })
+  it.each([
+    ['nothing', null],
+    ['no count', { average: 4.8 }],
+    ['no average', { count: 30 }],
+    ['zero reviews', { average: 4.8, count: 0 }],
+    ['an average above 5', { average: 5.2, count: 10 }],
+    ['an average below 1', { average: 0.5, count: 10 }],
+    ['a part review', { average: 4.8, count: 2.5 }],
+  ])('hides with %s', (_, summary) => expect(reviewBadge(summary)).toBeNull())
+  it('drops a link that is not a Google reviews page', () => {
+    expect(reviewBadge({ average: 4.5, count: 9, link: 'https://example.com' })?.link).toBeNull()
+  })
 })
