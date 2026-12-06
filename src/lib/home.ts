@@ -15,3 +15,7 @@ export const validateReviewLink = (v: string | null | undefined): true | string 
   }
   return 'A Google reviews link starting with https://, e.g. https://g.page/r/…'
 }
+
+// A review's stars: a whole number from 1 to 5, or none.
+export const validateStars = (v: number | null | undefined): true | string =>
+  v == null || (Number.isInteger(v) && v >= 1 && v <= 5) ? true : 'A whole number from 1 to 5'

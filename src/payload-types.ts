@@ -615,7 +615,7 @@ export interface Testimonial {
    * For you only, e.g. "Grade 4 cursive, Nov 2026". Never shown.
    */
   label: string;
-  kind: 'quote' | 'before-after';
+  kind: 'quote' | 'before-after' | 'work' | 'review';
   /**
    * Exactly as they said it. Shorten only with their agreement.
    */
@@ -639,6 +639,21 @@ export interface Testimonial {
    * The same page area and crop as the before photo.
    */
   after?: (number | null) | Media;
+  /**
+   * 4:5 (tall), 1200 × 1500 px: a handwriting page or a drawing. Crop out the child’s name unless the consent covers it. Never a face.
+   */
+  work?: (number | null) | Media;
+  subject?: ('handwriting' | 'drawing') | null;
+  source?: ('google' | 'whatsapp' | 'other') | null;
+  /**
+   * 1 to 5, only if they gave stars.
+   */
+  stars?: number | null;
+  reviewedOn?: string | null;
+  /**
+   * Optional. Google review links only (https://…).
+   */
+  sourceLink?: string | null;
   /**
    * Tick if any photo shows a face. Then the consent must cover a face.
    */
@@ -1143,6 +1158,12 @@ export interface TestimonialsSelect<T extends boolean = true> {
   product?: T;
   before?: T;
   after?: T;
+  work?: T;
+  subject?: T;
+  source?: T;
+  stars?: T;
+  reviewedOn?: T;
+  sourceLink?: T;
   showsFace?: T;
   consent?: T;
   published?: T;

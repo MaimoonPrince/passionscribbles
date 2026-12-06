@@ -16,6 +16,7 @@ import * as migration_20261124_170824_enquiries from './20261124_170824_enquirie
 import * as migration_20261124_171131_settings_public_area from './20261124_171131_settings_public_area';
 import * as migration_20261203_100030_courses_subject from './20261203_100030_courses_subject';
 import * as migration_20261206_080253_home_hero_columns from './20261206_080253_home_hero_columns';
+import * as migration_20261206_080432_testimonials_reviews_works from './20261206_080432_testimonials_reviews_works';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20261206_080253_home_hero_columns.up,
     down: migration_20261206_080253_home_hero_columns.down,
-    name: '20261206_080253_home_hero_columns'
+    name: '20261206_080253_home_hero_columns',
+  },
+  {
+    up: migration_20261206_080432_testimonials_reviews_works.up,
+    down: migration_20261206_080432_testimonials_reviews_works.down,
+    name: '20261206_080432_testimonials_reviews_works'
   },
 ];

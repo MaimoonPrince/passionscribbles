@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { homeRead, homeUpdate } from '@/access/home'
-import { validateReviewLink, validateSiteLink } from '@/lib/home'
+import { validateReviewLink, validateSiteLink, validateStars } from '@/lib/home'
 
 const req = (user: { id: number; role: 'owner' | 'editor' | 'fulfilment' } | null) => ({ req: { user } }) as never
 
@@ -35,4 +35,9 @@ describe('validateReviewLink (the review stars link only to Google reviews)', ()
   it.each(['http://g.page/r/abc', 'https://www.google.com/search?q=x', 'https://evil.example/maps', 'javascript:alert(1)', 'g.page/r/abc'])('refuses %s', (v) =>
     expect(validateReviewLink(v)).toBe('A Google reviews link starting with https://, e.g. https://g.page/r/…'),
   )
+})
+
+describe('validateStars', () => {
+  it.each([null, undefined, 1, 5])('accepts %s', (v) => expect(validateStars(v)).toBe(true))
+  it.each([0, 6, 4.5])('refuses %s', (v) => expect(validateStars(v)).toBe('A whole number from 1 to 5'))
 })

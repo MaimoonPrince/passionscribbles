@@ -2,11 +2,17 @@ import { APIError, type CollectionBeforeChangeHook, type CollectionConfig, type 
 
 import { productsWrite, publishedOrStaff } from '@/access/products'
 import { hasRole } from '@/access/users'
+import { validateReviewLink, validateStars } from '@/lib/home'
 import { PUBLISH_PROBLEMS, publishProblem, type ConsentLike } from '@/lib/content/consent'
 
 type Staff = Parameters<typeof hasRole>[0]
 const ownerOnly: FieldAccess = ({ req: { user } }) => hasRole(user as Staff, 'owner')
 const staffOnly: FieldAccess = ({ req: { user } }) => hasRole(user as Staff, 'owner', 'editor', 'fulfilment')
+
+const kindIs =
+  (...kinds: string[]) =>
+  (data: { kind?: string } | undefined) =>
+    kinds.includes(data?.kind ?? '')
 
 const idOf = (v: unknown) => (v && typeof v === 'object' && 'id' in v ? (v as { id: number | string }).id : (v as number | string | null | undefined))
 
@@ -24,8 +30,9 @@ const checkConsent: CollectionBeforeChangeHook = async ({ data, originalDoc, req
   return data
 }
 
-// Student stories and before/after pairs (docs/05 6.2 and 6.3; docs/06 step 7; plan R7). Editors
-// draft them; only the owner links the consent record and publishes (D-042).
+// Student stories, before/after pairs, pictures of students' work and reviews (docs/05 6.2 and 6.3;
+// docs/06 step 7; plan R7; D-056). Editors draft them; only the owner links the consent record and
+// publishes (D-042), for every kind.
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
   labels: { singular: 'Testimonial', plural: 'Testimonials' },
@@ -43,6 +50,8 @@ export const Testimonials: CollectionConfig = {
       options: [
         { value: 'quote', label: 'Words from a parent or student' },
         { value: 'before-after', label: 'Before and after handwriting' },
+        { value: 'work', label: "A picture of a student's work" },
+        { value: 'review', label: 'A review (Google, WhatsApp or other)' },
       ],
     },
     { name: 'quote', label: 'Their words', type: 'textarea', localized: true, admin: { description: 'Exactly as they said it. Shorten only with their agreement.' } },
@@ -67,6 +76,53 @@ export const Testimonials: CollectionConfig = {
         { name: 'before', label: 'Before photo', type: 'upload', relationTo: 'media', admin: { description: '4:3, 1600 × 1200 px. Crop out the child’s name unless the consent covers it.' } },
         { name: 'after', label: 'After photo', type: 'upload', relationTo: 'media', admin: { description: 'The same page area and crop as the before photo.' } },
       ],
+    },
+    {
+      type: 'row',
+      admin: { condition: kindIs('quote', 'work') },
+      fields: [
+        {
+          name: 'work',
+          label: "The child's work",
+          type: 'upload',
+          relationTo: 'media',
+          admin: { description: '4:5 (tall), 1200 × 1500 px: a handwriting page or a drawing. Crop out the child’s name unless the consent covers it. Never a face.' },
+        },
+        {
+          name: 'subject',
+          type: 'select',
+          defaultValue: 'handwriting',
+          options: [
+            { value: 'handwriting', label: 'Handwriting' },
+            { value: 'drawing', label: 'Drawing' },
+          ],
+        },
+      ],
+    },
+    {
+      type: 'row',
+      admin: { condition: kindIs('review') },
+      fields: [
+        {
+          name: 'source',
+          type: 'select',
+          defaultValue: 'google',
+          options: [
+            { value: 'google', label: 'Google review' },
+            { value: 'whatsapp', label: 'WhatsApp message' },
+            { value: 'other', label: 'Other' },
+          ],
+        },
+        { name: 'stars', type: 'number', min: 1, max: 5, validate: validateStars, admin: { step: 1, description: '1 to 5, only if they gave stars.' } },
+        { name: 'reviewedOn', label: 'Date of the review', type: 'date', admin: { date: { pickerAppearance: 'dayOnly' } } },
+      ],
+    },
+    {
+      name: 'sourceLink',
+      label: 'Link to the Google review',
+      type: 'text',
+      validate: validateReviewLink,
+      admin: { condition: kindIs('review'), description: 'Optional. Google review links only (https://…).' },
     },
     {
       name: 'showsFace',
