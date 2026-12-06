@@ -15,6 +15,7 @@ import * as migration_20261124_170450_posts from './20261124_170450_posts';
 import * as migration_20261124_170824_enquiries from './20261124_170824_enquiries';
 import * as migration_20261124_171131_settings_public_area from './20261124_171131_settings_public_area';
 import * as migration_20261203_100030_courses_subject from './20261203_100030_courses_subject';
+import * as migration_20261206_080253_home_hero_columns from './20261206_080253_home_hero_columns';
 
 export const migrations = [
   {
@@ -100,6 +101,11 @@ export const migrations = [
   {
     up: migration_20261203_100030_courses_subject.up,
     down: migration_20261203_100030_courses_subject.down,
-    name: '20261203_100030_courses_subject'
+    name: '20261203_100030_courses_subject',
+  },
+  {
+    up: migration_20261206_080253_home_hero_columns.up,
+    down: migration_20261206_080253_home_hero_columns.down,
+    name: '20261206_080253_home_hero_columns'
   },
 ];

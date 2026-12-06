@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { homeRead, homeUpdate } from '@/access/home'
-import { validateSiteLink } from '@/lib/home'
+import { validateReviewLink, validateSiteLink } from '@/lib/home'
 
 const req = (user: { id: number; role: 'owner' | 'editor' | 'fulfilment' } | null) => ({ req: { user } }) as never
 
@@ -24,5 +24,15 @@ describe('validateSiteLink (buttons on the home page stay on this site)', () => 
 
   it.each(['https://evil.example', '//evil.example', 'javascript:alert(1)', 'workbooks'])('refuses %s', (v) =>
     expect(validateSiteLink(v)).toBe('A page on this site, starting with /, e.g. /workbooks'),
+  )
+})
+
+describe('validateReviewLink (the review stars link only to Google reviews)', () => {
+  it.each(['', 'https://g.page/r/abc123/review', 'https://maps.app.goo.gl/xyz', 'https://www.google.com/maps/place/Passion+Scribbles'])('accepts %s', (v) =>
+    expect(validateReviewLink(v)).toBe(true),
+  )
+
+  it.each(['http://g.page/r/abc', 'https://www.google.com/search?q=x', 'https://evil.example/maps', 'javascript:alert(1)', 'g.page/r/abc'])('refuses %s', (v) =>
+    expect(validateReviewLink(v)).toBe('A Google reviews link starting with https://, e.g. https://g.page/r/…'),
   )
 })

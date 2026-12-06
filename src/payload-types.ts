@@ -1321,6 +1321,61 @@ export interface Setting {
 export interface Home {
   id: number;
   /**
+   * 3:4 (tall), 900 × 1200 px, WebP or JPG; crop out a child’s name unless the consent covers it. At least 4 that may be shown, or the column keeps its placeholders. Uploads appear on the live site only after file storage is set up.
+   */
+  heroHandwriting?:
+    | {
+        image: number | Media;
+        label: 'before' | 'after' | 'handwriting';
+        owner: 'own' | 'student';
+        /**
+         * Owner only. Without it, a student’s picture is hidden on the site.
+         */
+        consent?: (number | null) | ConsentRecord;
+        /**
+         * e.g. "Neat cursive page, Grade 3". Empty is fine.
+         */
+        alt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 3:4 (tall), 900 × 1200 px, WebP or JPG; crop out a child’s name unless the consent covers it. At least 4 that may be shown, or the column keeps its placeholders. Uploads appear on the live site only after file storage is set up.
+   */
+  heroDrawings?:
+    | {
+        image: number | Media;
+        label: 'drawing';
+        owner: 'own' | 'student';
+        /**
+         * Owner only. Without it, a student’s picture is hidden on the site.
+         */
+        consent?: (number | null) | ConsentRecord;
+        /**
+         * e.g. "Neat cursive page, Grade 3". Empty is fine.
+         */
+        alt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Copy these from your Google Business profile. Never estimate them.
+   */
+  reviewSummary?: {
+    /**
+     * e.g. 4.9
+     */
+    average?: number | null;
+    /**
+     * e.g. 120
+     */
+    count?: number | null;
+    /**
+     * Your Google reviews page (https://…). Optional.
+     */
+    link?: string | null;
+  };
+  /**
    * At least 12 close-ups, 3:2, 960 × 660 px, each marked before or after. Fewer than 12 keeps the placeholders. Only with consent.
    */
   proofReel?:
@@ -1486,6 +1541,33 @@ export interface SettingsSelect<T extends boolean = true> {
  * via the `definition` "home_select".
  */
 export interface HomeSelect<T extends boolean = true> {
+  heroHandwriting?:
+    | T
+    | {
+        image?: T;
+        label?: T;
+        owner?: T;
+        consent?: T;
+        alt?: T;
+        id?: T;
+      };
+  heroDrawings?:
+    | T
+    | {
+        image?: T;
+        label?: T;
+        owner?: T;
+        consent?: T;
+        alt?: T;
+        id?: T;
+      };
+  reviewSummary?:
+    | T
+    | {
+        average?: T;
+        count?: T;
+        link?: T;
+      };
   proofReel?:
     | T
     | {
