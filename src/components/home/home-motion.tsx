@@ -3,7 +3,7 @@
 import { inView } from 'motion'
 import { useEffect } from 'react'
 
-import { reelOffsets, revealProgress, stackScale, wordOpacity } from '@/lib/motion'
+import { revealProgress, stackScale, wordOpacity } from '@/lib/motion'
 
 // The home page's scroll motion (docs/05 section 5). Runs only when the head script chose full motion
 // (D-024). One passive scroll listener; everything is computed in one requestAnimationFrame from
@@ -17,8 +17,6 @@ export function HomeMotion() {
       inView(el, () => el.setAttribute('data-in', ''), { amount: 0.15 }),
     )
 
-    const reel = document.querySelector<HTMLElement>('[data-reel]')
-    const rows = [...document.querySelectorAll<HTMLElement>('[data-reel-row]')]
     const para = document.querySelector<HTMLElement>('[data-words]')
     const words = para ? [...para.querySelectorAll<HTMLElement>('[data-word]')] : []
     const stack = document.querySelector<HTMLElement>('[data-reasons]')
@@ -27,16 +25,7 @@ export function HomeMotion() {
     let frame = 0
     const update = () => {
       frame = 0
-      const y = window.scrollY
       const vh = window.innerHeight
-      if (reel && rows.length === 2) {
-        const box = reel.getBoundingClientRect()
-        if (box.bottom > 0 && box.top < vh) {
-          const { one, two } = reelOffsets(y, box.top + y, vh)
-          rows[0].style.setProperty('--x', `${one}px`)
-          rows[1].style.setProperty('--x', `${two}px`)
-        }
-      }
       if (para) {
         const p = revealProgress(para.getBoundingClientRect(), vh)
         words.forEach((w, i) => w.style.setProperty('--p', wordOpacity(i, words.length, p).toFixed(3)))

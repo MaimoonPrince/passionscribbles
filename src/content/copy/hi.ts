@@ -130,7 +130,6 @@ export const hi: Copy = {
     heroLine: 'मैमून प्रिंस की हैंडराइटिंग वर्कबुक और कक्षाएँ',
     heroCta1: 'वर्कबुक देखें',
     heroCta2: 'कक्षा चुनें',
-    reelLabel: 'छात्रों की लिखावट, पहले और बाद में',
     before: 'पहले',
     after: 'बाद में',
     promiseLabel: 'मदद के लिए',

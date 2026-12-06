@@ -34,7 +34,6 @@ const END = 1.02 // a little past 1, so the last strokes' wet edge dries
 export type Lettering = Effect & {
   progress: number
   writing: boolean
-  image: HTMLImageElement
   setTarget: (x: number, y: number) => void // pointer position in the hero, 0–1
   resize: () => void
 }
@@ -75,7 +74,6 @@ export async function createLettering(stage: HTMLElement, loop: Loop, phone: boo
     visible: false,
     progress: seen ? END : 0,
     writing: !seen,
-    image,
     active: () => fx.writing || dirty || Math.abs(tilt[0] - target[0]) + Math.abs(tilt[1] - target[1]) > 0.0005,
     step: (dt) => {
       if (fx.writing) {

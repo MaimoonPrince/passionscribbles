@@ -3,13 +3,6 @@
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
 
-// Proof reel: offset = (scrollY − reelTop + viewportHeight) × 0.28; row one at offset − 180px,
-// row two at the negative. Driven by scroll position only, so stopping the scroll stops the rows.
-export function reelOffsets(scrollY: number, reelTop: number, viewportHeight: number) {
-  const offset = (scrollY - reelTop + viewportHeight) * 0.28
-  return { one: offset - 180, two: -(offset - 180) }
-}
-
 // Word reveal: 0 when the paragraph top is at 82% of the viewport, 1 when its bottom reaches 30%.
 export function revealProgress(box: { top: number; height: number }, viewportHeight: number) {
   const start = 0.82 * viewportHeight

@@ -1,23 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { reelOffsets, revealProgress, sliderFromPointer, sliderKey, stackScale, wordOpacity } from '@/lib/motion'
-
-describe('reelOffsets (docs/05 section 5: offset = (scrollY - reelTop + viewportHeight) × 0.28)', () => {
-  it('starts row one at -180px and row two at the negative when the reel first appears', () => {
-    // reel top (in page coordinates) 1000, viewport 800: it enters at scrollY 200
-    expect(reelOffsets(200, 1000, 800)).toEqual({ one: -180, two: 180 })
-  })
-
-  it('moves the rows in opposite directions as you scroll', () => {
-    const { one, two } = reelOffsets(700, 1000, 800) // offset = 500 × 0.28 = 140
-    expect(one).toBeCloseTo(-40)
-    expect(two).toBeCloseTo(40)
-  })
-
-  it('stops when you stop: the same scroll position gives the same offsets', () => {
-    expect(reelOffsets(512, 1000, 800)).toEqual(reelOffsets(512, 1000, 800))
-  })
-})
+import { revealProgress, sliderFromPointer, sliderKey, stackScale, wordOpacity } from '@/lib/motion'
 
 describe('revealProgress (paragraph top at 82% of the viewport → bottom at 30%)', () => {
   const vh = 1000

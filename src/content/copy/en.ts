@@ -129,7 +129,6 @@ export const en = {
     heroLine: 'Handwriting workbooks and classes by Maimoon Prince',
     heroCta1: 'See the workbooks',
     heroCta2: 'Find a class',
-    reelLabel: 'Student handwriting, before and after',
     before: 'Before',
     after: 'After',
     promiseLabel: 'Here to help',
