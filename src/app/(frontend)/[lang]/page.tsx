@@ -35,6 +35,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
   return (
     <>
+      <div aria-hidden className="wallpaper" />
       <h1 className="sr-only">{copy.home.h1}</h1>
       <HeroLettering lang={lang} copy={copy} columns={{ handwriting: heroColumn(home.heroHandwriting), drawings: heroColumn(home.heroDrawings) }} />
       <HomePromise copy={copy} paragraph={home.promise ?? null} reasons={(home.reasons ?? []).map((r) => r.text)} />

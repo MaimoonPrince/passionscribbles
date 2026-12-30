@@ -173,6 +173,41 @@
     }
   }
 
+  /* The wallpaper (docs/10 step 3): Maimoon's own painted motifs, one tile behind the page like a chat
+     wallpaper (scripts/wallpaper/). It stays put while the page scrolls and drifts up a little, by CSS
+     alone. Still in Lite mode, under reduced motion and in browsers without scroll timelines. */
+  .wallpaper {
+    position: fixed;
+    inset: 0 0 -320px;
+    z-index: -1;
+    pointer-events: none;
+    background: url('./wallpaper.webp') 50% 0 / 480px;
+    opacity: 0.2;
+  }
+  @media (min-width: 48rem) {
+    .wallpaper {
+      background-size: 640px;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    .wallpaper {
+      opacity: 0.17;
+    }
+  }
+  @keyframes wallpaper-drift {
+    to {
+      transform: translateY(-320px);
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      [data-motion='full'] .wallpaper {
+        animation: wallpaper-drift linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+
   /* Flip cards (D-056): a 3D turn with full motion; with Lite mode or reduced motion the back fades in
      instead. Mouse devices also turn a card on hover; touch and keyboard use the button. */
   .flip-inner {
