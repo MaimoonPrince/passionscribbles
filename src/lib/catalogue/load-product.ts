@@ -8,6 +8,14 @@ import type { Locale } from '@/lib/i18n'
 type Media = { url?: string | null; alt?: string | null } | number | null | undefined
 export const toImage = (m: Media) => (m && typeof m === 'object' && m.url ? { url: m.url, alt: m.alt ?? '' } : null)
 
+// A student's or client's picture: the ready-made 800 px copy, shown with `unoptimized`. Next.js keeps
+// the copies it resizes for hours, so one could outlive a withdrawn consent (R11 step 6).
+export const toStudentImage = (m: Media | { sizes?: { card?: { url?: string | null } | null } | null }) => {
+  const image = toImage(m as Media)
+  const card = m && typeof m === 'object' && 'sizes' in m ? m.sizes?.card?.url : null
+  return image && { ...image, url: card || image.url }
+}
+
 export async function getWorkbook(lang: Locale, slug: string) {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({ collection: 'products', overrideAccess: false, locale: lang, depth: 1, limit: 1, where: { slug: { equals: slug } } })

@@ -11,7 +11,7 @@ export function WorkTile({ url, alt, caption, openLabel, closeLabel }: { url: st
   return (
     <figure className="mb-4 break-inside-avoid">
       <button type="button" onClick={() => dialog.current?.showModal()} aria-label={`${openLabel}: ${alt}`} className="relative block aspect-[4/5] w-full overflow-hidden rounded-card bg-surface shadow-card">
-        <Image src={url} alt="" fill sizes="(min-width: 1024px) 380px, 50vw" className="object-cover transition-transform duration-300 hover:scale-[1.03]" />
+        <Image src={url} alt="" fill unoptimized sizes="(min-width: 1024px) 380px, 50vw" className="object-cover transition-transform duration-300 hover:scale-[1.03]" />
       </button>
       {caption && <figcaption className="mt-2 text-[0.9375rem] text-fg-2">{caption}</figcaption>}
       <dialog
@@ -20,7 +20,7 @@ export function WorkTile({ url, alt, caption, openLabel, closeLabel }: { url: st
         className="m-auto w-[min(92vw,900px)] rounded-card bg-surface p-0 text-fg backdrop:bg-night/80"
       >
         <div className="relative aspect-[4/5] max-h-[80vh] w-full">
-          <Image src={url} alt={alt} fill sizes="900px" className="object-contain" />
+          <Image src={url} alt={alt} fill unoptimized sizes="900px" className="object-contain" />
         </div>
         <div className="flex items-center justify-between gap-4 p-4">
           <p className="text-[0.9375rem]">{caption}</p>

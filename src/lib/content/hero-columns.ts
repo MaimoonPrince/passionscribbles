@@ -1,6 +1,6 @@
 import type { StaticImageData } from 'next/image'
 
-import { toImage } from '@/lib/catalogue/load-product'
+import { toImage, toStudentImage } from '@/lib/catalogue/load-product'
 import { columnPictureProblem } from '@/lib/content/consent'
 import type { TestimonialDoc } from '@/lib/content/testimonials'
 
@@ -24,7 +24,7 @@ export type HeroItem = { id: string; url: string | StaticImageData; alt: string;
 const MIN_SHOWN = 4
 
 export function toColumnItem(item: HeroItemDoc): HeroItem | null {
-  const img = toImage(item.image as never)
+  const img = (item.owner === 'own' ? toImage : toStudentImage)(item.image as never)
   if (!img) return null
   if (item.owner !== 'own' && columnPictureProblem(item)) return null
   // Marked a student's in the picture library: its file is closed to visitors, so it can't be shown as Maimoon's.

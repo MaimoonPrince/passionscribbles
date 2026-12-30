@@ -29,7 +29,7 @@ export function StoryCards({ copy, lang, stories }: { copy: Copy; lang: Locale; 
       <span className={`${face} relative bg-surface text-fg shadow-card`}>
         <span className="relative block flex-1">
           {t.work ? (
-            <Image src={t.work.url} alt={t.work.alt || f.workAlt} fill sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 80vw" className="object-cover" />
+            <Image src={t.work.url} alt={t.work.alt || f.workAlt} fill unoptimized sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 80vw" className="object-cover" />
           ) : (
             <span className="ruled block size-full bg-cream" />
           )}

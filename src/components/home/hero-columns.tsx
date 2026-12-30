@@ -19,7 +19,7 @@ export function HeroColumn({ side, items, copy }: { side: Side; items: HeroItem[
   const cards = (items.length ? items : ownArt(side, copy)).map((item) => (
     <li key={item.id} className="h-full shrink-0 pr-3 md:h-auto md:w-full md:pb-4 md:pr-0">
       <figure className="relative aspect-[3/4] h-full overflow-hidden rounded-card bg-surface shadow-card md:h-auto md:w-full">
-        <Image src={item.url} alt={item.alt} fill loading="lazy" sizes="(min-width: 768px) 300px, 96px" className="object-cover" />
+        <Image src={item.url} alt={item.alt} fill unoptimized={!item.byMaimoon} loading="lazy" sizes="(min-width: 768px) 300px, 96px" className="object-cover" />
         <figcaption className="absolute bottom-2 left-2 hidden md:flex">
           {item.byMaimoon ? (
             <span className="rounded-chip bg-sun px-2 py-0.5 text-[0.75rem] font-semibold text-ink">{c.byMaimoon}</span>
