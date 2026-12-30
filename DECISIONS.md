@@ -14,6 +14,18 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-062 · A light and dark switch on every page · 2026-12-30 · replaces D-053 (3)
+Decided: A sun/moon button in the header, on phones too, switches the whole customer site between the light and the dark theme. Until a visitor presses it, the site follows their device, as before. The choice is kept in the browser only (`localStorage`, key `ps-theme`; no cookie, nothing sent to us). A tiny head script sets `<html data-theme>` before first paint, next to D-024's motion script, so the page never flashes the wrong theme. Printing always uses the light theme. The admin area keeps Payload's own theme setting.
+Why: The owner asked for both themes across the whole website.
+Not chosen: a three-way switch with "follow device" (one more thing to explain; clearing the browser's data brings it back); a cookie (the server would have to render each page twice); dark only by device (no choice for the visitor).
+Who: user (30 Dec 2026); the details AI
+
+## D-061 · A light, painted top section · 2026-12-30 · amends D-047, D-049 and D-055
+Decided: The home page's top section is a pale sunny yellow (dusk in the dark theme) instead of night. The "Passion Scribbles" lettering is still Maimoon's own from her video, now filled with torn patches of the five palette colours and an ink edge, after her own painting "Art is my voice". Her butterfly, sunflower, daisies, ladybird and flowers, cut from her paintings, sit round it in their real colours. The writing effect paints the same colours in her stroke order. The two moving columns show twelve of her own lettering pieces and drawings, each marked "By Maimoon", until admin → Home page has at least four pictures for a column; then the admin pictures take over. All files are made by `scripts/hero/build-hero-art.py`; her originals stay outside the repo.
+Why: The owner asked for a lighter, colourful, creative section full of passion. Her own art says that better than any effect, and it replaces the grey placeholder boxes.
+Not chosen: gradients or generated art; a new lettering font; pictures with phone numbers, handles or other people's names on them (84, 86, 814); storing her art in the database now (that waits for the storage step, and changes shared content).
+Who: user (30 Dec 2026); the details AI
+
 ## D-060 · Which skills are installed, and what was left out · 2026-12-30
 Decided: Eleven skills, text files only, in `.claude/skills/` for this project: `no-ai-design-slop`, `audit-ai-design-slop`, `emil-design-eng`, `build-awwwards-quality-sites` (copied from the insifo project); `ponytail`, `ponytail-review`, `ponytail-audit` (DietrichGebert/ponytail 5.4.0, c018488); `diagnosing-bugs`, `grilling`, `grill-me`, `handoff` (mattpocock/skills, 558baad). `AGENTS.md` wins wherever a skill disagrees with it (for example GSAP, Three.js or generated pictures in `build-awwwards-quality-sites`).
 Why: The owner said yes to Ponytail and a few of Matt Pocock's skills after a read of their code. The rules are plain text and need no plugin.

@@ -10,7 +10,7 @@ Before launch, run `pnpm launch:check`. It lists every placeholder still live an
 |---|---|---|---|---|---|---|
 | Logo | 1 | any | at least 600 px wide | SVG, or PNG with a clear background | Settings → Logo | Until then the header shows the name in type. |
 | Maimoon's portrait | 1 | 4:5 (tall) | 1200 × 1500 px | JPG | Home page → You'll learn from → Portrait | Natural light, plain background. The About page uses the same one. |
-| Hero column: handwriting | 8 to 16 | 3:4 (tall) | 900 × 1200 px | WebP or JPG | Home page → Hero columns → Left column | Each labelled Before, After or Handwriting, and marked Maimoon's own or a student's. At least 4 that may be shown, or the column keeps its placeholders. |
+| Hero column: handwriting | 8 to 16 | 3:4 (tall) | 900 × 1200 px | WebP or JPG | Home page → Hero columns → Left column | Each labelled Before, After or Handwriting, and marked Maimoon's own or a student's. At least 4 that may be shown; until then the column shows Maimoon's own art that comes with the site. |
 | Hero column: drawings | 8 to 16 | 3:4 (tall) | 900 × 1200 px | WebP or JPG | Home page → Hero columns → Right column | Each labelled Drawing, own or a student's. At least 4. |
 | Workbook cover | 1 per workbook | 4:3 (wide) | 1600 × 1200 px | JPG or WebP | Products → Cover | Photograph the real book flat, in daylight, on a plain surface. No flash. |
 | Sample pages | 3 to 6 per workbook | 4:3 | 1600 × 1200 px | JPG or WebP | Products → Sample pages | Straight-on, no fingers. |
@@ -84,7 +84,7 @@ For each testimonial (section G of the form):
 *Check:* the stories, works and reviews appear on the home page and on Student Results; the slider lines up.
 
 ## Step 8 · Hero columns and review stars
-Admin → **Home page → Hero columns**: upload 8 to 16 handwriting pictures to the left column and 8 to 16 drawings to the right column. Label each one and mark it Maimoon's own or a student's; the owner links a consent record to each student's picture. Fewer than 4 that may be shown keeps a column's placeholders.
+Admin → **Home page → Hero columns**: upload 8 to 16 handwriting pictures to the left column and 8 to 16 drawings to the right column. Label each one and mark it Maimoon's own or a student's; the owner links a consent record to each student's picture. With fewer than 4 that may be shown, a column keeps showing Maimoon's own art that comes with the site.
 Admin → **Home page → Review stars**: copy the average rating and the number of reviews from your Google profile, and its link. The star badge shows only when both numbers are filled; never estimate them.
 (The old **Proof reel** list is no longer shown on the home page; move any pictures there to the hero columns.)
 
