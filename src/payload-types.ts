@@ -288,6 +288,8 @@ export interface Media {
    * If a student or client made it or is in it, choose the second. It then stays private until something published uses it with a consent record.
    */
   whose: 'ours' | 'student';
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1009,6 +1011,8 @@ export interface BatchesSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   whose?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
