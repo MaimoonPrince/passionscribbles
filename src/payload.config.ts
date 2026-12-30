@@ -1,5 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
@@ -27,6 +28,10 @@ import { enableRowLevelSecurity } from './lib/db-rls'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+// Pictures live in a private Supabase Storage bucket. Visitors never reach it: every file goes through
+// /api/media/file, where the Media access rule decides. These keys open every bucket: server only.
+const { S3_ENDPOINT, S3_REGION, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY } = process.env
 
 export default buildConfig({
   admin: {
@@ -60,5 +65,22 @@ export default buildConfig({
     },
   }),
   sharp,
-  plugins: [],
+  // Vercel refuses anything above 4.5 MB, so staff get a clear refusal just below that.
+  upload: { limits: { fileSize: 4 * 1024 * 1024 } },
+  plugins: [
+    s3Storage({
+      // Without the keys (CI), files stay in the local media folder.
+      enabled: Boolean(S3_ENDPOINT && S3_REGION && S3_ACCESS_KEY_ID && S3_SECRET_ACCESS_KEY),
+      // Its two hidden columns exist with or without the keys, so every environment has the same tables.
+      alwaysInsertFields: true,
+      collections: { media: true },
+      bucket: 'site-pictures',
+      config: {
+        endpoint: S3_ENDPOINT,
+        region: S3_REGION,
+        forcePathStyle: true, // Supabase needs it
+        credentials: { accessKeyId: S3_ACCESS_KEY_ID ?? '', secretAccessKey: S3_SECRET_ACCESS_KEY ?? '' },
+      },
+    }),
+  ],
 })

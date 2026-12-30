@@ -151,7 +151,7 @@ export const Home: GlobalConfig = {
       label: 'Our classes are perfect for…',
       type: 'array',
       maxRows: 3,
-      admin: { description: 'Empty uses the three headings from the design brief with [to confirm] text.' },
+      admin: { description: 'Empty uses the three headings from the design brief, without text.' },
       fields: [
         { name: 'heading', type: 'text', required: true, localized: true },
         { name: 'body', label: 'Two sentences', type: 'textarea', required: true, localized: true },
@@ -175,7 +175,7 @@ export const Home: GlobalConfig = {
       label: 'Free practice sheet (PDF)',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'A4 PDF. The free-sheet section appears on the home page only once this is uploaded.' },
+      admin: { description: 'Not in use yet: PDFs cannot be uploaded until private files are set up. The free-sheet section stays hidden until then.' },
     },
   ],
 }

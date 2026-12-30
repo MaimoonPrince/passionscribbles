@@ -14,6 +14,55 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-066 · Pictures: one private bucket, and the consent rule on the file itself · 2026-12-30
+Decided: Uploaded pictures go to one private Supabase Storage bucket, `site-pictures`, through Payload's S3 adapter; every file is served by our own /api/media/file address, where the Media access rule decides (`src/access/media.ts`). Each upload must say whose picture it is. "Ours" is public. "A student's or client's" is closed to visitors unless a published testimonial or a hero column uses it with a consent record that covers it, worked out on every read, so a withdrawal closes the file at once. A picture marked "ours" but used as a student's still needs the consent; only the owner can turn "student's" into "ours". Uploads: JPG, PNG or WebP, 4 MB, saved again as WebP at 1600 px at most with an 800 px copy, which drops location data. Owner and editors only. Students' pictures use the 800 px copy directly, not Next.js's resized copies, which are kept for 4 hours or more; browsers may keep a picture for an hour.
+Why: Until now anyone with a file's address could open it, consent or not (follow-up from R10). Linking the consent stays in one place.
+Not chosen: a public bucket for images (docs/01 and docs/02; replaced by this), because a public link can't be closed by a withdrawn consent; a second consent link on the picture itself; uploads straight from the browser to storage (they would skip the re-saving). SVG and PDF are refused: the logo must be PNG or WebP, and the free practice sheet waits for the private files step (sending it isn't built yet either).
+Package: `@payloadcms/storage-s3` 3.93.0 (exact; MIT; Payload's own repository; about 580,000 downloads a week on 29 Dec 2026). It adds two hidden columns to the pictures table (`prefix`, `_objectkey`), kept with or without the keys (`alwaysInsertFields`) so every environment has the same tables.
+Who: user (R11 step 6 plan); the details AI
+
+## D-065 · The Art & Gifts gallery · 2026-12-30
+Decided: A new page, /art-and-gifts, in the three languages, linked in the menu and the footer. It shows 24 of Maimoon's own pieces (10 paintings and drawings, 9 lettering pieces, 5 framed verses) as paper prints taped to a wall, with no prices. Each has an "Ask on WhatsApp" button that opens a message naming only the piece; the number comes from admin → Settings, and without one the buttons and the sentence about WhatsApp are not shown. A tap opens a larger view with the browser's own popover, so the page adds no JavaScript. The pictures are files in the repo (2 MB, `scripts/gallery/build-gallery.py`), straightened and with grey phone light evened out; the titles are in the copy files.
+Why: The owner said yes to a gallery with WhatsApp buttons and no prices (docs/10).
+Not chosen: a collection in admin (a database migration for 24 fixed pictures; worth it when Maimoon wants to add pieces herself); filters or tabs (three headings are enough for 24). Left out: pictures with customers' names on them (85, 604 to 610, 621, 829), a child (901), client portraits (900, 902; they wait for storage), another writer's poem (856), song lyrics (907), a person's notebook (814, 854), room pictures that look like stock templates (898, 904 to 906), stickers (waiting for the owner's answer).
+Who: user (docs/10); the details AI
+
+## D-064 · No "[to confirm]" on public pages: real information or nothing · 2026-12-30 · amends D-056 and D-058 (3)
+Decided: A visitor never sees a "[to confirm]" label. A fact nobody has given yet (pages, style, ages, class mode, area, story) is left out, and a section with nothing real in it (stories, students' work, reviews, FAQ, "What's inside", "Who it's for") is not shown until admin has something. A price that isn't ticked **Price confirmed** says "Price may change"; a course without a fee says "Ask us for the fee". An unpublished policy says "This page is being written." The sister brands use the standard sentence from the founder's brief until admin has one. The three drawing-course steps are hidden: they were our samples, and "Finish a picture every class" is a promise only the founder can make. Until her portrait is uploaded, her own painting stands in its place, marked "By Maimoon". Prices, totals and the consent rule are unchanged.
+Why: The owner asked for it (docs/10 step 4). Labels and empty boxes make a live shop look unfinished, and taking a label off a guess would turn it into a claim.
+Not chosen: keeping sample text without its label; hiding unconfirmed prices (the workbooks could not be sold); removing the workbook cover boxes now (real covers come in step 7).
+Who: user (docs/10, 30 Dec 2026); the details AI
+
+## D-063 · Her paintings and pen strokes as page decoration · 2026-12-30
+Decided: Section headings on the home page, About and Student Results are underlined with the long tail of Maimoon's own "Scribbles" (one 1 KB mask, coloured by the palette). Her lovebirds, sunflowers, heart flowers and leaf sprig, cut from paintings 797, 798, 804 and 806 by `scripts/accents/build-accents.py`, sit beside four home sections in their real colours. The three reasons are sun, blush and lilac cards. All of it is still, hidden from screen readers and loaded only when near the screen (about 150 KB together).
+Why: The owner found the site too formal and asked for her hand-drawn marks as accents.
+Not chosen: moving accents (one heavy effect per screen, and the lettering is it); drawn dividers between every section (too busy); the words on those paintings.
+Who: user (docs/10); the details AI
+
+## D-062 · A light and dark switch on every page · 2026-12-30 · replaces D-053 (3)
+Decided: A sun/moon button in the header, on phones too, switches the whole customer site between the light and the dark theme. Until a visitor presses it, the site follows their device, as before. The choice is kept in the browser only (`localStorage`, key `ps-theme`; no cookie, nothing sent to us). A tiny head script sets `<html data-theme>` before first paint, next to D-024's motion script, so the page never flashes the wrong theme. Printing always uses the light theme. The admin area keeps Payload's own theme setting.
+Why: The owner asked for both themes across the whole website.
+Not chosen: a three-way switch with "follow device" (one more thing to explain; clearing the browser's data brings it back); a cookie (the server would have to render each page twice); dark only by device (no choice for the visitor).
+Who: user (30 Dec 2026); the details AI
+
+## D-061 · A light, painted top section · 2026-12-30 · amends D-047, D-049 and D-055
+Decided: The home page's top section is a pale sunny yellow (dusk in the dark theme) instead of night. The "Passion Scribbles" lettering is still Maimoon's own from her video, now filled with torn patches of the five palette colours and an ink edge, after her own painting "Art is my voice". Her butterfly, sunflower, daisies, ladybird and flowers, cut from her paintings, sit round it in their real colours. The writing effect paints the same colours in her stroke order. The two moving columns show twelve of her own lettering pieces and drawings, each marked "By Maimoon", until admin → Home page has at least four pictures for a column; then the admin pictures take over. All files are made by `scripts/hero/build-hero-art.py`; her originals stay outside the repo.
+Why: The owner asked for a lighter, colourful, creative section full of passion. Her own art says that better than any effect, and it replaces the grey placeholder boxes.
+Not chosen: gradients or generated art; a new lettering font; pictures with phone numbers, handles or other people's names on them (84, 86, 814); storing her art in the database now (that waits for the storage step, and changes shared content).
+Who: user (30 Dec 2026); the details AI
+
+## D-060 · Which skills are installed, and what was left out · 2026-12-30
+Decided: Eleven skills, text files only, in `.claude/skills/` for this project: `no-ai-design-slop`, `audit-ai-design-slop`, `emil-design-eng`, `build-awwwards-quality-sites` (copied from the insifo project); `ponytail`, `ponytail-review`, `ponytail-audit` (DietrichGebert/ponytail 5.4.0, c018488); `diagnosing-bugs`, `grilling`, `grill-me`, `handoff` (mattpocock/skills, 558baad). `AGENTS.md` wins wherever a skill disagrees with it (for example GSAP, Three.js or generated pictures in `build-awwwards-quality-sites`).
+Why: The owner said yes to Ponytail and a few of Matt Pocock's skills after a read of their code. The rules are plain text and need no plugin.
+Not chosen: Ponytail as a plugin: its hooks run at every session start and every message, its board reads past Claude sessions, writes cost and token files outside the project and can post them to a web address; `ponytail-task-to-pr` and Matt's `pr` and `implement` flows (they push to GitHub, which only the human does here); Archify.
+Who: user (docs/10, 30 Dec 2026); the selection AI
+
+## D-059 · The wallpaper comes from Maimoon's paintings · 2026-12-30
+Decided: One seamless tile (640 CSS px, 34 KB) of 21 different motifs cut from her paintings 848, 803, 796 and 820 by `scripts/wallpaper/build-wallpaper.py`, each flattened to one palette colour, with her pen lines left see-through, so the same file works on light and dark. It sits still behind the page at 20% strength (17% in dark) and drifts up 320 px over the whole page through a CSS scroll timeline; no JavaScript. Still in Lite mode, under reduced motion and in browsers without scroll timelines. Home page only until the owner approves it; never on bag, checkout, order, invoice or admin pages.
+Why: The owner found the site formal and asked for something like a WhatsApp chat wallpaper, from her own artwork, that stays fast.
+Not chosen: the blue butterfly on 820 (it looks like a bought sticker, not her drawing; her own butterfly from 803 is used); the words on 848 (spelling); one file per colour as CSS masks (more requests); a JavaScript parallax.
+Who: user (idea and artwork, docs/10); details AI, waiting for the owner's look
+
 ## D-058 · Small R10 layout choices · 2026-12-06
 Decided: (1) Every hero column picture loads lazily; only the lettering is preloaded. (2) The star badge needs real reviews on the page as well as both numbers; with placeholders there is no badge. (3) /student-results shows the reviews section only once real reviews exist (as it already does for stories); the home page shows placeholders. (4) The works gallery shows up to nine per tab on home and all of them on /student-results, where the course filter applies to works but not to reviews (reviews have no course). (5) On phones the reviews show three, then "Show more"; a quote over about 240 characters starts clamped to six lines with "Read more". (6) The FAQ's FAQPage structured data lists only questions from admin, never the placeholder.
 Why: (1) keeps the lettering the page's first and only early image (the R9 performance lesson). (2)–(3) a rating beside empty boxes would look made up. (4)–(6) short pages on phones; search engines must only see real answers.

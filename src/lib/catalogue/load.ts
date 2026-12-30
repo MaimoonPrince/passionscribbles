@@ -19,7 +19,7 @@ export type CardData = {
   meta: MetaItem[]
   proof: string[]
   price: string
-  priceToConfirm: boolean // true while the founder hasn't confirmed the price (shown as "[to confirm]")
+  priceToConfirm: boolean // true while the founder hasn't confirmed the price (shown as "Price may change")
   cta: string
 }
 
@@ -77,7 +77,7 @@ export const getListing = cache(async (lang: Locale) => {
     badge: badgeOf(c.badge),
     meta: courseMeta(c, nextBatch.get(String(c.id)) ?? null, lang, copy),
     proof: proofItems(c, copy),
-    price: c.feePaise != null ? priceLabel([c.feePaise], false, copy) : copy.card.toConfirm,
+    price: c.feePaise != null ? priceLabel([c.feePaise], false, copy) : copy.card.askFee,
     priceToConfirm: c.feePaise != null && !c.feeConfirmed,
     cta: copy.card.viewCourse,
   })

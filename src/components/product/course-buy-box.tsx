@@ -7,7 +7,7 @@ import { BottomBar } from '@/components/product/bottom-bar'
 import { primaryButton } from '@/components/ui/button-styles'
 
 type Row = { id: number | string; days: string; time: string; mode: string; starts: string; seats: string; full: boolean }
-type Words = { batchLabel: string; addToBag: string; soon: string; toConfirm: string; noBatch: string }
+type Words = { batchLabel: string; addToBag: string; soon: string; noBatch: string }
 type Props = { fee: string; feeNote: string | null; workbookLine: string | null; rows: Row[]; promises: string[]; words: Words }
 
 // The course buy box (docs/05 7.3): fee, the compulsory workbook, and a batch picker where a full

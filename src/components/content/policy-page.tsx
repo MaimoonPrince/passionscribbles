@@ -12,7 +12,7 @@ type PolicySlug = Extract<PageSlug, 'shipping' | 'refunds' | 'privacy' | 'terms'
 type Props = { params: Promise<{ lang: string }> }
 
 // The four policy pages (docs/05 6.3; plan R7 step 2), written in admin → Pages. Until one is
-// published, the page says so with a [to confirm] note rather than inventing a policy.
+// published, the page says so rather than inventing a policy.
 // Fallback English text carries lang="en" on a Tamil or Hindi page.
 
 const otherLang = (text: { lang: Locale }, page: Locale) => (text.lang === page ? undefined : text.lang)

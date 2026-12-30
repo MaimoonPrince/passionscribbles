@@ -13,8 +13,8 @@ export function PairSlider({ t, copy }: { t: PublicTestimonial; copy: Copy }) {
   return (
     <BeforeAfter
       label={copy.home.compareLabel}
-      before={<Image src={t.before.url} alt={t.before.alt || copy.home.before} fill sizes="(min-width: 1024px) 380px, 50vw" className="object-cover" />}
-      after={<Image src={t.after.url} alt={t.after.alt || copy.home.after} fill sizes="(min-width: 1024px) 380px, 50vw" className="object-cover" />}
+      before={<Image src={t.before.url} alt={t.before.alt || copy.home.before} fill unoptimized sizes="(min-width: 1024px) 380px, 50vw" className="object-cover" />}
+      after={<Image src={t.after.url} alt={t.after.alt || copy.home.after} fill unoptimized sizes="(min-width: 1024px) 380px, 50vw" className="object-cover" />}
     />
   )
 }

@@ -42,17 +42,18 @@ describe('proofItems: only real numbers, nothing in their place', () => {
 })
 
 describe('workbookMeta: the 2×2 grid', () => {
-  it('lists pages, language, style and ages, marking unknowns', () => {
+  it('lists only the facts that exist, never a marked or guessed one', () => {
     const meta = workbookMeta({ pages: 92, language: ['english'], style: null, ageRange: null }, en)
-    expect(meta.map((m) => m.icon)).toEqual(['pages', 'language', 'style', 'ages'])
-    expect(meta.map((m) => m.text)).toEqual(['92 pages', 'English', `Style ${en.card.toConfirm}`, `Ages ${en.card.toConfirm}`])
+    expect(meta).toEqual([
+      { icon: 'pages', text: '92 pages' },
+      { icon: 'language', text: 'English' },
+    ])
   })
 
   it('joins several languages and names styles in the page language', () => {
     const meta = workbookMeta({ pages: null, language: ['english', 'tamil'], style: 'both', ageRange: '5–8' }, ta)
-    expect(meta[1].text).toBe(`${ta.card.languages.english}, ${ta.card.languages.tamil}`)
-    expect(meta[2].text).toBe(ta.card.styles.both)
-    expect(meta[3].text).toBe('5–8')
+    expect(meta.map((m) => m.icon)).toEqual(['language', 'style', 'ages'])
+    expect(meta.map((m) => m.text)).toEqual([`${ta.card.languages.english}, ${ta.card.languages.tamil}`, ta.card.styles.both, '5–8'])
   })
 })
 
@@ -66,6 +67,10 @@ describe('courseMeta', () => {
     expect(meta[1].text).toBe('By Maimoon')
     expect(meta[2].text).toBe(en.card.modes.both)
     expect(meta[3].text).toBe('Next batch 6 Jan 2027 · 4 seats left')
+  })
+
+  it('leaves out the schedule and the mode until they are known', () => {
+    expect(courseMeta({ classesPerWeek: null, length: ' ', mode: null }, null, 'en', en).map((m) => m.icon)).toEqual(['teacher', 'batch'])
   })
 
   it('says when the next batch is full, and when no batch is open yet', () => {

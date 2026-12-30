@@ -31,18 +31,18 @@ type Lang = keyof Copy['card']['languages']
 type Style = keyof Copy['card']['styles']
 type Mode = keyof Copy['card']['modes']
 
+// Only the facts that exist: an unknown one is left out, never marked or guessed (D-064).
 export function workbookMeta(
   w: { pages?: number | null; language?: Lang[] | null; style?: Style | null; ageRange?: string | null },
   copy: Copy,
 ): MetaItem[] {
   const c = copy.card
-  const unknown = (label: string) => `${label} ${c.toConfirm}`
-  return [
-    { icon: 'pages', text: w.pages ? fill(c.pages, { n: w.pages }) : unknown(c.pagesLabel) },
-    { icon: 'language', text: w.language?.length ? w.language.map((l) => c.languages[l]).join(', ') : unknown(c.languageLabel) },
-    { icon: 'style', text: w.style ? c.styles[w.style] : unknown(c.styleLabel) },
-    { icon: 'ages', text: w.ageRange?.trim() ? w.ageRange : unknown(c.agesLabel) },
-  ]
+  const items: MetaItem[] = []
+  if (w.pages) items.push({ icon: 'pages', text: fill(c.pages, { n: w.pages }) })
+  if (w.language?.length) items.push({ icon: 'language', text: w.language.map((l) => c.languages[l]).join(', ') })
+  if (w.style) items.push({ icon: 'style', text: c.styles[w.style] })
+  if (w.ageRange?.trim()) items.push({ icon: 'ages', text: w.ageRange })
+  return items
 }
 
 export const formatBatchDate = (iso: string, locale: Locale) =>
@@ -62,12 +62,12 @@ export function courseMeta(
     const seats = full ? c.full : left === 1 ? c.seatLeftOne : fill(c.seatsLeft, { n: left })
     batch = fill(c.nextBatch, { date: formatBatchDate(nextBatch.startDate, locale), seats })
   }
-  return [
-    { icon: 'classes', text: schedule.length ? schedule.join(' · ') : c.toConfirm },
-    { icon: 'teacher', text: c.byTeacher },
-    { icon: 'mode', text: course.mode ? c.modes[course.mode] : c.toConfirm },
-    { icon: 'batch', text: batch },
-  ]
+  const items: MetaItem[] = []
+  if (schedule.length) items.push({ icon: 'classes', text: schedule.join(' · ') })
+  items.push({ icon: 'teacher', text: c.byTeacher })
+  if (course.mode) items.push({ icon: 'mode', text: c.modes[course.mode] })
+  items.push({ icon: 'batch', text: batch })
+  return items
 }
 
 // Arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern). Other keys: null.

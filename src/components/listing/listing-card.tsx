@@ -15,7 +15,7 @@ const BADGE = {
 
 // The card in docs/05 section 7.2, in the soft rounded style of docs/08 (no outline, a soft shadow,
 // lifts a little on hover). The whole card is one link.
-export function ListingCard({ card, toConfirm, titleAs: Title = 'h3' }: { card: CardData; toConfirm: string; titleAs?: 'h2' | 'h3' }) {
+export function ListingCard({ card, priceNote, titleAs: Title = 'h3' }: { card: CardData; priceNote: string; titleAs?: 'h2' | 'h3' }) {
   return (
     <Link
       href={card.href}
@@ -43,9 +43,9 @@ export function ListingCard({ card, toConfirm, titleAs: Title = 'h3' }: { card: 
       </div>
 
       <Title className="mb-1.5 text-[clamp(1.125rem,1.6vw,1.375rem)] font-semibold leading-tight tracking-[-0.01em]">{card.title}</Title>
-      <p className="mb-4 line-clamp-2 text-fg-2">{card.description ?? toConfirm}</p>
+      {card.description && <p className="mb-4 line-clamp-2 text-fg-2">{card.description}</p>}
 
-      <ul className="mb-4 grid grid-cols-2 gap-x-3 gap-y-2.5 text-sm">
+      <ul className="mb-4 grid empty:hidden grid-cols-2 gap-x-3 gap-y-2.5 text-sm">
         {card.meta.map((m) => {
           const Icon = ICONS[m.icon]
           return (
@@ -62,7 +62,7 @@ export function ListingCard({ card, toConfirm, titleAs: Title = 'h3' }: { card: 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3.5">
         <span className="text-xl font-extrabold tabular-nums">
           {card.price}
-          {card.priceToConfirm && <span className="block text-[0.8125rem] font-semibold text-fg-2">{toConfirm}</span>}
+          {card.priceToConfirm && <span className="block text-[0.8125rem] font-semibold text-fg-2">{priceNote}</span>}
         </span>
         <span className={quietButton}>
           {card.cta}

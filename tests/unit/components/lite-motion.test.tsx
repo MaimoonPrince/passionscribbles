@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { LiteMotion } from '@/components/shell/lite-motion'
 import { LITE_SCRIPT } from '@/lib/lite'
+import { THEME_SCRIPT } from '@/lib/theme'
 
 const reduced = (matches: boolean) => vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce') && matches, media: q }))
 
@@ -11,11 +12,14 @@ describe('LiteMotion (D-024)', () => {
   beforeEach(() => reduced(false))
   afterEach(() => {
     delete document.documentElement.dataset.motion
+    delete document.documentElement.dataset.theme
     vi.unstubAllGlobals()
   })
 
-  it('puts the Lite script in the server HTML, so it runs before first paint', () => {
-    expect(renderToString(<LiteMotion />)).toContain(LITE_SCRIPT)
+  it('puts the Lite and theme scripts in the server HTML, so they run before first paint', () => {
+    const html = renderToString(<LiteMotion />)
+    expect(html).toContain(LITE_SCRIPT)
+    expect(html).toContain(THEME_SCRIPT)
   })
 
   it('renders no script when React builds the page in the browser (no console error)', () => {
@@ -29,6 +33,12 @@ describe('LiteMotion (D-024)', () => {
   it('sets data-motion again after the browser rebuilt the page without it (e.g. switching language)', () => {
     render(<LiteMotion />)
     expect(document.documentElement.dataset.motion).toBe('full')
+  })
+
+  it('sets the chosen theme again after the browser rebuilt the page (D-062)', () => {
+    vi.stubGlobal('localStorage', { getItem: () => 'dark' })
+    render(<LiteMotion />)
+    expect(document.documentElement.dataset.theme).toBe('dark')
   })
 
   it('follows the same rule as the script: reduced motion means Lite', () => {

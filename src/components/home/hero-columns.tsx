@@ -3,10 +3,12 @@ import Image from 'next/image'
 import type { Copy } from '@/content/copy'
 import type { HeroItem } from '@/lib/content/hero-columns'
 
+import { ownArt } from './own-art'
+
 type Side = 'handwriting' | 'drawings'
 
 // One of the hero's moving columns (D-055). Pictures come from admin → Home page and have already
-// passed the consent rule (src/lib/content/hero-columns.ts); with too few, marked placeholders show.
+// passed the consent rule (src/lib/content/hero-columns.ts); with too few, Maimoon's own art shows (D-061).
 // The list is drawn twice so the CSS loop in globals.css has no seam; the copy is hidden from screen
 // readers. Phones: a row sliding sideways; from 768px: a column, left drifting up, right drifting down.
 export function HeroColumn({ side, items, copy }: { side: Side; items: HeroItem[]; copy: Copy }) {
@@ -14,33 +16,20 @@ export function HeroColumn({ side, items, copy }: { side: Side; items: HeroItem[
   const chip = (label: HeroItem['label']) =>
     ({ before: copy.home.before, after: copy.home.after, handwriting: c.handwriting, drawing: c.drawing })[label]
 
-  const cards = items.length
-    ? items.map((item) => (
-        <li key={item.id} className="h-full shrink-0 pr-3 md:h-auto md:w-full md:pb-4 md:pr-0">
-          <figure className="relative aspect-[3/4] h-full overflow-hidden rounded-card bg-dusk shadow-card md:h-auto md:w-full">
-            <Image src={item.url} alt={item.alt} fill loading="lazy" sizes="(min-width: 768px) 300px, 96px" className="object-cover" />
-            <figcaption className="absolute bottom-2 left-2 hidden flex-wrap gap-1 md:flex">
-              <span className="rounded-chip bg-surface px-2 py-0.5 text-[0.75rem] font-semibold text-fg">{chip(item.label)}</span>
-              {item.byMaimoon && <span className="rounded-chip bg-sun px-2 py-0.5 text-[0.75rem] font-semibold text-ink">{c.byMaimoon}</span>}
-            </figcaption>
-          </figure>
-        </li>
-      ))
-    : Array.from({ length: 8 }, (_, i) => {
-        const label = side === 'handwriting' ? c.handwritingSample : c.drawingSample
-        return (
-          <li key={i} className="h-full shrink-0 pr-3 md:h-auto md:w-full md:pb-4 md:pr-0">
-            <div
-              data-placeholder={label}
-              className={`flex aspect-[3/4] h-full items-end rounded-card p-2.5 md:h-auto md:w-full ${side === 'handwriting' ? 'ruled bg-cream/10' : i % 2 ? 'bg-lilac/25' : 'bg-blush/20'}`}
-            >
-              <span className="hidden rounded-chip bg-surface px-2 py-0.5 text-[0.75rem] font-semibold text-fg-2 md:inline">
-                {label} · {copy.card.toConfirm}
-              </span>
-            </div>
-          </li>
-        )
-      })
+  const cards = (items.length ? items : ownArt(side, copy)).map((item) => (
+    <li key={item.id} className="h-full shrink-0 pr-3 md:h-auto md:w-full md:pb-4 md:pr-0">
+      <figure className="relative aspect-[3/4] h-full overflow-hidden rounded-card bg-surface shadow-card md:h-auto md:w-full">
+        <Image src={item.url} alt={item.alt} fill unoptimized={!item.byMaimoon} loading="lazy" sizes="(min-width: 768px) 300px, 96px" className="object-cover" />
+        <figcaption className="absolute bottom-2 left-2 hidden md:flex">
+          {item.byMaimoon ? (
+            <span className="rounded-chip bg-sun px-2 py-0.5 text-[0.75rem] font-semibold text-ink">{c.byMaimoon}</span>
+          ) : (
+            <span className="rounded-chip bg-surface px-2 py-0.5 text-[0.75rem] font-semibold text-fg">{chip(item.label)}</span>
+          )}
+        </figcaption>
+      </figure>
+    </li>
+  ))
 
   return (
     <div

@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
+@custom-variant dark ([data-theme='dark'] &);
+
 /*
   Design tokens from docs/08-redesign-v2-prompt.md, section 4 (D-045; radii from docs/05 section 2).
   The colours, three radii and one shadow below are the ONLY ones allowed (never list, docs/05 section 11).
   Components use the palette by name (bg-sun, text-ink) or the five theme roles (ground, surface, fg,
-  fg-2, line), which follow the device's light or dark setting (D-053).
+  fg-2, line), which follow the light or dark theme on <html data-theme> (D-062).
   Tailwind's default palette, radii and shadows are switched off, so a class like `bg-gray-100`,
   `rounded-lg` or `shadow-md` simply doesn't exist. Raw colour values may appear in this file only
   (tests/unit/style/no-raw-colours.test.ts checks the rest of src/).
@@ -33,6 +35,7 @@
   --color-fg: var(--color-ink);
   --color-fg-2: var(--color-ink-2);
   --color-line: color-mix(in srgb, var(--color-ink) 16%, transparent);
+  --color-hero: color-mix(in srgb, var(--color-sun) 34%, var(--color-paper)); /* the home page's top section */
 
   --radius-chip: 12px; /* inputs, badges, small chips */
   --radius-card: 24px; /* cards, images, drawer, slab tops */
@@ -97,6 +100,14 @@
   :lang(hi) .label {
     text-transform: none;
     letter-spacing: 0;
+  }
+
+  /* Heading underline: the tail of Maimoon's own "Scribbles" as a mask; bg-* gives the colour (D-063). */
+  .swash {
+    display: block;
+    width: 148px;
+    aspect-ratio: 360 / 97;
+    mask: url('/accents/swash.webp') center / contain no-repeat;
   }
 
   /* Section entrances (docs/05 section 5): only with full motion, only before a section has been
@@ -173,6 +184,39 @@
     }
   }
 
+  /* The wallpaper (docs/10 step 3): Maimoon's own painted motifs, one tile behind the page like a chat
+     wallpaper (scripts/wallpaper/). It stays put while the page scrolls and drifts up a little, by CSS
+     alone. Still in Lite mode, under reduced motion and in browsers without scroll timelines. */
+  .wallpaper {
+    position: fixed;
+    inset: 0 0 -320px;
+    z-index: -1;
+    pointer-events: none;
+    background: url('./wallpaper.webp') 50% 0 / 480px;
+    opacity: 0.2;
+  }
+  @media (min-width: 48rem) {
+    .wallpaper {
+      background-size: 640px;
+    }
+  }
+  [data-theme='dark'] .wallpaper {
+    opacity: 0.17;
+  }
+  @keyframes wallpaper-drift {
+    to {
+      transform: translateY(-320px);
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      [data-motion='full'] .wallpaper {
+        animation: wallpaper-drift linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+
   /* Flip cards (D-056): a 3D turn with full motion; with Lite mode or reduced motion the back fades in
      instead. Mouse devices also turn a card on hover; touch and keyboard use the button. */
   .flip-inner {
@@ -235,14 +279,16 @@
     color-scheme: light;
   }
   /* Dark theme (docs/08 section 4): the page turns night, cards dusk, text cream; the palette stays. */
-  @media (prefers-color-scheme: dark) {
-    :root {
+  /* Paper is always light: a page printed from the dark theme uses the light roles. */
+  @media not print {
+    [data-theme='dark'] {
       color-scheme: dark;
       --color-ground: var(--color-night);
       --color-surface: var(--color-dusk);
       --color-fg: var(--color-cream);
       --color-fg-2: color-mix(in srgb, var(--color-cream) 74%, var(--color-night));
       --color-line: color-mix(in srgb, var(--color-cream) 20%, transparent);
+      --color-hero: var(--color-dusk);
     }
   }
   *,

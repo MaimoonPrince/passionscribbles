@@ -1,8 +1,8 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
-import { toImage } from '@/lib/catalogue/load-product'
-import { publishProblem, type ConsentLike } from '@/lib/content/consent'
+import { toStudentImage } from '@/lib/catalogue/load-product'
+import { consentOf, publishProblem, type ConsentLike } from '@/lib/content/consent'
 import { pickLocalized, type Localized } from '@/lib/content/localize'
 import { validateReviewLink, validateStars } from '@/lib/home'
 import type { Locale } from '@/lib/i18n'
@@ -53,14 +53,16 @@ export type PublicTestimonial = {
   review: PublicReview | null
 }
 
-export const consentOf = (c: TestimonialDoc['consent']): ConsentLike =>
-  c && typeof c === 'object' && 'mayShow' in c ? (c as NonNullable<ConsentLike>) : null
+// What a section needs before it is shown at all (D-064): no real item, no section.
+export const isStory = (t: PublicTestimonial) => t.kind === 'quote' && Boolean(t.quote)
+export const isReview = (t: PublicTestimonial) => t.kind === 'review' && Boolean(t.review && t.quote)
+export const hasWorks = (items: PublicTestimonial[]) => items.some((t) => (t.kind === 'work' && t.work && t.subject) || (t.kind === 'before-after' && t.before && t.after))
 
 // `english` holds the English text of the localized fields, for the fallback.
 export function toPublicTestimonial(t: TestimonialDoc, lang: Locale, english: { quote?: string | null; grade?: string | null }): PublicTestimonial | null {
   if (publishProblem(t, consentOf(t.consent)) || !t.published) return null
-  const before = toImage(t.before as never)
-  const after = toImage(t.after as never)
+  const before = toStudentImage(t.before as never)
+  const after = toStudentImage(t.after as never)
   const pair = before && after // a half pair would mislead; show the words only
   const course = t.course && typeof t.course === 'object' && t.course.title && t.course.slug ? { title: t.course.title, slug: t.course.slug } : null
   return {
@@ -90,7 +92,7 @@ function kindFields(t: TestimonialDoc): Pick<PublicTestimonial, 'work' | 'subjec
           link: t.sourceLink && validateReviewLink(t.sourceLink) === true ? t.sourceLink : null,
         }
       : null
-  return { work: withWork ? toImage(t.work as never) : null, subject: withWork ? (t.subject ?? null) : null, review }
+  return { work: withWork ? toStudentImage(t.work as never) : null, subject: withWork ? (t.subject ?? null) : null, review }
 }
 
 // Server only. The consent records are read with overrideAccess, only to check them here.

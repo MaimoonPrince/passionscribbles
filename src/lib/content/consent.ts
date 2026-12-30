@@ -26,3 +26,11 @@ export function publishProblem(t: TestimonialLike, consent: ConsentLike): Publis
   if (t.showsFace && consent.mayShow !== 'face') return 'face_not_allowed'
   return null
 }
+
+// A consent record as read with its fields; an id alone, or nothing, counts as no consent.
+export const consentOf = (c: unknown): ConsentLike => (c && typeof c === 'object' && 'mayShow' in c ? (c as NonNullable<ConsentLike>) : null)
+
+// A student's picture in a hero column. No name or face is ever shown there, so any website consent
+// that covers the work will do.
+export const columnPictureProblem = (item: { consent?: unknown }): PublishProblem | null =>
+  publishProblem({ published: true, firstName: null, showsFace: false }, consentOf(item.consent))
