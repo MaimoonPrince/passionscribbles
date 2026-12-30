@@ -45,7 +45,7 @@ export const Settings: GlobalConfig = {
           name: 'logo',
           type: 'upload',
           relationTo: 'media',
-          admin: { description: 'SVG, or PNG with a clear background, at least 600 px wide. Until then the header shows the name in type.' },
+          admin: { description: 'PNG or WebP with a clear background, at least 600 px wide. Until then the header shows the name in type.' },
         },
       ],
     },

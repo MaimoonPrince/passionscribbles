@@ -284,6 +284,10 @@ export interface Media {
    * What the photo shows, e.g. "Maimoon Prince at her writing desk". No children’s full names.
    */
   alt: string;
+  /**
+   * If a student or client made it or is in it, choose the second. It then stays private until something published uses it with a consent record.
+   */
+  whose: 'ours' | 'student';
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -295,6 +299,16 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+  sizes?: {
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -994,6 +1008,7 @@ export interface BatchesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  whose?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1005,6 +1020,20 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+  sizes?:
+    | T
+    | {
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1260,7 +1289,7 @@ export interface Setting {
   instagramUrl?: string | null;
   youtubeUrl?: string | null;
   /**
-   * SVG, or PNG with a clear background, at least 600 px wide. Until then the header shows the name in type.
+   * PNG or WebP with a clear background, at least 600 px wide. Until then the header shows the name in type.
    */
   logo?: (number | null) | Media;
   /**
@@ -1469,7 +1498,7 @@ export interface Home {
       }[]
     | null;
   /**
-   * A4 PDF. The free-sheet section appears on the home page only once this is uploaded.
+   * Not in use yet: PDFs cannot be uploaded until private files are set up. The free-sheet section stays hidden until then.
    */
   freeSheet?: (number | null) | Media;
   updatedAt?: string | null;

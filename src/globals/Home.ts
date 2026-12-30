@@ -175,7 +175,7 @@ export const Home: GlobalConfig = {
       label: 'Free practice sheet (PDF)',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'A4 PDF. The free-sheet section appears on the home page only once this is uploaded.' },
+      admin: { description: 'Not in use yet: PDFs cannot be uploaded until private files are set up. The free-sheet section stays hidden until then.' },
     },
   ],
 }

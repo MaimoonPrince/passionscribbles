@@ -60,5 +60,7 @@ export default buildConfig({
     },
   }),
   sharp,
+  // Vercel refuses anything above 4.5 MB, so staff get a clear refusal just below that.
+  upload: { limits: { fileSize: 4 * 1024 * 1024 } },
   plugins: [],
 })
