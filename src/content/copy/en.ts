@@ -209,6 +209,14 @@ export const en = {
       delight: 'He will rejoice over you',
     },
   },
+  clips: {
+    heading: 'Watch Maimoon write',
+    line: 'Her own hand, from the first stroke to the last. The videos are sped up.',
+    wisdom: '“Wisdom” written in brown brush script',
+    awesome: '“Awesome” written in red pen on lined paper',
+    road: '“The road you fear to take holds the treasure you seek”, in blue and red cursive',
+    brush: 'Coloured brush lettering on a sketchbook page',
+  },
   drawing: {
     heading: 'New: drawing classes',
     intro: 'Shapes, colour and confidence, alongside handwriting. Try it: scribble anywhere on the board and watch a master painting appear in your brush strokes. The more you draw, the finer the detail.',

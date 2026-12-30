@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-069 · Four short silent clips of Maimoon writing · 2026-12-30
+Decided: The home page gets "Watch Maimoon write", just before the teacher section: four clips of 6 to 7 seconds from the founder's own videos ("Wisdom", "Awesome", "The road you fear to take…", brush lettering), 640 × 480, about 1 MB together, cut to the paper so captions and logos fall outside, sped up (the page says so), no sound, hidden data removed (`scripts/clips/build-clips.py`). The picture is the finished writing (about 13 KB each). A clip's file loads when its turn comes; they play one at a time, once each, only in view, and never in Lite mode or with reduced motion. Files are in the repo: no faces, no students, no names but hers.
+Why: docs/10 step 8. One at a time keeps to one moving thing on the screen and saves data on phones; 640 px is enough for cards at most 390 px wide.
+Not chosen: clips of students writing (children's faces, and no consent records yet); drawing clips (every one in the folder shows a client, a brand's photo or a poster); the clip of her notebooks, filmed over 18 years (three times the size, and it shows pages, not writing); loops and a play button.
+Who: user (docs/10: 4 to 6 clips, writing and drawing); the choice of clips AI, for the owner to check
+
 ## D-068 · Workbook covers, and a coloured title where there is none · 2026-12-30
 Decided: Four workbooks have their cover in admin, matched by the owner: "Handwriting Workbook" on English Handwriting, the red print, cursive and calligraphy cover on Kids Handwriting and Hand-Lettering, the purple cover on Tamil Handwriting, "English-Vinglish" on Phonics Launchpad. Each is the founder's own photo or file, straightened, set whole on a coloured 4:3 sheet, with the phone, email and social line blurred. A workbook or course without a picture shows its title on a brand colour with Maimoon's pen stroke, instead of the box "Workbook cover · 4:3"; the small box beside the price and the empty sample pages are left out.
 Why: The label was a note to staff, on a live shop (docs/10: real pictures instead of placeholders).
