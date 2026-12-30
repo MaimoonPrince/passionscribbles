@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-066 · Pictures: one private bucket, and the consent rule on the file itself · 2026-12-30
+Decided: Uploaded pictures go to one private Supabase Storage bucket, `site-pictures`, through Payload's S3 adapter; every file is served by our own /api/media/file address, where the Media access rule decides (`src/access/media.ts`). Each upload must say whose picture it is. "Ours" is public. "A student's or client's" is closed to visitors unless a published testimonial or a hero column uses it with a consent record that covers it, worked out on every read, so a withdrawal closes the file at once. A picture marked "ours" but used as a student's still needs the consent; only the owner can turn "student's" into "ours". Uploads: JPG, PNG or WebP, 4 MB, saved again as WebP at 1600 px at most with an 800 px copy, which drops location data. Owner and editors only. Students' pictures use the 800 px copy directly, not Next.js's resized copies, which are kept for 4 hours or more; browsers may keep a picture for an hour.
+Why: Until now anyone with a file's address could open it, consent or not (follow-up from R10). Linking the consent stays in one place.
+Not chosen: a public bucket for images (docs/01 and docs/02; replaced by this), because a public link can't be closed by a withdrawn consent; a second consent link on the picture itself; uploads straight from the browser to storage (they would skip the re-saving). SVG and PDF are refused: the logo must be PNG or WebP, and the free practice sheet waits for the private files step (sending it isn't built yet either).
+Who: user (R11 step 6 plan); the details AI
+
 ## D-065 · The Art & Gifts gallery · 2026-12-30
 Decided: A new page, /art-and-gifts, in the three languages, linked in the menu and the footer. It shows 24 of Maimoon's own pieces (10 paintings and drawings, 9 lettering pieces, 5 framed verses) as paper prints taped to a wall, with no prices. Each has an "Ask on WhatsApp" button that opens a message naming only the piece; the number comes from admin → Settings, and without one the buttons and the sentence about WhatsApp are not shown. A tap opens a larger view with the browser's own popover, so the page adds no JavaScript. The pictures are files in the repo (2 MB, `scripts/gallery/build-gallery.py`), straightened and with grey phone light evened out; the titles are in the copy files.
 Why: The owner said yes to a gallery with WhatsApp buttons and no prices (docs/10).
