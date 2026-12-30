@@ -14,7 +14,7 @@ import type { HeroItem } from '@/lib/content/hero-columns'
 // her butterfly and flowers round it (scripts/hero). The lettering is a plain picture painted before any
 // JavaScript: it is the page's LCP image, and with Lite mode, reduced motion or no JavaScript it is the whole
 // hero. The name itself is the page's <h1> (on the home page), so the picture has an empty alt. With full
-// motion, HeroEffects later writes the lettering over a faint copy of this still (a tracing guide for her pen).
+// motion, HeroEffects later writes the lettering over a faint copy of this still (a tracing guide for her pen, gone once the name is written).
 // Beside it, two moving columns of pictures (D-055): handwriting on the left, drawings on the right;
 // on phones, a row above the lettering and a row below the buttons.
 const ART = { width: 1200, height: 743, unoptimized: true } // public/lettering/*.webp
@@ -36,7 +36,7 @@ export function HeroLettering({ lang, copy, columns }: { lang: string; copy: Cop
             preload
             fetchPriority="high"
             sizes="(min-width: 1180px) 760px, (min-width: 768px) 56vw, 100vw"
-            className="absolute inset-0 size-full transition-opacity duration-500 group-data-[live]:opacity-[0.13]"
+            className="absolute inset-0 size-full transition-opacity duration-500 group-data-[live]:opacity-[0.13] group-data-[live]:group-data-[written]:opacity-0"
           />
         </div>
         <div className="mt-[clamp(4px,1vw,12px)] text-center">

@@ -41,7 +41,9 @@ export async function createLettering(stage: HTMLElement, loop: Loop, phone: boo
   const canvas = document.createElement('canvas')
   canvas.setAttribute('aria-hidden', 'true')
   canvas.className = 'pointer-events-none absolute inset-0 size-full opacity-0 transition-opacity duration-500 group-data-[live]:opacity-100'
-  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true })
+  const options = { alpha: true, premultipliedAlpha: true, antialias: true }
+  const gl2 = canvas.getContext('webgl2', options) as WebGL2RenderingContext | null
+  const gl = gl2 ?? (canvas.getContext('webgl', options) as WebGLRenderingContext | null)
   if (!gl) return null
   const [order, paint] = await Promise.all([loadImage('/lettering/lettering-order.webp'), loadImage('/lettering/lettering-still.webp')])
   const prg = program(gl, VS, FS)
@@ -59,6 +61,11 @@ export async function createLettering(stage: HTMLElement, loop: Loop, phone: boo
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
   })
+  if (gl2) {
+    // smooth edges when the paint is drawn much smaller than it is, as on phones
+    gl2.generateMipmap(gl2.TEXTURE_2D)
+    gl2.texParameteri(gl2.TEXTURE_2D, gl2.TEXTURE_MIN_FILTER, gl2.LINEAR_MIPMAP_LINEAR)
+  }
   gl.uniform1i(prg.u.order, 0)
   gl.uniform1i(prg.u.paint, 1)
   gl.uniform2f(prg.u.px, 1 / paint.naturalWidth, 1 / paint.naturalHeight)
@@ -81,6 +88,7 @@ export async function createLettering(stage: HTMLElement, loop: Loop, phone: boo
         fx.progress = Math.min(END, fx.progress + (dt / duration) * END)
         if (fx.progress >= END) {
           fx.writing = false
+          stage.dataset.written = ''
           sessionStorage.setItem(SEEN, '1')
         }
       }
@@ -116,5 +124,6 @@ export async function createLettering(stage: HTMLElement, loop: Loop, phone: boo
   fx.resize()
   loop.watch(stage, fx)
   stage.dataset.live = ''
+  if (seen) stage.dataset.written = ''
   return fx
 }
