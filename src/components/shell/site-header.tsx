@@ -18,6 +18,7 @@ export function SiteHeader({ lang, copy, languageNames }: Props) {
     ['workbooks', copy.nav.workbooks],
     ['courses', copy.nav.courses],
     ['courses?subject=drawing', copy.nav.drawing],
+    ['art-and-gifts', copy.nav.gallery],
     ['student-results', copy.nav.results],
     ['about', copy.nav.about],
     ['blog', copy.nav.blog],

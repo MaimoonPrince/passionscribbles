@@ -8,7 +8,7 @@ import { e2ePrivacyTitle } from './fixtures'
 // CI only: the throwaway database has the English-only Privacy page from fixtures.ts.
 test.skip(!process.env.CI, 'needs the CI database set up by fixtures.ts')
 
-const PAGES = ['student-results', 'about', 'blog', 'contact', 'shipping', 'refunds', 'privacy', 'terms', 'mp-tutoring-academy', 'modern-kannamma']
+const PAGES = ['art-and-gifts', 'student-results', 'about', 'blog', 'contact', 'shipping', 'refunds', 'privacy', 'terms', 'mp-tutoring-academy', 'modern-kannamma']
 
 for (const lang of ['en', 'ta', 'hi']) {
   test(`every content page answers in ${lang}, with <html lang="${lang}">`, async ({ request }) => {

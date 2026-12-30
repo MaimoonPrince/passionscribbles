@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-065 · The Art & Gifts gallery · 2026-12-30
+Decided: A new page, /art-and-gifts, in the three languages, linked in the menu and the footer. It shows 24 of Maimoon's own pieces (10 paintings and drawings, 9 lettering pieces, 5 framed verses) as paper prints taped to a wall, with no prices. Each has an "Ask on WhatsApp" button that opens a message naming only the piece; the number comes from admin → Settings, and without one the buttons and the sentence about WhatsApp are not shown. A tap opens a larger view with the browser's own popover, so the page adds no JavaScript. The pictures are files in the repo (2 MB, `scripts/gallery/build-gallery.py`), straightened and with grey phone light evened out; the titles are in the copy files.
+Why: The owner said yes to a gallery with WhatsApp buttons and no prices (docs/10).
+Not chosen: a collection in admin (a database migration for 24 fixed pictures; worth it when Maimoon wants to add pieces herself); filters or tabs (three headings are enough for 24). Left out: pictures with customers' names on them (85, 604 to 610, 621, 829), a child (901), client portraits (900, 902; they wait for storage), another writer's poem (856), song lyrics (907), a person's notebook (814, 854), room pictures that look like stock templates (898, 904 to 906), stickers (waiting for the owner's answer).
+Who: user (docs/10); the details AI
+
 ## D-064 · No "[to confirm]" on public pages: real information or nothing · 2026-12-30 · amends D-056 and D-058 (3)
 Decided: A visitor never sees a "[to confirm]" label. A fact nobody has given yet (pages, style, ages, class mode, area, story) is left out, and a section with nothing real in it (stories, students' work, reviews, FAQ, "What's inside", "Who it's for") is not shown until admin has something. A price that isn't ticked **Price confirmed** says "Price may change"; a course without a fee says "Ask us for the fee". An unpublished policy says "This page is being written." The sister brands use the standard sentence from the founder's brief until admin has one. The three drawing-course steps are hidden: they were our samples, and "Finish a picture every class" is a promise only the founder can make. Until her portrait is uploaded, her own painting stands in its place, marked "By Maimoon". Prices, totals and the consent rule are unchanged.
 Why: The owner asked for it (docs/10 step 4). Labels and empty boxes make a live shop look unfinished, and taking a label off a guess would turn it into a claim.

@@ -20,7 +20,7 @@ export function SiteFooter({ lang, copy, languageNames, settings }: Props) {
   }
 
   const groups: [string, Item[]][] = [
-    [copy.footer.shop, [{ label: copy.nav.workbooks, href: p('workbooks') }, { label: copy.nav.courses, href: p('courses') }]],
+    [copy.footer.shop, [{ label: copy.nav.workbooks, href: p('workbooks') }, { label: copy.nav.courses, href: p('courses') }, { label: copy.nav.gallery, href: p('art-and-gifts') }]],
     [
       copy.footer.learn,
       [
