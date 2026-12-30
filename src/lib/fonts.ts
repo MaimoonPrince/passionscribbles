@@ -4,8 +4,9 @@ import { Anek_Devanagari, Anek_Latin, Anek_Tamil } from 'next/font/google'
 // so visitors never contact Google. Weights 400, 500, 600 and 800 only.
 // (next/font needs literal options at each call, so the weights are repeated rather than shared.)
 
+// `subsets` only chooses what is preloaded; the latin-ext file (₹ and accented letters) still loads when used.
 export const anekLatin = Anek_Latin({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   weight: ['400', '500', '600', '800'],
   variable: '--font-anek-latin',
   display: 'swap',

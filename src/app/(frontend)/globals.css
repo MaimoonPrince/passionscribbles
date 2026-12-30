@@ -307,6 +307,10 @@
     font-size: 1.0625rem; /* 17px */
     line-height: 1.6;
   }
+  /* Both scripts' fonts hold the Hindi full stop; Hindi pages take it from their own (D-070). */
+  :root:lang(hi) {
+    --font-sans: var(--font-anek-latin), var(--font-anek-devanagari), var(--font-anek-tamil), sans-serif;
+  }
   /* Tamil and Hindi marks need more room; they are never uppercased or letter-spaced (section 3). */
   :lang(ta),
   :lang(hi) {

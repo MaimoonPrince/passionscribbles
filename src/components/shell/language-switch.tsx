@@ -7,6 +7,8 @@ import { LOCALES, type Locale } from '@/lib/i18n'
 
 // EN · த · हि. Keeps the visitor on the same page in the other language; proxy.ts saves the choice.
 const SHORT: Record<Locale, string> = { en: 'EN', ta: 'த', hi: 'हि' }
+// The other language's letter uses the device's own font: ours is 50 KB (Tamil) or 250 KB (Hindi) for one letter (D-070).
+const fontOf = (locale: Locale, current: Locale) => (locale === current || locale === 'en' ? '' : '[font-family:system-ui]')
 
 type Props = { current: Locale; label: string; names: Record<Locale, string>; tone?: 'light' | 'dark' }
 
@@ -26,7 +28,7 @@ export function LanguageSwitch({ current, label, names, tone = 'light' }: Props)
           hrefLang={locale}
           aria-label={names[locale]}
           aria-current={locale === current ? 'true' : undefined}
-          className={`grid h-[34px] min-w-9 place-items-center rounded-pill px-2 text-sm font-semibold ${locale === current ? active : ''}`}
+          className={`grid h-[34px] min-w-9 place-items-center rounded-pill px-2 text-sm font-semibold ${locale === current ? active : ''} ${fontOf(locale, current)}`}
         >
           {SHORT[locale]}
         </Link>
