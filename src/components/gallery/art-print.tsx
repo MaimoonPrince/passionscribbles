@@ -3,19 +3,19 @@ import Image, { type StaticImageData } from 'next/image'
 
 import { whatsappLink } from '@/lib/whatsapp'
 
-type Props = { id: string; title: string; image: StaticImageData; tape: string; whatsappNumber: string | null; words: { ask: string; message: string; open: string; close: string } }
+type Props = { id: string; title: string; image: StaticImageData; tape: string; whatsappNumber: string | null; first?: boolean; words: { ask: string; message: string; open: string; close: string } }
 
 // One piece in Art & Gifts (D-065): a paper print taped to the wall, a little crooked until you point at it.
 // The larger view is the browser's own popover (Esc, the cross or a tap outside shuts it), so the page
 // needs no JavaScript for it. The WhatsApp message names only the piece. No number in Settings, no button.
-export function ArtPrint({ id, title, image, tape, whatsappNumber, words }: Props) {
+export function ArtPrint({ id, title, image, tape, whatsappNumber, first = false, words }: Props) {
   const ask = whatsappLink(whatsappNumber, words.message.replace('{title}', title))
   return (
     <li className="group relative mb-7 break-inside-avoid pt-3 sm:mb-9">
       <div className="relative rounded-chip bg-paper p-2 pb-3 text-ink shadow-card group-odd:-rotate-1 group-even:rotate-1 group-hover:rotate-0 group-focus-within:rotate-0 in-data-[motion=full]:transition-[rotate] in-data-[motion=full]:duration-300 sm:p-3 sm:pb-4">
         <span aria-hidden className={`absolute -top-3 left-1/2 z-10 h-6 w-16 -translate-x-1/2 -rotate-3 opacity-90 sm:w-24 ${tape}`} />
         <button type="button" popoverTarget={id} aria-label={`${words.open}: ${title}`} className="block w-full cursor-zoom-in">
-          <Image src={image} alt="" sizes="(min-width: 1200px) 370px, (min-width: 1024px) 31vw, 46vw" className="h-auto w-full rounded-[6px]" />
+          <Image src={image} alt="" loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : undefined} sizes="(min-width: 1200px) 370px, (min-width: 1024px) 31vw, 46vw" className="h-auto w-full rounded-[6px]" />
         </button>
         <h3 className="mt-3 wrap-break-word px-1 font-semibold leading-snug max-[479px]:text-[0.9375rem]">{title}</h3>
         {ask && (

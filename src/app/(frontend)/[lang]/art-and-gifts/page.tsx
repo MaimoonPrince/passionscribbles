@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const TAPE = ['bg-sun', 'bg-lilac', 'bg-mint', 'bg-blush', 'bg-coral']
+const TOP = [0, 5] // the first painting of each column on a phone: loaded at once, the rest near the screen
 
 // Art & Gifts (docs/10 step 5, D-065): Maimoon's own paintings, lettering and framed verses, each with an
 // "Ask on WhatsApp" button and no price. The number comes from Settings.
@@ -41,7 +42,7 @@ export default async function ArtAndGiftsPage({ params }: Props) {
           <h2 id={group} className="mb-6 text-[clamp(1.5rem,3vw,2.25rem)] font-extrabold leading-tight text-fg">{w.groups[group]}</h2>
           <ul className="columns-2 gap-4 sm:gap-7 lg:columns-3">
             {GALLERY[group].map(([key, image], i) => (
-              <ArtPrint key={key} id={`art-${key}`} title={w.pieces[key]} image={image} tape={TAPE[i % TAPE.length]} whatsappNumber={whatsappNumber} words={w} />
+              <ArtPrint key={key} id={`art-${key}`} title={w.pieces[key]} image={image} tape={TAPE[i % TAPE.length]} whatsappNumber={whatsappNumber} first={group === 'paintings' && TOP.includes(i)} words={w} />
             ))}
           </ul>
         </section>
