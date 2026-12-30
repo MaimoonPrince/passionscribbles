@@ -26,6 +26,10 @@ describe('toColumnItem', () => {
     expect(toColumnItem(item({ owner: 'own', consent: null }))).toMatchObject({ byMaimoon: true })
   })
 
+  it("does not show a picture marked a student's as Maimoon's own", () => {
+    expect(toColumnItem(item({ owner: 'own', consent: null, image: { url: '/x', alt: '', whose: 'student' } }))).toBeNull()
+  })
+
   it.each([
     ['no consent record', { consent: null }],
     ['an unpopulated consent id', { consent: 12 }],

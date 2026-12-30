@@ -1,8 +1,8 @@
 import type { StaticImageData } from 'next/image'
 
 import { toImage } from '@/lib/catalogue/load-product'
-import { publishProblem } from '@/lib/content/consent'
-import { consentOf, type TestimonialDoc } from '@/lib/content/testimonials'
+import { columnPictureProblem } from '@/lib/content/consent'
+import type { TestimonialDoc } from '@/lib/content/testimonials'
 
 // The hero's moving columns (D-055, D-057), from admin → Home page. Maimoon's own pictures always show;
 // a student's shows only with a website consent record that covers the work and was not withdrawn: the
@@ -26,8 +26,9 @@ const MIN_SHOWN = 4
 export function toColumnItem(item: HeroItemDoc): HeroItem | null {
   const img = toImage(item.image as never)
   if (!img) return null
-  // No name or face is ever shown in a column, so any website consent that covers the work will do.
-  if (item.owner !== 'own' && publishProblem({ published: true, firstName: null, showsFace: false }, consentOf(item.consent))) return null
+  if (item.owner !== 'own' && columnPictureProblem(item)) return null
+  // Marked a student's in the picture library: its file is closed to visitors, so it can't be shown as Maimoon's.
+  if (item.owner === 'own' && (item.image as { whose?: string }).whose === 'student') return null
   return { id: item.id ?? img.url, url: img.url, alt: item.alt?.trim() || img.alt, label: item.label, byMaimoon: item.owner === 'own' }
 }
 

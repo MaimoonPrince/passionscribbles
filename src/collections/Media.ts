@@ -1,6 +1,6 @@
 import { APIError, type CollectionBeforeChangeHook, type CollectionConfig } from 'payload'
 
-import { productsWrite } from '@/access/products'
+import { mediaRead, mediaWrite } from '@/access/media'
 import { hasRole } from '@/access/users'
 
 type Staff = Parameters<typeof hasRole>[0]
@@ -19,10 +19,10 @@ const webp = { format: 'webp', options: { quality: 82 } } as const
 export const Media: CollectionConfig = {
   slug: 'media',
   access: {
-    read: () => true,
-    create: productsWrite,
-    update: productsWrite,
-    delete: productsWrite,
+    read: mediaRead,
+    create: mediaWrite,
+    update: mediaWrite,
+    delete: mediaWrite,
   },
   hooks: { beforeChange: [onlyOwnerMakesOurs] },
   fields: [
@@ -49,6 +49,11 @@ export const Media: CollectionConfig = {
     mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
     resizeOptions: { width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true },
     formatOptions: webp,
+    // "private": no shared cache may keep a copy that outlives a withdrawn consent.
+    modifyResponseHeaders: ({ headers }) => {
+      headers.set('Cache-Control', 'private, max-age=3600')
+      return headers
+    },
     imageSizes: [{ name: 'card', width: 800, formatOptions: webp }],
   },
 }

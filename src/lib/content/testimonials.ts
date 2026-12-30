@@ -2,7 +2,7 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 
 import { toImage } from '@/lib/catalogue/load-product'
-import { publishProblem, type ConsentLike } from '@/lib/content/consent'
+import { consentOf, publishProblem, type ConsentLike } from '@/lib/content/consent'
 import { pickLocalized, type Localized } from '@/lib/content/localize'
 import { validateReviewLink, validateStars } from '@/lib/home'
 import type { Locale } from '@/lib/i18n'
@@ -57,9 +57,6 @@ export type PublicTestimonial = {
 export const isStory = (t: PublicTestimonial) => t.kind === 'quote' && Boolean(t.quote)
 export const isReview = (t: PublicTestimonial) => t.kind === 'review' && Boolean(t.review && t.quote)
 export const hasWorks = (items: PublicTestimonial[]) => items.some((t) => (t.kind === 'work' && t.work && t.subject) || (t.kind === 'before-after' && t.before && t.after))
-
-export const consentOf = (c: TestimonialDoc['consent']): ConsentLike =>
-  c && typeof c === 'object' && 'mayShow' in c ? (c as NonNullable<ConsentLike>) : null
 
 // `english` holds the English text of the localized fields, for the fallback.
 export function toPublicTestimonial(t: TestimonialDoc, lang: Locale, english: { quote?: string | null; grade?: string | null }): PublicTestimonial | null {
