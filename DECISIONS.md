@@ -14,6 +14,18 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-060 · Which skills are installed, and what was left out · 2026-12-30
+Decided: Eleven skills, text files only, in `.claude/skills/` for this project: `no-ai-design-slop`, `audit-ai-design-slop`, `emil-design-eng`, `build-awwwards-quality-sites` (copied from the insifo project); `ponytail`, `ponytail-review`, `ponytail-audit` (DietrichGebert/ponytail 5.4.0, c018488); `diagnosing-bugs`, `grilling`, `grill-me`, `handoff` (mattpocock/skills, 558baad). `AGENTS.md` wins wherever a skill disagrees with it (for example GSAP, Three.js or generated pictures in `build-awwwards-quality-sites`).
+Why: The owner said yes to Ponytail and a few of Matt Pocock's skills after a read of their code. The rules are plain text and need no plugin.
+Not chosen: Ponytail as a plugin: its hooks run at every session start and every message, its board reads past Claude sessions, writes cost and token files outside the project and can post them to a web address; `ponytail-task-to-pr` and Matt's `pr` and `implement` flows (they push to GitHub, which only the human does here); Archify.
+Who: user (docs/10, 30 Dec 2026); the selection AI
+
+## D-059 · The wallpaper comes from Maimoon's paintings · 2026-12-30
+Decided: One seamless tile (640 CSS px, 34 KB) of 21 different motifs cut from her paintings 848, 803, 796 and 820 by `scripts/wallpaper/build-wallpaper.py`, each flattened to one palette colour, with her pen lines left see-through, so the same file works on light and dark. It sits still behind the page at 20% strength (17% in dark) and drifts up 320 px over the whole page through a CSS scroll timeline; no JavaScript. Still in Lite mode, under reduced motion and in browsers without scroll timelines. Home page only until the owner approves it; never on bag, checkout, order, invoice or admin pages.
+Why: The owner found the site formal and asked for something like a WhatsApp chat wallpaper, from her own artwork, that stays fast.
+Not chosen: the blue butterfly on 820 (it looks like a bought sticker, not her drawing; her own butterfly from 803 is used); the words on 848 (spelling); one file per colour as CSS masks (more requests); a JavaScript parallax.
+Who: user (idea and artwork, docs/10); details AI, waiting for the owner's look
+
 ## D-058 · Small R10 layout choices · 2026-12-06
 Decided: (1) Every hero column picture loads lazily; only the lettering is preloaded. (2) The star badge needs real reviews on the page as well as both numbers; with placeholders there is no badge. (3) /student-results shows the reviews section only once real reviews exist (as it already does for stories); the home page shows placeholders. (4) The works gallery shows up to nine per tab on home and all of them on /student-results, where the course filter applies to works but not to reviews (reviews have no course). (5) On phones the reviews show three, then "Show more"; a quote over about 240 characters starts clamped to six lines with "Read more". (6) The FAQ's FAQPage structured data lists only questions from admin, never the placeholder.
 Why: (1) keeps the lettering the page's first and only early image (the R9 performance lesson). (2)–(3) a rating beside empty boxes would look made up. (4)–(6) short pages on phones; search engines must only see real answers.
