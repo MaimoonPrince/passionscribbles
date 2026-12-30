@@ -35,6 +35,7 @@
   --color-fg: var(--color-ink);
   --color-fg-2: var(--color-ink-2);
   --color-line: color-mix(in srgb, var(--color-ink) 16%, transparent);
+  --color-hero: color-mix(in srgb, var(--color-sun) 34%, var(--color-paper)); /* the home page's top section */
 
   --radius-chip: 12px; /* inputs, badges, small chips */
   --radius-card: 24px; /* cards, images, drawer, slab tops */
@@ -279,6 +280,7 @@
       --color-fg: var(--color-cream);
       --color-fg-2: color-mix(in srgb, var(--color-cream) 74%, var(--color-night));
       --color-line: color-mix(in srgb, var(--color-cream) 20%, transparent);
+      --color-hero: var(--color-dusk);
     }
   }
   *,

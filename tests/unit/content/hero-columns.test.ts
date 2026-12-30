@@ -43,7 +43,7 @@ describe('toColumnItem', () => {
 })
 
 describe('heroColumn', () => {
-  it('keeps the placeholders until at least four pictures may be shown', () => {
+  it("stays empty (Maimoon's own art shows, own-art.ts) until at least four pictures may be shown", () => {
     const three = [item({ id: '1' }), item({ id: '2' }), item({ id: '3' }), item({ id: '4', consent: null })]
     expect(heroColumn(three)).toEqual([])
     expect(heroColumn([...three, item({ id: '5', owner: 'own' })])).toHaveLength(4)

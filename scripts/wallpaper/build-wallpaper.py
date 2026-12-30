@@ -45,8 +45,8 @@ MOTIFS = {
 }
 
 
-def cut(src: Path, name: str) -> np.ndarray:
-    """One motif as a 0..255 coverage mask at the photo's own size."""
+def cut(src: Path, name: str, silhouette: bool = False) -> np.ndarray:
+    """One motif as a 0..255 coverage mask; with `silhouette`, without the pen lines cut out of it."""
     art, kind, outline = MOTIFS[name]
     img = cv2.imread(str(src / f'{art}.png'))
     k = img.shape[1] / VIEW_W[art]
@@ -78,7 +78,7 @@ def cut(src: Path, name: str) -> np.ndarray:
         fill_light = np.median(light[body]) if body.any() else 0
         lines = (light < min(fill_light - 38, 120)) & (cv2.erode(body.astype(np.uint8), disc(5)) > 0)
         lines = cv2.morphologyEx(lines.astype(np.uint8), cv2.MORPH_OPEN, disc(3)) > 0
-        shape = solid & ~lines
+        shape = solid if silhouette else solid & ~lines
     smooth = cv2.GaussianBlur(shape.astype(np.float32), (0, 0), 3)
     return (np.clip((smooth - 0.5) * 4 + 0.5, 0, 1) * 255).astype(np.uint8)
 

@@ -1,3 +1,5 @@
+import type { StaticImageData } from 'next/image'
+
 import { toImage } from '@/lib/catalogue/load-product'
 import { publishProblem } from '@/lib/content/consent'
 import { consentOf, type TestimonialDoc } from '@/lib/content/testimonials'
@@ -16,9 +18,9 @@ export type HeroItemDoc = {
   alt?: string | null
 }
 
-export type HeroItem = { id: string; url: string; alt: string; label: HeroItemDoc['label']; byMaimoon: boolean }
+export type HeroItem = { id: string; url: string | StaticImageData; alt: string; label: HeroItemDoc['label']; byMaimoon: boolean }
 
-// Below this many showable pictures a column keeps its placeholders: a sparse column looks broken.
+// Below this many showable pictures a column shows Maimoon's own art instead (own-art.ts): a sparse column looks broken.
 const MIN_SHOWN = 4
 
 export function toColumnItem(item: HeroItemDoc): HeroItem | null {
