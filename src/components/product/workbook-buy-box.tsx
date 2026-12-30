@@ -21,7 +21,7 @@ type Words = {
   added: string
   viewBag: string
   bagFull: string
-  toConfirm: string
+  priceNote: string
   backSoon: string
   coverLabel: string
   formats: Record<Format, string>
@@ -62,7 +62,7 @@ export function WorkbookBuyBox({ variants, outOfStock, cover, promises, bagHref,
         )}
         <p className="text-2xl font-extrabold tabular-nums">
           {price}
-          {variant && !variant.confirmed && !outOfStock && <span className="block text-[0.8125rem] font-semibold text-fg-2">{words.toConfirm}</span>}
+          {variant && !variant.confirmed && !outOfStock && <span className="block text-[0.8125rem] font-semibold text-fg-2">{words.priceNote}</span>}
         </p>
       </div>
 

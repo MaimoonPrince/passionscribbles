@@ -1,3 +1,4 @@
+import { Accent, SectionHeading } from '@/components/home/accents'
 import { ListingCard } from '@/components/listing/listing-card'
 import { ListingTabs, type Tab } from '@/components/listing/listing-tabs'
 import { getCopy } from '@/content/copy'
@@ -10,7 +11,6 @@ type Props = { lang: Locale; initial: Tab; navigate: boolean; headingLevel?: 'h1
 export async function Listing({ lang, initial, navigate, headingLevel = 'h2' }: Props) {
   const copy = getCopy(lang)
   const { workbooks, courses, drawing } = await getListing(lang)
-  const Heading = headingLevel
 
   const grid = (cards: CardData[], empty: string) =>
     cards.length === 0 ? (
@@ -19,7 +19,7 @@ export async function Listing({ lang, initial, navigate, headingLevel = 'h2' }: 
       <div className="grid grid-cols-1 gap-5 min-[720px]:grid-cols-2 min-[1100px]:grid-cols-3">
         {cards.map((card) => (
           // Card titles sit one level below the listing heading (h1 page → h2 cards; home h2 → h3).
-          <ListingCard key={card.key} card={card} toConfirm={copy.card.toConfirm} titleAs={headingLevel === 'h1' ? 'h2' : 'h3'} />
+          <ListingCard key={card.key} card={card} priceNote={copy.card.priceMayChange} titleAs={headingLevel === 'h1' ? 'h2' : 'h3'} />
         ))}
       </div>
     )
@@ -27,9 +27,10 @@ export async function Listing({ lang, initial, navigate, headingLevel = 'h2' }: 
   return (
     <section className="py-16 sm:py-[88px]">
       <div className="mx-auto max-w-[1200px] px-4">
-        <Heading className="mb-7 text-[clamp(2rem,5.2vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-fg [&:lang(hi)]:tracking-normal [&:lang(ta)]:tracking-normal">
-          {copy.listing.heading}
-        </Heading>
+        <div className="mb-7 flex items-end justify-between gap-6">
+          <SectionHeading as={headingLevel}>{copy.listing.heading}</SectionHeading>
+          <Accent name="sprig" className="hidden w-[clamp(180px,20vw,250px)] shrink-0 md:block" />
+        </div>
         <ListingTabs
           lang={lang}
           initial={initial}

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { StoryCards } from '@/components/content/story-cards'
 import { primaryButton } from '@/components/ui/button-styles'
 import type { Copy } from '@/content/copy'
-import type { PublicTestimonial } from '@/lib/content/testimonials'
+import { isStory, type PublicTestimonial } from '@/lib/content/testimonials'
 import type { Locale } from '@/lib/i18n'
 
 import { h2, wrap } from './styles'
@@ -47,9 +47,9 @@ export function FeaturedOffer({ lang, offer }: { lang: string; offer: Offer | nu
 }
 
 // Student stories (6.2 item 6): the one dark slab, pulled 32px over the section above, with the flip
-// cards (D-056). Only testimonials that passed the consent check render; until there are any, marked
-// placeholders.
+// cards (D-056). Only testimonials that passed the consent check render; until there are any, no slab.
 export function StoriesSlab({ copy, lang, stories }: { copy: Copy; lang: Locale; stories: PublicTestimonial[] }) {
+  if (!stories.some(isStory)) return null
   return (
     <section data-section className="relative -mt-8 rounded-t-card bg-night pb-[88px] pt-16 text-cream">
       <div className={wrap}>

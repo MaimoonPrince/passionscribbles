@@ -4,7 +4,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 
 ## Current phase
 
-**R11 (creative refresh, docs/10) started 30 Dec 2026 on the branch `r11-creative`: steps 1 to 3 done (speed baseline, skills, wallpaper on the home page), then two things the owner asked for the same day: a light, painted top section and a light/dark switch on every page. Waiting for the owner to look before steps 4 to 9. Not pushed.** Before that: **R10 (home: moving hero columns, flip cards, students' work, reviews, FAQ; docs/09) built, 6 Dec 2026: 11 commits, 30657bf…(this commit). Not yet pushed or run on GitHub CI.** Before that: **Redesign v2 (R9, docs/08) built, 3 Dec 2026: 12 commits, b13bc71…e5c209d. Pushed 3 Dec 2026; GitHub CI green (run 47087570800, after one rerun). Lighthouse mobile performance is below 90 on the home pages (see R9 below); a real-phone check and a PageSpeed run on the Vercel preview are next.** Before that: **Redesign phase R7 (content pages) built, 24 Nov 2026: 19 commits, 4a69757…(this commit). Not yet pushed or run on GitHub CI (its integration and Playwright tests run only there).** R6 is pushed and green on CI; its paper test still waits on the human. R5 is pushed and green on CI; its Razorpay test-mode check is postponed to a later combined test. R4 still waits on the human's phone scroll test. R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
+**R11 (creative refresh, docs/10) started 30 Dec 2026 on the branch `r11-creative`: steps 1 to 3 done (speed baseline, skills, wallpaper on the home page), then two things the owner asked for the same day: a light, painted top section and a light/dark switch on every page. The owner said yes to those, and step 4 (less formal, no "[to confirm]" labels; D-063, D-064) is built too. Next: step 5, the Art & Gifts gallery. Not pushed.** Before that: **R10 (home: moving hero columns, flip cards, students' work, reviews, FAQ; docs/09) built, 6 Dec 2026: 11 commits, 30657bf…(this commit). Not yet pushed or run on GitHub CI.** Before that: **Redesign v2 (R9, docs/08) built, 3 Dec 2026: 12 commits, b13bc71…e5c209d. Pushed 3 Dec 2026; GitHub CI green (run 47087570800, after one rerun). Lighthouse mobile performance is below 90 on the home pages (see R9 below); a real-phone check and a PageSpeed run on the Vercel preview are next.** Before that: **Redesign phase R7 (content pages) built, 24 Nov 2026: 19 commits, 4a69757…(this commit). Not yet pushed or run on GitHub CI (its integration and Playwright tests run only there).** R6 is pushed and green on CI; its paper test still waits on the human. R5 is pushed and green on CI; its Razorpay test-mode check is postponed to a later combined test. R4 still waits on the human's phone scroll test. R2 is paused: steps 1–2 done; the hero still, scroll replay and Lite mode wait for a real handwriting recording.
 
 `docs/05` replaces the customer-facing design in phases 3, 8 and 9 of `docs/03` and changes the order flow in phase 4. Decisions D-014 to D-021 record what changed.
 
@@ -91,7 +91,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
   6. /ta and /hi: nothing cut off or overlapping in the header, the hero, the tabs and the Drawing band.
   7. Battery and warmth: leave the home page open for two minutes; the phone shouldn't get warm (the effects stop when off screen and step down on slow frames).
 - R9: if any of the three D-053 defaults should change (Lite rule, where Drawing links, dark theme following the device), say so.
-- R9: the founder's drawing course outline (the band's three steps are `[to confirm]` samples) and the first drawing course in admin (Courses → Subject: Drawing).
+- R9: the founder's drawing course outline (the band's three sample steps are hidden until then, D-064; to bring them back, see `src/components/home/drawing-band.tsx` before this change) and the first drawing course in admin (Courses → Subject: Drawing).
 
 - R7: a free Cloudflare account → Turnstile → add the site; put `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in `.env.local` and in Vercel. Until then /contact shows WhatsApp and email only.
 - R7: once storage exists (next phase), the founder can add consent records, testimonials, posts, the About story, the four policies and the brand sentences (docs/06 steps 3, 7, 11).
@@ -103,7 +103,7 @@ Where the build stands. The AI updates this at the end of every session; the hum
 - R5, admin: once the Owner account exists, try the order buttons on a test order; make one Fulfilment user and check they don't see Cancel.
 - R5, ask the founder: is international payment active on her Razorpay account (phase 7)? Are English-only name and address fields fine (D-034)? Pay before WhatsApp opens (D-016, to confirm)?
 - The R4 phone scroll test (see Next step).
-- Fill admin → Home page (promise paragraph, three reasons, featured offer, Maimoon's portrait and story, FAQ); until then the home page shows placeholders and `[to confirm]`.
+- Fill admin → Home page (promise paragraph, three reasons, featured offer, Maimoon's portrait and story, FAQ); until then those parts are not shown (D-064).
 - The handwriting recording (send the copied text from the shared recorder); then R2 resumes.
 - Review of the parked recorder code (src/app/(tools), src/app/api/handwriting/save, src/components/handwriting, src/lib/handwriting/save.ts, its test, src/content/copy/tools.ts).
 - A native Tamil reader and a native Hindi reader for `src/content/copy/ta.ts` and `hi.ts` (AI drafts).
@@ -126,6 +126,10 @@ Where the build stands. The AI updates this at the end of every session; the hum
   - Admin → Home page → Review summary: the real average and number of reviews from the Google profile, and its link. The badge shows only when both numbers are filled.
   - Crop out children's names unless the consent covers them; never a child's face in these places.
 
+- R11, now hidden or marked on the site until it is filled in (D-064):
+  - Admin → Settings: the WhatsApp number, email and area. **Contact says "the quickest way to reach us is WhatsApp" but has no number or email yet**, and the Art & Gifts buttons need the number too.
+  - Admin → Products and Courses: confirm each price (tick **Price confirmed**); until then it says "Price may change". Pages, writing style, ages, what's inside and who it's for are missing on most workbooks.
+  - Admin → Courses → Drawing Classes: set **Subject** to Drawing, so it moves to the Drawing tab, which says 0 today.
 - R7: the four policy texts (Shipping, Refunds, Privacy, Terms), ideally checked by someone qualified; her longer About story and one line for each brand; the area line for Contact (e.g. "Mogappair, Chennai"); testimonials, each with a real consent record. [all to confirm]
 
 - R6, for the invoice: the seller name (her own name or "Passion Scribbles"), the FROM address, the label phone and the invoice email (form Q1–Q5); the invoice prefix `PS` and numbering from 0001 in FY 26-27; the thank-you line "Thank you for learning with Passion Scribbles."; whether an English-only invoice is fine. [all to confirm]

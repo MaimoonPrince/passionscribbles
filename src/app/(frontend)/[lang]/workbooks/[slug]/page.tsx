@@ -39,15 +39,15 @@ export default async function WorkbookPage({ params }: { params: Promise<{ lang:
             cover={cover}
             promises={(w.promises ?? []).map((p) => p.text)}
             bagHref={`/${lang}/bag`}
-            words={{ ...copy.product, toConfirm: copy.card.toConfirm, backSoon: copy.card.backSoon, coverLabel: copy.placeholder.workbookCover, styles: copy.card.styles }}
+            words={{ ...copy.product, priceNote: copy.card.priceMayChange, backSoon: copy.card.backSoon, coverLabel: copy.placeholder.workbookCover, styles: copy.card.styles }}
           />
         </div>
       </aside>
 
       <div className="grid min-w-0 gap-12 lg:col-start-1">
-        <NumberedList title={copy.product.insideTitle} items={(w.inside ?? []).map((i) => i.text)} empty={copy.card.toConfirm} />
-        <TextSection title={copy.product.whoForTitle} text={w.whoFor} empty={copy.card.toConfirm} />
-        <Teacher lang={lang} label={copy.product.teacherLabel} roles={copy.product.teacherRoles} readStory={copy.product.readStory} portraitLabel={copy.placeholder.portrait} />
+        <NumberedList title={copy.product.insideTitle} items={(w.inside ?? []).map((i) => i.text)} />
+        <TextSection title={copy.product.whoForTitle} text={w.whoFor} />
+        <Teacher lang={lang} copy={copy} />
         <Faq title={copy.product.faqTitle} items={w.faq ?? []} />
         <Closing title={w.title}>
           {/* Back up to the buy box: the format and style are chosen there. */}

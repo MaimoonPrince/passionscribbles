@@ -53,13 +53,15 @@ export default async function ContactPage({ params }: Props) {
                 </div>
               </div>
             )}
-            <div className="flex items-start gap-3">
-              <MapPin aria-hidden className="mt-0.5 size-[18px] shrink-0 text-fg-2" />
-              <div>
-                <dt className="font-semibold">{w.area}</dt>
-                <dd>{settings.publicArea ?? copy.card.toConfirm}</dd>
+            {settings.publicArea && (
+              <div className="flex items-start gap-3">
+                <MapPin aria-hidden className="mt-0.5 size-[18px] shrink-0 text-fg-2" />
+                <div>
+                  <dt className="font-semibold">{w.area}</dt>
+                  <dd>{settings.publicArea}</dd>
+                </div>
               </div>
-            </div>
+            )}
           </dl>
         </div>
 

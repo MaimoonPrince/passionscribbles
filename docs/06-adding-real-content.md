@@ -97,13 +97,13 @@ Admin → **Home**: paste the line under your name, the 45-word paragraph, the t
 Every text field has a language switch at the top of the admin screen. Switch to **Tamil**, then **Hindi**, and fill in the same fields. Anything left empty falls back to English. Have a native reader check the Tamil and Hindi before launch; don't rely on machine translation for the home page.
 
 ## Step 11 · Policies and coming-soon pages
-Admin → **Pages**: create Shipping, Refunds, Privacy and Terms (choose the page under **Which page**, write the text, the version and the date), and one sentence each for MP Tutoring Academy and Modern Kannamma. Tick **Published**. Until a page is published, it shows "This page is being written. [to confirm]".
+Admin → **Pages**: create Shipping, Refunds, Privacy and Terms (choose the page under **Which page**, write the text, the version and the date), and one sentence each for MP Tutoring Academy and Modern Kannamma. Tick **Published**. Until a page is published, it shows "This page is being written."
 Admin → **Blog**: write posts the same way; only published posts appear.
 
 ## Step 12 · Final check
 1. Run `pnpm launch:check` (or ask your developer to). Fix whatever it lists.
 2. On your own phone: place one test order by each payment method, check the WhatsApp message, and print one invoice on A4. Cut the labels and check they read well.
-3. Search the live pages for the words "to confirm" and "coming". None should be left on shop pages.
+3. Look through the shop pages for "Price may change", "Ask us for the fee" and "being written": each one is something still to fill in or confirm in admin.
 
 ## If something looks wrong
 - **A photo looks stretched or cropped badly**: re-upload it at the shape in the table above.

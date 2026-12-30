@@ -5,14 +5,18 @@ import type { ReactNode } from 'react'
 
 import { META_ICONS } from '@/components/listing/meta-icons'
 import { Placeholder } from '@/components/placeholder'
+import { Portrait } from '@/components/portrait'
 import { quietButton } from '@/components/ui/button-styles'
+import type { Copy } from '@/content/copy'
 import type { MetaItem } from '@/lib/catalogue/card'
 
-// The left column of the product page (docs/05 section 7.3), in order. Server components only.
+// The left column of the product page (docs/05 section 7.3), in order. Server components only. A part
+// with nothing written yet isn't shown (D-064).
 
 export const sectionHeading = 'mb-4 text-[clamp(1.375rem,2.4vw,1.75rem)] font-extrabold tracking-[-0.01em] text-fg [&:lang(hi)]:tracking-normal [&:lang(ta)]:tracking-normal'
 
 export function Facts({ items }: { items: MetaItem[] }) {
+  if (!items.length) return null
   return (
     <ul className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
       {items.map((m) => {
@@ -50,39 +54,38 @@ export function Gallery({ label, images, coverLabel, pageLabel, emptySlots = 3 }
   )
 }
 
-export function NumberedList({ title, items, empty }: { title: string; items: string[]; empty: string }) {
+export function NumberedList({ title, items }: { title: string; items: string[] }) {
+  if (!items.length) return null
   return (
     <section>
       <h2 className={sectionHeading}>{title}</h2>
-      {items.length ? (
-        <ol className="grid gap-3">
-          {items.map((text, i) => (
-            <li key={i} className="flex gap-4 border-b border-line pb-3">
-              <span className="text-2xl font-extrabold leading-none text-fg-2 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-              <span className="min-w-0 pt-0.5">{text}</span>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p className="text-fg-2">{empty}</p>
-      )}
+      <ol className="grid gap-3">
+        {items.map((text, i) => (
+          <li key={i} className="flex gap-4 border-b border-line pb-3">
+            <span className="text-2xl font-extrabold leading-none text-fg-2 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+            <span className="min-w-0 pt-0.5">{text}</span>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
 
-export function TextSection({ title, text, empty }: { title: string; text: string | null | undefined; empty: string }) {
+export function TextSection({ title, text }: { title: string; text: string | null | undefined }) {
+  if (!text?.trim()) return null
   return (
     <section>
       <h2 className={sectionHeading}>{title}</h2>
-      <p className="max-w-[62ch] whitespace-pre-line">{text?.trim() || <span className="text-fg-2">{empty}</span>}</p>
+      <p className="max-w-[62ch] whitespace-pre-line">{text.trim()}</p>
     </section>
   )
 }
 
-export function Teacher({ lang, label, roles, readStory, portraitLabel }: { lang: string; label: string; roles: string; readStory: string; portraitLabel: string }) {
+export function Teacher({ lang, copy }: { lang: string; copy: Copy }) {
+  const { teacherLabel: label, teacherRoles: roles, readStory } = copy.product
   return (
     <section className="grid grid-cols-[minmax(0,120px)_1fr] items-center gap-5 rounded-card border border-line bg-surface p-4">
-      <Placeholder label={portraitLabel} ratio="4:5" />
+      <Portrait portrait={null} copy={copy} sizes="120px" small />
       <div className="min-w-0">
         <p className="label mb-1 text-fg-2">{label}</p>
         <p className="text-xl font-extrabold text-fg">Maimoon Prince</p>

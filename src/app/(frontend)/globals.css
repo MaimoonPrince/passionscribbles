@@ -102,6 +102,14 @@
     letter-spacing: 0;
   }
 
+  /* Heading underline: the tail of Maimoon's own "Scribbles" as a mask; bg-* gives the colour (D-063). */
+  .swash {
+    display: block;
+    width: 148px;
+    aspect-ratio: 360 / 97;
+    mask: url('/accents/swash.webp') center / contain no-repeat;
+  }
+
   /* Section entrances (docs/05 section 5): only with full motion, only before a section has been
      seen. Opacity 0 → 1 and 24px up, 600ms ARRIVE. Lite mode and no-JS never hide anything. */
   [data-motion='full'] [data-section] {

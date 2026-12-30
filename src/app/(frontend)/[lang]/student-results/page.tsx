@@ -5,9 +5,10 @@ import { notFound } from 'next/navigation'
 import { Reviews } from '@/components/content/reviews'
 import { StoryCards } from '@/components/content/story-cards'
 import { WorksGallery } from '@/components/content/works-gallery'
+import { SectionHeading } from '@/components/home/accents'
 import { h2, section, wrap } from '@/components/home/styles'
 import { getCopy } from '@/content/copy'
-import { getPublicTestimonials } from '@/lib/content/testimonials'
+import { getPublicTestimonials, hasWorks, isReview, isStory } from '@/lib/content/testimonials'
 import { getHome } from '@/lib/get-home'
 import { reviewBadge } from '@/lib/home'
 import { isLocale } from '@/lib/i18n'
@@ -22,19 +23,19 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
 }
 
 // Student Results (docs/05 6.3): the before/after wall, filterable by course, and the stories. Only
-// testimonials that pass the consent check (src/lib/content/testimonials.ts); placeholders until then.
+// testimonials that pass the consent check (src/lib/content/testimonials.ts); one plain line until then.
 export default async function StudentResultsPage({ params, searchParams }: Props) {
   const { lang } = await params
   if (!isLocale(lang)) notFound()
   const { course } = await searchParams
   const copy = getCopy(lang)
   const [all, home] = await Promise.all([getPublicTestimonials(lang), getHome(lang)])
-  const reviews = all.filter((t) => t.kind === 'review' && t.review && t.quote)
+  const reviews = all.filter(isReview)
 
   const courses = [...new Map(all.flatMap((t) => (t.course ? [[t.course.slug, t.course.title] as const] : []))).entries()]
   const chosen = courses.some(([slug]) => slug === course) ? course : null
   const shown = chosen ? all.filter((t) => t.course?.slug === chosen) : all
-  const stories = shown.filter((t) => t.kind === 'quote' && t.quote)
+  const stories = shown.filter(isStory)
   const pill = (active: boolean) =>
     `inline-flex min-h-11 items-center rounded-pill border px-4 font-semibold ${active ? 'border-blue bg-blue text-cream' : 'border-line bg-surface text-fg hover:border-fg'}`
 
@@ -42,7 +43,7 @@ export default async function StudentResultsPage({ params, searchParams }: Props
     <>
       <section className={section}>
         <div className={wrap}>
-          <h1 className={`${h2} mb-4`}>{copy.results.title}</h1>
+          <SectionHeading as="h1" className="mb-6">{copy.results.title}</SectionHeading>
           <p className="mb-8 max-w-[62ch] text-lg text-fg-2">{copy.results.intro}</p>
 
           {courses.length > 1 && (
@@ -58,7 +59,7 @@ export default async function StudentResultsPage({ params, searchParams }: Props
             </nav>
           )}
 
-          <WorksGallery copy={copy} items={shown} />
+          {hasWorks(shown) ? <WorksGallery copy={copy} items={shown} /> : <p className="text-fg-2">{copy.results.empty}</p>}
         </div>
       </section>
 

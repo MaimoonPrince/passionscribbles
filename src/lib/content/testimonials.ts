@@ -53,6 +53,11 @@ export type PublicTestimonial = {
   review: PublicReview | null
 }
 
+// What a section needs before it is shown at all (D-064): no real item, no section.
+export const isStory = (t: PublicTestimonial) => t.kind === 'quote' && Boolean(t.quote)
+export const isReview = (t: PublicTestimonial) => t.kind === 'review' && Boolean(t.review && t.quote)
+export const hasWorks = (items: PublicTestimonial[]) => items.some((t) => (t.kind === 'work' && t.work && t.subject) || (t.kind === 'before-after' && t.before && t.after))
+
 export const consentOf = (c: TestimonialDoc['consent']): ConsentLike =>
   c && typeof c === 'object' && 'mayShow' in c ? (c as NonNullable<ConsentLike>) : null
 

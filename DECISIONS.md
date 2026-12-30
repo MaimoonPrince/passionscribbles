@@ -14,6 +14,18 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-064 · No "[to confirm]" on public pages: real information or nothing · 2026-12-30 · amends D-056 and D-058 (3)
+Decided: A visitor never sees a "[to confirm]" label. A fact nobody has given yet (pages, style, ages, class mode, area, story) is left out, and a section with nothing real in it (stories, students' work, reviews, FAQ, "What's inside", "Who it's for") is not shown until admin has something. A price that isn't ticked **Price confirmed** says "Price may change"; a course without a fee says "Ask us for the fee". An unpublished policy says "This page is being written." The sister brands use the standard sentence from the founder's brief until admin has one. The three drawing-course steps are hidden: they were our samples, and "Finish a picture every class" is a promise only the founder can make. Until her portrait is uploaded, her own painting stands in its place, marked "By Maimoon". Prices, totals and the consent rule are unchanged.
+Why: The owner asked for it (docs/10 step 4). Labels and empty boxes make a live shop look unfinished, and taking a label off a guess would turn it into a claim.
+Not chosen: keeping sample text without its label; hiding unconfirmed prices (the workbooks could not be sold); removing the workbook cover boxes now (real covers come in step 7).
+Who: user (docs/10, 30 Dec 2026); the details AI
+
+## D-063 · Her paintings and pen strokes as page decoration · 2026-12-30
+Decided: Section headings on the home page, About and Student Results are underlined with the long tail of Maimoon's own "Scribbles" (one 1 KB mask, coloured by the palette). Her lovebirds, sunflowers, heart flowers and leaf sprig, cut from paintings 797, 798, 804 and 806 by `scripts/accents/build-accents.py`, sit beside four home sections in their real colours. The three reasons are sun, blush and lilac cards. All of it is still, hidden from screen readers and loaded only when near the screen (about 150 KB together).
+Why: The owner found the site too formal and asked for her hand-drawn marks as accents.
+Not chosen: moving accents (one heavy effect per screen, and the lettering is it); drawn dividers between every section (too busy); the words on those paintings.
+Who: user (docs/10); the details AI
+
 ## D-062 · A light and dark switch on every page · 2026-12-30 · replaces D-053 (3)
 Decided: A sun/moon button in the header, on phones too, switches the whole customer site between the light and the dark theme. Until a visitor presses it, the site follows their device, as before. The choice is kept in the browser only (`localStorage`, key `ps-theme`; no cookie, nothing sent to us). A tiny head script sets `<html data-theme>` before first paint, next to D-024's motion script, so the page never flashes the wrong theme. Printing always uses the light theme. The admin area keeps Payload's own theme setting.
 Why: The owner asked for both themes across the whole website.

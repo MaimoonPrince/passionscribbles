@@ -1,6 +1,5 @@
 // Interface words for English pages (docs/05: "every string comes from the copy files").
 // Tamil (ta.ts) and Hindi (hi.ts) must have exactly the same keys; a unit test checks it.
-// Anything marked "[to confirm]" is a placeholder that `pnpm launch:check` will refuse to ship.
 export const en = {
   languageName: 'English',
   meta: {
@@ -49,18 +48,19 @@ export const en = {
     modernKannamma: 'Modern Kannamma',
   },
   comingSoon: {
-    mpTutoringAcademy: 'Tutoring, exam coaching and spoken English. [to confirm]',
-    modernKannamma: "Women's empowerment, clarity sessions and community events. [to confirm]",
+    mpTutoringAcademy: 'Tutoring, exam coaching and spoken English.',
+    modernKannamma: "Women's empowerment, clarity sessions and community events.",
     onItsWay: 'A separate site is on its way.',
     whatsapp: 'Message us on WhatsApp',
     back: 'Back to Passion Scribbles',
   },
   policy: {
-    pending: 'This page is being written. [to confirm]',
+    pending: 'This page is being written.',
     updated: 'Updated {date}',
     version: 'Version {version}',
   },
   results: {
+    empty: 'The first pages from our students are on their way.',
     title: 'Student results',
     intro: 'Handwriting from our students, before and after, shared with their families’ permission.',
     all: 'All',
@@ -108,7 +108,6 @@ export const en = {
   },
   placeholder: {
     workbookCover: 'Workbook cover',
-    portrait: 'Portrait of Maimoon',
     studentPage: "Student's page",
     handwriting: '“Passion Scribbles” written by hand, replayed from recorded strokes',
   },
@@ -169,7 +168,6 @@ export const en = {
   drawing: {
     heading: 'New: drawing classes',
     intro: 'Shapes, colour and confidence, alongside handwriting. Try it: scribble anywhere on the board and watch a master painting appear in your brush strokes. The more you draw, the finer the detail.',
-    steps: ['Start with lines and shapes', 'Add colour and texture', 'Finish a picture every class'],
     board: 'A painting board: draw anywhere and it becomes a painting',
     loading: 'Getting the paints ready…',
     ready: 'Draw anything. It becomes a painting.',
@@ -190,8 +188,6 @@ export const en = {
     promiseHeading: 'Neat handwriting, built one page at a time',
     reasons: ['A workbook made for the child, not a photocopy', 'Three short classes a week, online or in Mogappair', 'A before-and-after page you can hold'],
     storiesHeading: 'Meet a few of our students',
-    storyPlaceholder: "A parent's own words go here, shown only when a consent record exists.",
-    storyMetaPlaceholder: 'First name, area · grade · course',
     wallTile: 'Before and after',
     compareLabel: 'Slide to compare before and after',
     perfectHeading: 'Our classes are perfect for…',
@@ -215,12 +211,9 @@ export const en = {
   card: {
     from: 'From',
     backSoon: 'Back soon',
-    toConfirm: '[to confirm]',
+    priceMayChange: 'Price may change',
+    askFee: 'Ask us for the fee',
     pages: '{n} pages',
-    pagesLabel: 'Pages',
-    languageLabel: 'Language',
-    styleLabel: 'Style',
-    agesLabel: 'Ages',
     languages: { english: 'English', tamil: 'Tamil', hindi: 'Hindi', maths: 'Maths' },
     styles: { straight: 'Straight', slanting: 'Slanting', both: 'Straight and slanting' },
     modes: { online: 'Online', offline: 'In Mogappair', both: 'Online and in Mogappair' },

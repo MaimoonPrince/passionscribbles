@@ -1447,7 +1447,7 @@ export interface Home {
    */
   story?: string | null;
   /**
-   * Empty uses the three headings from the design brief with [to confirm] text.
+   * Empty uses the three headings from the design brief, without text.
    */
   perfectFor?:
     | {

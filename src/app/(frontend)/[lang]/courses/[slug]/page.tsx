@@ -23,7 +23,7 @@ export default async function CoursePage({ params }: { params: Promise<{ lang: s
   const proof = proofItems(c, copy)
   const workbook = typeof c.requiredWorkbook === 'object' && c.requiredWorkbook?.published ? c.requiredWorkbook : null
   const fee =
-    c.feePaise == null ? copy.card.toConfirm : `${formatInr(c.feePaise)} ${c.billing === 'full-course' ? copy.product.wholeCourse : copy.product.perMonth}`
+    c.feePaise == null ? copy.card.askFee : `${formatInr(c.feePaise)} ${c.billing === 'full-course' ? copy.product.wholeCourse : copy.product.perMonth}`
 
   return (
     <div className="mx-auto grid max-w-[1200px] gap-12 px-4 py-10 lg:grid-cols-[minmax(0,680px)_360px] lg:justify-between">
@@ -38,19 +38,19 @@ export default async function CoursePage({ params }: { params: Promise<{ lang: s
         <div className="lg:sticky lg:top-24">
           <CourseBuyBox
             fee={fee}
-            feeNote={c.feePaise != null && !c.feeConfirmed ? copy.card.toConfirm : null}
+            feeNote={c.feePaise != null && !c.feeConfirmed ? copy.card.priceMayChange : null}
             workbookLine={workbook ? copy.product.compulsoryWorkbook.replace('{title}', workbook.title) : null}
             rows={batches.map((b) => batchRow(b, lang, copy))}
             promises={(c.promises ?? []).map((p) => p.text)}
-            words={{ ...copy.product, toConfirm: copy.card.toConfirm, noBatch: copy.card.noBatch }}
+            words={{ ...copy.product, noBatch: copy.card.noBatch }}
           />
         </div>
       </aside>
 
       <div className="grid min-w-0 gap-12 lg:col-start-1">
-        <NumberedList title={copy.product.learnTitle} items={(c.learn ?? []).map((i) => i.text)} empty={copy.card.toConfirm} />
-        <TextSection title={copy.product.whoForTitle} text={c.whoFor} empty={copy.card.toConfirm} />
-        <Teacher lang={lang} label={copy.product.teacherLabel} roles={copy.product.teacherRoles} readStory={copy.product.readStory} portraitLabel={copy.placeholder.portrait} />
+        <NumberedList title={copy.product.learnTitle} items={(c.learn ?? []).map((i) => i.text)} />
+        <TextSection title={copy.product.whoForTitle} text={c.whoFor} />
+        <Teacher lang={lang} copy={copy} />
         <Faq title={copy.product.faqTitle} items={c.faq ?? []} />
         <Closing title={c.title}>
           <button type="button" disabled className={`${primaryButton} disabled:cursor-not-allowed disabled:opacity-60`}>

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 
+import { getCopy } from '../../src/content/copy'
 import { e2ePrivacyTitle } from './fixtures'
 
 // The content pages (docs/05 R7 "Done when"; plan R7 step 11): every page exists in English, Tamil and
@@ -28,9 +29,10 @@ test('a policy written only in English shows on the Tamil page, marked lang="en"
   await expect(page.locator('.rich')).toContainText('E2E privacy text.')
 })
 
-test('an unpublished policy shows the marked placeholder, never invented text', async ({ page }) => {
+test('an unpublished policy says the page is being written, never invented text', async ({ page }) => {
   await page.goto('/hi/refunds')
-  await expect(page.getByText('[to confirm]')).toBeVisible()
+  await expect(page.getByText(getCopy('hi').policy.pending)).toBeVisible()
+  await expect(page.getByText('[to confirm]')).toHaveCount(0)
 })
 
 test('without Turnstile keys the contact form is off, and the endpoint saves nothing', async ({ page, request }) => {
