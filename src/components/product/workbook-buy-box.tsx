@@ -5,7 +5,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
 
-import { Placeholder } from '@/components/placeholder'
 import { BottomBar } from '@/components/product/bottom-bar'
 import { Segmented } from '@/components/product/segmented'
 import { primaryButton } from '@/components/ui/button-styles'
@@ -23,7 +22,6 @@ type Words = {
   bagFull: string
   priceNote: string
   backSoon: string
-  coverLabel: string
   formats: Record<Format, string>
   styles: Record<Style, string>
 }
@@ -52,13 +50,11 @@ export function WorkbookBuyBox({ variants, outOfStock, cover, promises, bagHref,
 
   return (
     <div id="buy-box" className="grid scroll-mt-24 gap-5 rounded-card border border-line bg-surface p-5 shadow-card">
-      <div className="grid grid-cols-[96px_1fr] items-center gap-4">
-        {cover ? (
+      <div className={cover ? 'grid grid-cols-[96px_1fr] items-center gap-4' : undefined}>
+        {cover && (
           <div className="relative aspect-[4/3] overflow-hidden rounded-chip">
             <Image src={cover.url} alt={cover.alt} fill sizes="96px" className="object-cover" />
           </div>
-        ) : (
-          <Placeholder label={words.coverLabel} ratio="4:3" className="!p-1.5 [&_span]:hidden" />
         )}
         <p className="text-2xl font-extrabold tabular-nums">
           {price}

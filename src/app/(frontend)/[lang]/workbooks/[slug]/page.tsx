@@ -28,7 +28,7 @@ export default async function WorkbookPage({ params }: { params: Promise<{ lang:
         {proof.length > 0 && <p className="font-semibold text-fg-2">{proof.join(' · ')}</p>}
         <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-fg [&:lang(hi)]:tracking-normal [&:lang(ta)]:tracking-normal">{w.title}</h1>
         <Facts items={workbookMeta(w, copy)} />
-        <Gallery label={copy.product.gallery} images={[cover, ...pages]} coverLabel={copy.placeholder.workbookCover} pageLabel={copy.product.samplePage} />
+        <Gallery label={copy.product.gallery} title={w.title} images={[cover, ...pages]} />
       </div>
 
       <aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
@@ -39,7 +39,7 @@ export default async function WorkbookPage({ params }: { params: Promise<{ lang:
             cover={cover}
             promises={(w.promises ?? []).map((p) => p.text)}
             bagHref={`/${lang}/bag`}
-            words={{ ...copy.product, priceNote: copy.card.priceMayChange, backSoon: copy.card.backSoon, coverLabel: copy.placeholder.workbookCover, styles: copy.card.styles }}
+            words={{ ...copy.product, priceNote: copy.card.priceMayChange, backSoon: copy.card.backSoon, styles: copy.card.styles }}
           />
         </div>
       </aside>

@@ -4,8 +4,8 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import { META_ICONS } from '@/components/listing/meta-icons'
-import { Placeholder } from '@/components/placeholder'
 import { Portrait } from '@/components/portrait'
+import { TitleCover } from '@/components/title-cover'
 import { quietButton } from '@/components/ui/button-styles'
 import type { Copy } from '@/content/copy'
 import type { MetaItem } from '@/lib/catalogue/card'
@@ -33,10 +33,10 @@ export function Facts({ items }: { items: MetaItem[] }) {
 }
 
 type Img = { url: string; alt: string } | null
-type GalleryProps = { label: string; images: Img[]; coverLabel: string; pageLabel: string; emptySlots?: number }
-export function Gallery({ label, images, coverLabel, pageLabel, emptySlots = 3 }: GalleryProps) {
-  // Cover first, then sample pages. Until photos exist: placeholders (workbooks: cover + two pages).
-  const slots = images.some(Boolean) ? images.filter(Boolean) : Array<Img>(emptySlots).fill(null)
+type GalleryProps = { label: string; title: string; images: Img[] }
+export function Gallery({ label, title, images }: GalleryProps) {
+  // Cover first, then sample pages. Until photos exist: the title on a colour.
+  const slots = images.some(Boolean) ? images.filter(Boolean) : [null]
   return (
     <section aria-label={label} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-color:var(--color-line)_transparent] [scrollbar-width:thin]">
       {slots.map((img, i) => (
@@ -46,7 +46,7 @@ export function Gallery({ label, images, coverLabel, pageLabel, emptySlots = 3 }
               <Image src={img.url} alt={img.alt} fill sizes="(min-width: 1024px) 560px, 85vw" className="object-cover" />
             </div>
           ) : (
-            <Placeholder label={i === 0 ? coverLabel : pageLabel} ratio="4:3" />
+            <TitleCover title={title} />
           )}
         </div>
       ))}

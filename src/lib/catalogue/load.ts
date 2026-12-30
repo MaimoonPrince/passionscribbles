@@ -14,7 +14,6 @@ export type CardData = {
   title: string
   description: string | null
   cover: { url: string; alt: string } | null
-  coverLabel: string
   badge: { kind: 'best-seller' | 'new' | 'pdf'; label: string } | null
   meta: MetaItem[]
   proof: string[]
@@ -57,7 +56,6 @@ export const getListing = cache(async (lang: Locale) => {
     title: p.title,
     description: p.description ?? null,
     cover: media(p.cover),
-    coverLabel: copy.placeholder.workbookCover,
     badge: badgeOf(p.badge),
     meta: workbookMeta({ pages: p.pages, language: p.language, style: p.style, ageRange: p.ageRange }, copy),
     proof: proofItems(p, copy),
@@ -73,7 +71,6 @@ export const getListing = cache(async (lang: Locale) => {
     title: c.title,
     description: c.description ?? null,
     cover: media(c.cover),
-    coverLabel: copy.card.coursePhoto,
     badge: badgeOf(c.badge),
     meta: courseMeta(c, nextBatch.get(String(c.id)) ?? null, lang, copy),
     proof: proofItems(c, copy),

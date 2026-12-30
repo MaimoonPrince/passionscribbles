@@ -118,7 +118,6 @@ export const ta: Copy = {
     failed: 'அனுப்ப முடியவில்லை. மீண்டும் முயலவும், அல்லது வாட்ஸ்அப்பில் தொடர்புகொள்ளுங்கள்.',
   },
   placeholder: {
-    workbookCover: 'பயிற்சி நூல் அட்டை',
     studentPage: 'மாணவரின் பக்கம்',
     handwriting: '“Passion Scribbles” கையால் எழுதப்பட்டு, பதிவு செய்த கோடுகளிலிருந்து மீண்டும் வரையப்படும்',
   },
@@ -275,7 +274,6 @@ export const ta: Copy = {
     students: '{n} மாணவர்கள்',
     viewWorkbook: 'பயிற்சி நூலைப் பார்க்க',
     viewCourse: 'வகுப்பைப் பார்க்க',
-    coursePhoto: 'வகுப்புப் படம்',
     badges: { 'best-seller': 'அதிகம் விற்பனையானது', new: 'புதியது', pdf: 'PDF' },
   },
   bag: {
@@ -420,7 +418,6 @@ export const ta: Copy = {
     teacherLabel: 'கற்பிப்பவர்',
     teacherRoles: 'அழகெழுத்துக் கலைஞர் · கையெழுத்துப் பயிற்சியாளர் · ஆசிரியர்',
     readStory: 'அவரது கதையைப் படிக்க',
-    samplePage: 'மாதிரிப் பக்கம்',
     gallery: 'படங்கள்',
     formatLabel: 'வடிவம்',
     styleLabel: 'எழுத்து முறை',

@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-068 · Workbook covers, and a coloured title where there is none · 2026-12-30
+Decided: Four workbooks have their cover in admin, matched by the owner: "Handwriting Workbook" on English Handwriting, the red print, cursive and calligraphy cover on Kids Handwriting and Hand-Lettering, the purple cover on Tamil Handwriting, "English-Vinglish" on Phonics Launchpad. Each is the founder's own photo or file, straightened, set whole on a coloured 4:3 sheet, with the phone, email and social line blurred. A workbook or course without a picture shows its title on a brand colour with Maimoon's pen stroke, instead of the box "Workbook cover · 4:3"; the small box beside the price and the empty sample pages are left out.
+Why: The label was a note to staff, on a live shop (docs/10: real pictures instead of placeholders).
+Not chosen: a painting in the cover's place (it could be taken for the product); the AI-made posters that show the covers.
+Who: user (docs/10; the matches, 30 Dec 2026); the details AI
+
 ## D-067 · Photos on the two brand pages, without other people's faces · 2026-12-30
 Decided: MP Tutoring Academy and Modern Kannamma each show three photos from the founder's own folder as taped prints, like Art & Gifts. They are files in the repo (400 KB), cut close: hands, a dress, a sewing machine, workbooks, a desk. The contact line on one workbook is blurred.
 Why: The owner asked for a few photos on each page (docs/10). The event photos show women and children; the consent the owner told us about covers students' parents, not them. The repo is public, so nothing that may have to be taken down goes in it.

@@ -116,7 +116,6 @@ export const en = {
     failed: "That didn't work. Please try again, or message us on WhatsApp.",
   },
   placeholder: {
-    workbookCover: 'Workbook cover',
     studentPage: "Student's page",
     handwriting: '“Passion Scribbles” written by hand, replayed from recorded strokes',
   },
@@ -273,7 +272,6 @@ export const en = {
     students: '{n} students',
     viewWorkbook: 'View workbook',
     viewCourse: 'View course',
-    coursePhoto: 'Course photo',
     badges: { 'best-seller': 'Best seller', new: 'New', pdf: 'PDF' },
   },
   bag: {
@@ -418,7 +416,6 @@ export const en = {
     teacherLabel: "You'll learn from",
     teacherRoles: 'Calligrapher · handwriting coach · tutor',
     readStory: 'Read her story',
-    samplePage: 'Sample page',
     gallery: 'Pictures',
     formatLabel: 'Format',
     styleLabel: 'Style',

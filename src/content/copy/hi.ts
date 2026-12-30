@@ -118,7 +118,6 @@ export const hi: Copy = {
     failed: 'संदेश नहीं गया। फिर से कोशिश करें, या व्हाट्सऐप पर संदेश भेजें।',
   },
   placeholder: {
-    workbookCover: 'वर्कबुक का कवर',
     studentPage: 'छात्र का पन्ना',
     handwriting: '“Passion Scribbles” हाथ से लिखा, रिकॉर्ड की गई लकीरों से दोबारा बनता हुआ',
   },
@@ -275,7 +274,6 @@ export const hi: Copy = {
     students: '{n} छात्र',
     viewWorkbook: 'वर्कबुक देखें',
     viewCourse: 'कोर्स देखें',
-    coursePhoto: 'कोर्स की तस्वीर',
     badges: { 'best-seller': 'बेस्ट सेलर', new: 'नया', pdf: 'PDF' },
   },
   bag: {
@@ -420,7 +418,6 @@ export const hi: Copy = {
     teacherLabel: 'आपकी शिक्षिका',
     teacherRoles: 'कैलीग्राफ़र · हैंडराइटिंग कोच · ट्यूटर',
     readStory: 'उनकी कहानी पढ़ें',
-    samplePage: 'नमूना पन्ना',
     gallery: 'तस्वीरें',
     formatLabel: 'रूप',
     styleLabel: 'शैली',
