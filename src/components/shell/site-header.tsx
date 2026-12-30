@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { BagCount } from '@/components/bag/bag-count'
 import { LanguageSwitch } from '@/components/shell/language-switch'
+import { ThemeSwitch } from '@/components/shell/theme-switch'
 import { quietButton } from '@/components/ui/button-styles'
 import type { Copy } from '@/content/copy'
 import type { Locale } from '@/lib/i18n'
@@ -46,7 +47,7 @@ export function SiteHeader({ lang, copy, languageNames }: Props) {
         <Link
           href={`/${lang}`}
           aria-label={copy.header.home}
-          className="max-w-[6.5em] text-[1.0625rem] font-extrabold leading-[1.05] tracking-[-0.01em] min-[421px]:max-w-none min-[421px]:whitespace-nowrap min-[421px]:text-xl"
+          className="w-min text-[1.0625rem] font-extrabold leading-[1.05] tracking-[-0.01em] min-[421px]:w-auto min-[421px]:whitespace-nowrap min-[421px]:text-xl"
         >
           Passion Scribbles
         </Link>
@@ -63,13 +64,14 @@ export function SiteHeader({ lang, copy, languageNames }: Props) {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 max-[380px]:gap-1">
           <div className="hidden min-[1440px]:block">
             <LanguageSwitch current={lang} label={copy.header.language} names={languageNames} />
           </div>
+          <ThemeSwitch label={copy.header.darkTheme} />
           {/* On narrow phones the labels may wrap inside the button (Tamil runs long) and the count sits
               on the button's corner, so the header never grows wider than the screen. */}
-          <Link href={`/${lang}/bag`} className={`${quietButton} relative max-[420px]:gap-1.5 max-[420px]:px-3`}>
+          <Link href={`/${lang}/bag`} className={`${quietButton} relative max-[420px]:gap-1.5 max-[420px]:px-3 max-[380px]:px-2`}>
             <ShoppingBag aria-hidden className="size-[18px] shrink-0" />
             <span className="max-[420px]:max-w-[3.75rem]">{copy.header.bag}</span>
             <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-pill border border-line bg-ground px-1.5 text-[0.8125rem] tabular-nums max-[420px]:absolute max-[420px]:-right-1 max-[420px]:-top-1">
@@ -80,7 +82,7 @@ export function SiteHeader({ lang, copy, languageNames }: Props) {
           {/* Phone menu: a <details> sheet, so it works with no JavaScript. While it is open the header drops its
               backdrop blur, because a blur would make the header (not the screen) the frame for "fixed". */}
           <details className="group min-[1440px]:hidden">
-            <summary className={`${quietButton} cursor-pointer list-none max-[420px]:gap-1.5 max-[420px]:px-3 [&::-webkit-details-marker]:hidden`}>
+            <summary className={`${quietButton} cursor-pointer list-none max-[420px]:gap-1.5 max-[420px]:px-3 max-[380px]:px-2 [&::-webkit-details-marker]:hidden`}>
               <Menu aria-hidden className="size-[18px] shrink-0 group-open:hidden" />
               <X aria-hidden className="hidden size-[18px] shrink-0 group-open:block" />
               <span className="group-open:hidden max-[420px]:max-w-[3.75rem]">{copy.header.menu}</span>

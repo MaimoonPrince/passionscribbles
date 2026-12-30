@@ -26,6 +26,7 @@ export const hi: Copy = {
     menu: 'मेनू',
     close: 'बंद करें',
     language: 'भाषा',
+    darkTheme: 'गहरा थीम',
     brands: 'हमारे ब्रांड',
   },
   footer: {

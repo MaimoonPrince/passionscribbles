@@ -37,10 +37,10 @@ export default async function LangLayout({ children, params }: Props) {
   const settings = await getPublicSettings()
 
   return (
-    // data-motion is set by LITE_SCRIPT before React hydrates, so the server and client differ there on purpose.
+    // data-motion and data-theme are set by the head scripts before React hydrates, so the server and client differ there on purpose.
     <html lang={lang} className={fontVariables} suppressHydrationWarning>
       <head>
-        {/* Decides Lite or full motion before first paint (D-024). Its script gets a CSP nonce in phase 10. */}
+        {/* Decides Lite or full motion (D-024) and the theme (D-062) before first paint. Its script gets a CSP nonce in phase 10. */}
         <LiteMotion />
       </head>
       <body className="flex min-h-svh flex-col">

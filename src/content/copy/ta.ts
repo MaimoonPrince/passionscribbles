@@ -26,6 +26,7 @@ export const ta: Copy = {
     menu: 'மெனு',
     close: 'மூடு',
     language: 'மொழி',
+    darkTheme: 'இருண்ட தோற்றம்',
     brands: 'எங்கள் பிராண்டுகள்',
   },
   footer: {

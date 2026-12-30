@@ -25,6 +25,7 @@ export const en = {
     menu: 'Menu',
     close: 'Close',
     language: 'Language',
+    darkTheme: 'Dark theme',
     brands: 'Our brands',
   },
   footer: {

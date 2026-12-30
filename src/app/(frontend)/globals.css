@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
+@custom-variant dark ([data-theme='dark'] &);
+
 /*
   Design tokens from docs/08-redesign-v2-prompt.md, section 4 (D-045; radii from docs/05 section 2).
   The colours, three radii and one shadow below are the ONLY ones allowed (never list, docs/05 section 11).
   Components use the palette by name (bg-sun, text-ink) or the five theme roles (ground, surface, fg,
-  fg-2, line), which follow the device's light or dark setting (D-053).
+  fg-2, line), which follow the light or dark theme on <html data-theme> (D-062).
   Tailwind's default palette, radii and shadows are switched off, so a class like `bg-gray-100`,
   `rounded-lg` or `shadow-md` simply doesn't exist. Raw colour values may appear in this file only
   (tests/unit/style/no-raw-colours.test.ts checks the rest of src/).
@@ -189,10 +191,8 @@
       background-size: 640px;
     }
   }
-  @media (prefers-color-scheme: dark) {
-    .wallpaper {
-      opacity: 0.17;
-    }
+  [data-theme='dark'] .wallpaper {
+    opacity: 0.17;
   }
   @keyframes wallpaper-drift {
     to {
@@ -270,8 +270,9 @@
     color-scheme: light;
   }
   /* Dark theme (docs/08 section 4): the page turns night, cards dusk, text cream; the palette stays. */
-  @media (prefers-color-scheme: dark) {
-    :root {
+  /* Paper is always light: a page printed from the dark theme uses the light roles. */
+  @media not print {
+    [data-theme='dark'] {
       color-scheme: dark;
       --color-ground: var(--color-night);
       --color-surface: var(--color-dusk);
