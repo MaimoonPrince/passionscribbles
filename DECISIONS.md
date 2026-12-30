@@ -14,6 +14,12 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-067 · Photos on the two brand pages, without other people's faces · 2026-12-30
+Decided: MP Tutoring Academy and Modern Kannamma each show three photos from the founder's own folder as taped prints, like Art & Gifts. They are files in the repo (400 KB), cut close: hands, a dress, a sewing machine, workbooks, a desk. The contact line on one workbook is blurred.
+Why: The owner asked for a few photos on each page (docs/10). The event photos show women and children; the consent the owner told us about covers students' parents, not them. The repo is public, so nothing that may have to be taken down goes in it.
+Not chosen: photos with faces (they need those people's yes, and then belong in storage); the MP crest (logos wait for the owner's approval); a picture field for these pages in admin (a migration for six fixed pictures).
+Who: user (docs/10); the details AI
+
 ## D-066 · Pictures: one private bucket, and the consent rule on the file itself · 2026-12-30
 Decided: Uploaded pictures go to one private Supabase Storage bucket, `site-pictures`, through Payload's S3 adapter; every file is served by our own /api/media/file address, where the Media access rule decides (`src/access/media.ts`). Each upload must say whose picture it is. "Ours" is public. "A student's or client's" is closed to visitors unless a published testimonial or a hero column uses it with a consent record that covers it, worked out on every read, so a withdrawal closes the file at once. A picture marked "ours" but used as a student's still needs the consent; only the owner can turn "student's" into "ours". Uploads: JPG, PNG or WebP, 4 MB, saved again as WebP at 1600 px at most with an 800 px copy, which drops location data. Owner and editors only. Students' pictures use the 800 px copy directly, not Next.js's resized copies, which are kept for 4 hours or more; browsers may keep a picture for an hour.
 Why: Until now anyone with a file's address could open it, consent or not (follow-up from R10). Linking the consent stays in one place.

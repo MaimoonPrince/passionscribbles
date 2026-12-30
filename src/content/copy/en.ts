@@ -54,6 +54,14 @@ export const en = {
     onItsWay: 'A separate site is on its way.',
     whatsapp: 'Message us on WhatsApp',
     back: 'Back to Passion Scribbles',
+    photos: {
+      silkDress: 'A pink silk dress held up between two pairs of hands',
+      sewingMachine: 'A sewing machine tied with a red ribbon',
+      ribbon: 'Cutting the ribbon on a sewing machine',
+      desk: 'A notebook of brush lettering on a desk with a tablet',
+      calligraphyBooks: "Maimoon's hand on her brush calligraphy guide",
+      workbookStack: 'A stack of handwriting and calligraphy workbooks',
+    },
   },
   policy: {
     pending: 'This page is being written.',

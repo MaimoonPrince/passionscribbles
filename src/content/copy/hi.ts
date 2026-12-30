@@ -56,6 +56,14 @@ export const hi: Copy = {
     onItsWay: 'एक अलग वेबसाइट जल्द आ रही है।',
     whatsapp: 'WhatsApp पर संदेश भेजें',
     back: 'Passion Scribbles पर वापस जाएँ',
+    photos: {
+      silkDress: 'दो लोगों के हाथों में थमी गुलाबी सिल्क की पोशाक',
+      sewingMachine: 'लाल रिबन बँधी सिलाई मशीन',
+      ribbon: 'सिलाई मशीन का रिबन काटता हुआ हाथ',
+      desk: 'टैबलेट वाली मेज़ पर ब्रश लेटरिंग की कॉपी',
+      calligraphyBooks: 'ब्रश कैलिग्राफ़ी गाइड पर मैमून का हाथ',
+      workbookStack: 'हैंडराइटिंग और कैलिग्राफ़ी वर्कबुक का ढेर',
+    },
   },
   policy: {
     pending: 'यह पेज लिखा जा रहा है।',

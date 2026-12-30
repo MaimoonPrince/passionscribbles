@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import ribbon from '@/components/brands/photos/ribbon.webp'
+import sewingMachine from '@/components/brands/photos/sewing-machine.webp'
+import silkDress from '@/components/brands/photos/silk-dress.webp'
 import { ComingSoon } from '@/components/shell/coming-soon'
 import { getCopy } from '@/content/copy'
 import { getPage } from '@/lib/content/pages'
@@ -26,6 +29,11 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       name={copy.brands.modernKannamma}
       sentence={sentence}
       whatsappNumber={whatsappNumber}
+      photos={[
+        { image: silkDress, alt: copy.comingSoon.photos.silkDress },
+        { image: sewingMachine, alt: copy.comingSoon.photos.sewingMachine },
+        { image: ribbon, alt: copy.comingSoon.photos.ribbon },
+      ]}
     />
   )
 }
