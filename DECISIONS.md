@@ -14,6 +14,30 @@ Who: (user / founder / AI proposal approved by user)
 
 ---
 
+## D-070 · Speed: what every page stopped downloading · 2026-12-30
+Decided: (1) Payload's `Critical-CH` colour-scheme headers go only to /admin; on every other page they made Chrome drop its first request and send it again. (2) The bag cookie is checked by hand in the browser instead of with zod (90 KB); the same tests pass, and the server still checks every checkout with zod. (3) In the language switch, the other languages' letters use the device's own font, and Hindi pages list their own font before the Tamil one. (4) Lenis (smooth wheel scrolling) starts only with a mouse or trackpad. (5) The font file with ₹ is no longer preloaded; it loads when used.
+Why: docs/10 step 9. /en, phone, before → after: first-load JS 250 → 161 KB (budget 170), fonts 380 → 79 KB, whole page 1,116 → 712 KB; Lighthouse mobile on the local production build, same evening: simulated 90, 92 → 95, 94; real throttling 70, 86, 90, 90 → 86, 92, 97, 97; LCP 2.6 → 1.9 s. Response headers were compared on 11 addresses: only the colour-scheme hints and the font preload differ, and /admin is unchanged.
+Not chosen: zod's smaller build (still more than the six lines it replaces); cutting the lettering picture (30 KB, not what holds the page up); dropping the wallpaper or the moving columns (hiding them changed nothing that could be measured).
+Who: user (docs/10: 90 or more, never below the baseline); the details AI
+
+## D-069 · Four short silent clips of Maimoon writing · 2026-12-30
+Decided: The home page gets "Watch Maimoon write", just before the teacher section: four clips of 6 to 7 seconds from the founder's own videos ("Wisdom", "Awesome", "The road you fear to take…", brush lettering), 640 × 480, about 1 MB together, cut to the paper so captions and logos fall outside, sped up (the page says so), no sound, hidden data removed (`scripts/clips/build-clips.py`). The picture is the finished writing (about 13 KB each). A clip's file loads when its turn comes; they play one at a time, once each, only in view, and never in Lite mode or with reduced motion. Files are in the repo: no faces, no students, no names but hers.
+Why: docs/10 step 8. One at a time keeps to one moving thing on the screen and saves data on phones; 640 px is enough for cards at most 390 px wide.
+Not chosen: clips of students writing (children's faces, and no consent records yet); drawing clips (every one in the folder shows a client, a brand's photo or a poster); the clip of her notebooks, filmed over 18 years (three times the size, and it shows pages, not writing); loops and a play button.
+Who: user (docs/10: 4 to 6 clips, writing and drawing); the choice of clips AI, for the owner to check
+
+## D-068 · Workbook covers, and a coloured title where there is none · 2026-12-30
+Decided: Four workbooks have their cover in admin, matched by the owner: "Handwriting Workbook" on English Handwriting, the red print, cursive and calligraphy cover on Kids Handwriting and Hand-Lettering, the purple cover on Tamil Handwriting, "English-Vinglish" on Phonics Launchpad. Each is the founder's own photo or file, straightened, set whole on a coloured 4:3 sheet, with the phone, email and social line blurred. A workbook or course without a picture shows its title on a brand colour with Maimoon's pen stroke, instead of the box "Workbook cover · 4:3"; the small box beside the price and the empty sample pages are left out.
+Why: The label was a note to staff, on a live shop (docs/10: real pictures instead of placeholders).
+Not chosen: a painting in the cover's place (it could be taken for the product); the AI-made posters that show the covers.
+Who: user (docs/10; the matches, 30 Dec 2026); the details AI
+
+## D-067 · Photos on the two brand pages, without other people's faces · 2026-12-30
+Decided: MP Tutoring Academy and Modern Kannamma each show three photos from the founder's own folder as taped prints, like Art & Gifts. They are files in the repo (400 KB), cut close: hands, a dress, a sewing machine, workbooks, a desk. The contact line on one workbook is blurred.
+Why: The owner asked for a few photos on each page (docs/10). The event photos show women and children; the consent the owner told us about covers students' parents, not them. The repo is public, so nothing that may have to be taken down goes in it.
+Not chosen: photos with faces (they need those people's yes, and then belong in storage); the MP crest (logos wait for the owner's approval); a picture field for these pages in admin (a migration for six fixed pictures).
+Who: user (docs/10); the details AI
+
 ## D-066 · Pictures: one private bucket, and the consent rule on the file itself · 2026-12-30
 Decided: Uploaded pictures go to one private Supabase Storage bucket, `site-pictures`, through Payload's S3 adapter; every file is served by our own /api/media/file address, where the Media access rule decides (`src/access/media.ts`). Each upload must say whose picture it is. "Ours" is public. "A student's or client's" is closed to visitors unless a published testimonial or a hero column uses it with a consent record that covers it, worked out on every read, so a withdrawal closes the file at once. A picture marked "ours" but used as a student's still needs the consent; only the owner can turn "student's" into "ours". Uploads: JPG, PNG or WebP, 4 MB, saved again as WebP at 1600 px at most with an 800 px copy, which drops location data. Owner and editors only. Students' pictures use the 800 px copy directly, not Next.js's resized copies, which are kept for 4 hours or more; browsers may keep a picture for an hour.
 Why: Until now anyone with a file's address could open it, consent or not (follow-up from R10). Linking the consent stays in one place.

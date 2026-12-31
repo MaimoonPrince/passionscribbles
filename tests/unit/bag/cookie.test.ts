@@ -35,7 +35,9 @@ describe('parseBag: reads the cookie and drops anything odd', () => {
       { v: '', q: 1 },
       { v: 'x'.repeat(65), q: 1 },
       { q: 1 },
+      { v: 5, q: 1 },
       'junk',
+      null,
     ])
     expect(parseBag(raw)).toEqual([{ variantId: 'good', quantity: 1 }])
   })

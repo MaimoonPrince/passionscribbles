@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { META_ICONS as ICONS } from '@/components/listing/meta-icons'
-import { Placeholder } from '@/components/placeholder'
+import { TitleCover } from '@/components/title-cover'
 import { quietButton } from '@/components/ui/button-styles'
 import type { CardData } from '@/lib/catalogue/load'
 
@@ -33,7 +33,7 @@ export function ListingCard({ card, priceNote, titleAs: Title = 'h3' }: { card: 
             />
           </div>
         ) : (
-          <Placeholder label={card.coverLabel} ratio="4:3" />
+          <TitleCover title={card.title} />
         )}
         {card.badge && (
           <span className={`absolute -bottom-3.5 right-4 inline-flex h-7 items-center rounded-pill px-3 text-[0.8125rem] font-semibold ${BADGE[card.badge.kind]}`}>

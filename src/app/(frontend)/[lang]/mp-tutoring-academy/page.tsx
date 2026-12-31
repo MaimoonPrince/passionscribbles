@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import calligraphyBooks from '@/components/brands/photos/calligraphy-books.webp'
+import desk from '@/components/brands/photos/desk.webp'
+import workbookStack from '@/components/brands/photos/workbook-stack.webp'
 import { ComingSoon } from '@/components/shell/coming-soon'
 import { getCopy } from '@/content/copy'
 import { getPage } from '@/lib/content/pages'
@@ -26,6 +29,11 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       name={copy.brands.mpTutoringAcademy}
       sentence={sentence}
       whatsappNumber={whatsappNumber}
+      photos={[
+        { image: desk, alt: copy.comingSoon.photos.desk },
+        { image: calligraphyBooks, alt: copy.comingSoon.photos.calligraphyBooks },
+        { image: workbookStack, alt: copy.comingSoon.photos.workbookStack },
+      ]}
     />
   )
 }

@@ -54,6 +54,14 @@ export const en = {
     onItsWay: 'A separate site is on its way.',
     whatsapp: 'Message us on WhatsApp',
     back: 'Back to Passion Scribbles',
+    photos: {
+      silkDress: 'A pink silk dress held up between two pairs of hands',
+      sewingMachine: 'A sewing machine tied with a red ribbon',
+      ribbon: 'Cutting the ribbon on a sewing machine',
+      desk: 'A notebook of brush lettering on a desk with a tablet',
+      calligraphyBooks: "Maimoon's hand on her brush calligraphy guide",
+      workbookStack: 'A stack of handwriting and calligraphy workbooks',
+    },
   },
   policy: {
     pending: 'This page is being written.',
@@ -108,7 +116,6 @@ export const en = {
     failed: "That didn't work. Please try again, or message us on WhatsApp.",
   },
   placeholder: {
-    workbookCover: 'Workbook cover',
     studentPage: "Student's page",
     handwriting: '“Passion Scribbles” written by hand, replayed from recorded strokes',
   },
@@ -202,6 +209,14 @@ export const en = {
       delight: 'He will rejoice over you',
     },
   },
+  clips: {
+    heading: 'Watch Maimoon write',
+    line: 'Her own hand, from the first stroke to the last. The videos are sped up.',
+    wisdom: '“Wisdom” written in brown brush script',
+    awesome: '“Awesome” written in red pen on lined paper',
+    road: '“The road you fear to take holds the treasure you seek”, in blue and red cursive',
+    brush: 'Coloured brush lettering on a sketchbook page',
+  },
   drawing: {
     heading: 'New: drawing classes',
     intro: 'Shapes, colour and confidence, alongside handwriting. Try it: scribble anywhere on the board and watch a master painting appear in your brush strokes. The more you draw, the finer the detail.',
@@ -265,7 +280,6 @@ export const en = {
     students: '{n} students',
     viewWorkbook: 'View workbook',
     viewCourse: 'View course',
-    coursePhoto: 'Course photo',
     badges: { 'best-seller': 'Best seller', new: 'New', pdf: 'PDF' },
   },
   bag: {
@@ -410,7 +424,6 @@ export const en = {
     teacherLabel: "You'll learn from",
     teacherRoles: 'Calligrapher · handwriting coach · tutor',
     readStory: 'Read her story',
-    samplePage: 'Sample page',
     gallery: 'Pictures',
     formatLabel: 'Format',
     styleLabel: 'Style',

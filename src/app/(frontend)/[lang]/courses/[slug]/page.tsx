@@ -31,7 +31,7 @@ export default async function CoursePage({ params }: { params: Promise<{ lang: s
         {proof.length > 0 && <p className="font-semibold text-fg-2">{proof.join(' · ')}</p>}
         <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-fg [&:lang(hi)]:tracking-normal [&:lang(ta)]:tracking-normal">{c.title}</h1>
         <Facts items={courseMeta(c, batches[0] ?? null, lang, copy)} />
-        <Gallery label={copy.product.gallery} images={[toImage(c.cover)]} coverLabel={copy.card.coursePhoto} pageLabel={copy.product.samplePage} emptySlots={1} />
+        <Gallery label={copy.product.gallery} title={c.title} images={[toImage(c.cover)]} />
       </div>
 
       <aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1">

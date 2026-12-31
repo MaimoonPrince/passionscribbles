@@ -1,16 +1,13 @@
-import { z } from 'zod'
-
 // The bag lives in a cookie holding only variant IDs and quantities (docs/02 section 7; plan R5
 // step 8). It is readable by the page so the header count needs no server call; prices always come
-// from POST /api/bag/quote. The server re-checks everything at checkout.
+// from POST /api/bag/quote. The server re-checks everything at checkout with zod; this file runs on every
+// page in the browser, so it checks by hand (zod alone was 90 KB there, D-070).
 
 export const BAG_COOKIE = 'ps_bag'
 export const BAG_MAX_LINES = 20
 const MAX_QUANTITY = 10
 
 export type BagLine = { variantId: string; quantity: number }
-
-const Line = z.object({ v: z.string().min(1).max(64), q: z.number().int().min(1).max(MAX_QUANTITY) })
 
 export function parseBag(raw: string | null | undefined): BagLine[] {
   if (!raw) return []
@@ -24,9 +21,11 @@ export function parseBag(raw: string | null | undefined): BagLine[] {
 
   const lines: BagLine[] = []
   for (const item of data) {
-    const line = Line.safeParse(item)
-    if (!line.success || lines.some((l) => l.variantId === line.data.v)) continue
-    lines.push({ variantId: line.data.v, quantity: line.data.q })
+    const { v, q } = (item ?? {}) as { v?: unknown; q?: unknown }
+    if (typeof v !== 'string' || !v || v.length > 64) continue
+    if (typeof q !== 'number' || !Number.isInteger(q) || q < 1 || q > MAX_QUANTITY) continue
+    if (lines.some((l) => l.variantId === v)) continue
+    lines.push({ variantId: v, quantity: q })
     if (lines.length === BAG_MAX_LINES) break
   }
   return lines

@@ -6,6 +6,7 @@ import { HomeMotion } from '@/components/home/home-motion'
 import { BrandsBand } from '@/components/home/brands-band'
 import { HomeFaq, PerfectFor, ReviewsSection, TeacherSection, WorksSection } from '@/components/home/lower-sections'
 import { FeaturedOffer, StoriesSlab } from '@/components/home/offer-and-stories'
+import { Clips } from '@/components/home/clips'
 import { DrawingBand } from '@/components/home/drawing-band'
 import { HomePromise } from '@/components/home/promise'
 import { Listing } from '@/components/listing/listing'
@@ -22,7 +23,7 @@ import { isLocale } from '@/lib/i18n'
 export const dynamic = 'force-dynamic'
 
 // The home page (docs/08 section 6; D-055 to D-057): night hero with its moving columns, promise,
-// listing, featured offer, Drawing band, student flip cards, students' work, parents' reviews, teacher,
+// listing, featured offer, Drawing band, student flip cards, students' work, parents' reviews, clips of her writing, teacher,
 // "perfect for", brands, free sheet, FAQ. Words and pictures come from admin → Home page.
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
@@ -45,6 +46,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <StoriesSlab copy={copy} lang={lang} stories={testimonials} />
       <WorksSection copy={copy} items={testimonials} />
       <ReviewsSection copy={copy} lang={lang} items={testimonials} badge={reviewBadge(home.reviewSummary)} />
+      <Clips copy={copy} />
       <TeacherSection lang={lang} copy={copy} portrait={toImage(home.portrait)} story={home.story ?? null} />
       <PerfectFor lang={lang} copy={copy} columns={columns} />
       <BrandsBand lang={lang} copy={copy} brands={brands} />

@@ -49,4 +49,12 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withPayload(nextConfig, { devBundleServerPackages: false })
+const config = withPayload(nextConfig, { devBundleServerPackages: false })
+
+// Payload asks every page's browser for its light or dark setting with Critical-CH, which makes Chrome
+// drop its first request and send it again (about 0.6 s on a slow phone, D-070). Only the admin uses the answer.
+const allHeaders = config.headers!
+config.headers = async () =>
+  (await allHeaders()).map((rule) => (rule.headers.some((h) => h.key === 'Critical-CH') ? { ...rule, source: '/admin/:path*' } : rule))
+
+export default config

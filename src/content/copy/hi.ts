@@ -56,6 +56,14 @@ export const hi: Copy = {
     onItsWay: 'एक अलग वेबसाइट जल्द आ रही है।',
     whatsapp: 'WhatsApp पर संदेश भेजें',
     back: 'Passion Scribbles पर वापस जाएँ',
+    photos: {
+      silkDress: 'दो लोगों के हाथों में थमी गुलाबी सिल्क की पोशाक',
+      sewingMachine: 'लाल रिबन बँधी सिलाई मशीन',
+      ribbon: 'सिलाई मशीन का रिबन काटता हुआ हाथ',
+      desk: 'टैबलेट वाली मेज़ पर ब्रश लेटरिंग की कॉपी',
+      calligraphyBooks: 'ब्रश कैलिग्राफ़ी गाइड पर मैमून का हाथ',
+      workbookStack: 'हैंडराइटिंग और कैलिग्राफ़ी वर्कबुक का ढेर',
+    },
   },
   policy: {
     pending: 'यह पेज लिखा जा रहा है।',
@@ -110,7 +118,6 @@ export const hi: Copy = {
     failed: 'संदेश नहीं गया। फिर से कोशिश करें, या व्हाट्सऐप पर संदेश भेजें।',
   },
   placeholder: {
-    workbookCover: 'वर्कबुक का कवर',
     studentPage: 'छात्र का पन्ना',
     handwriting: '“Passion Scribbles” हाथ से लिखा, रिकॉर्ड की गई लकीरों से दोबारा बनता हुआ',
   },
@@ -204,6 +211,14 @@ export const hi: Copy = {
       delight: 'वह तुझ पर आनंदित होगा',
     },
   },
+  clips: {
+    heading: 'मैमून को लिखते हुए देखिए',
+    line: 'पहले स्ट्रोक से आख़िरी तक, उनके अपने हाथ से। वीडियो तेज़ किए गए हैं।',
+    wisdom: 'भूरे ब्रश अक्षरों में “Wisdom”',
+    awesome: 'लाइन वाले काग़ज़ पर लाल पेन से “Awesome”',
+    road: 'नीले और लाल कर्सिव में “The road you fear to take holds the treasure you seek”',
+    brush: 'स्केचबुक के पन्ने पर रंगीन ब्रश लेटरिंग',
+  },
   drawing: {
     heading: 'नया: ड्राइंग कक्षाएँ',
     intro: 'हैंडराइटिंग के साथ आकार, रंग और आत्मविश्वास। आज़माइए: बोर्ड पर कहीं भी कुछ भी बनाइए और अपने ब्रश स्ट्रोक में एक महान पेंटिंग उभरते देखिए। जितना ज़्यादा बनाएँगे, उतनी बारीकी।',
@@ -267,7 +282,6 @@ export const hi: Copy = {
     students: '{n} छात्र',
     viewWorkbook: 'वर्कबुक देखें',
     viewCourse: 'कोर्स देखें',
-    coursePhoto: 'कोर्स की तस्वीर',
     badges: { 'best-seller': 'बेस्ट सेलर', new: 'नया', pdf: 'PDF' },
   },
   bag: {
@@ -412,7 +426,6 @@ export const hi: Copy = {
     teacherLabel: 'आपकी शिक्षिका',
     teacherRoles: 'कैलीग्राफ़र · हैंडराइटिंग कोच · ट्यूटर',
     readStory: 'उनकी कहानी पढ़ें',
-    samplePage: 'नमूना पन्ना',
     gallery: 'तस्वीरें',
     formatLabel: 'रूप',
     styleLabel: 'शैली',
